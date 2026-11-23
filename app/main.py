@@ -59,7 +59,7 @@ def question(entree: QuestionEntree):
     correspondance = "garantie de 36 mois" if "garantie" in texte else ("sauvegarde quotidienne à 02 h 00, conservée 30 jours" if "sauvegarde" in texte else "")
     if not correspondance:
         return ReponseRAG(reponse="Information insuffisante.", sources=[], suffisant=False, statut=Statut.revue_humaine)
-    return ReponseRAG(reponse=correspondance, sources=["P06" if "garantie" in texte else "P08"], suffisant=True, statut=Statut.traite)
+    return ReponseRAG(reponse=correspondance, sources=["P14" if "garantie" in texte else "P19"], suffisant=True, statut=Statut.traite)
 
 @app.post("/agent", response_model=AgentSortie)
 def agent(entree: AgentEntree):

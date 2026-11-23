@@ -8,7 +8,7 @@
 | 1–2 | Ouvrir `/docs`, montrer `GET /sante` et expliquer le contrat Pydantic. |
 | 2–3 | `POST /incident` avec `Le Wi-Fi se déconnecte sans arrêt` ; expliquer le tri par mots-clés simulé. |
 | 3–4 | `POST /incident` avec `ransomware chiffre les fichiers` ; R-CRITIQUE impose la revue humaine. |
-| 4–5 | `POST /question` avec `Quelle est la durée de garantie ?` ; source P06. |
+| 4–5 | `POST /question` avec `Quelle est la durée de garantie ?` ; source P14. |
 | 5–6 | `POST /question` avec `Quelle est la politique de télétravail ?` ; information insuffisante. |
 | 6–7 | Montrer la validation d’image/audio : signature réelle, 413 taille, 415 type inconnu. |
 | 7–8 | Montrer `/agent` pour `Consulte le poste PC1001`, puis expliquer pourquoi la création de ticket reste protégée. |
