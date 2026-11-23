@@ -2,7 +2,7 @@
 
 ## 1. Présentation
 
-FixIT AI est un prototype d'assistant pour le service informatique fictif Solenis. Il propose six routes HTTP : santé, tri texte, audio, image, question documentaire et agent. Le mode simulé est le mode par défaut. Le fournisseur Groq est raccordé au tri texte, à la transcription audio et au classement d'images, mais aucune requête réelle n'a été exécutée pendant cette livraison. La recherche documentaire est encore une démonstration par mots-clés et l'agent n'est pas une boucle LLM.
+FixIT AI est un prototype d'assistant pour le service informatique fictif Solenis. Il propose six routes HTTP : santé, tri texte, audio, image, question documentaire et agent. Le mode simulé est le mode par défaut. Groq est raccordé au tri texte, à l'audio, à l'image et à la génération RAG, mais aucune requête Groq n'a été exécutée. La recherche RAG locale utilise FastEmbed, le cosinus, des passages sourcés et un seuil calibré. L'agent n'est pas encore une boucle LLM.
 
 ## 2. Notions de cours
 
@@ -15,20 +15,39 @@ FixIT AI est un prototype d'assistant pour le service informatique fictif Soleni
 - **Embedding/cosinus** : représentation vectorielle puis similarité entre vecteurs normalisés. **Recall@k** vérifie si une source attendue apparaît dans les k premiers résultats; **MRR** récompense son rang élevé.
 - **RAG** : recherche de passages puis rédaction limitée à ces passages. Mesurer la recherche séparément isole l'étage fautif.
 - **Agent / tool calling** : le modèle demande un outil et fournit des arguments; le code valide et exécute. JSON Schema décrit paramètres et types. `max_tours` borne la boucle.
-- **Température** règle l'aléatoire; `response_format` demande un format JSON contraint au fournisseur. Aucun appel fournisseur n'est branché dans cette version.
+- **Température** règle l'aléatoire; `response_format` demande un format JSON contraint au fournisseur. Les appels Groq sont raccordés au tri, à l'audio, à l'image et au RAG, mais aucun appel réel n'a été exécuté dans cette livraison.
 - **Few-shot** donne des exemples dans la consigne; les exemples de réglage doivent être distincts du test. **Revue humaine** protège les cas graves ou incertains.
 
 ## 3. Architecture et données
 
-`app/main.py` expose FastAPI. `schemas.py` définit le contrat public, `classifieur.py` la simulation par mots-clés et `regles_metier.py` les règles indépendantes. `validation_fichiers.py` examine les octets réels. `outils.py` donne accès au parc fictif. `evaluation/metriques.py` contient des calculs simples. Les 72 tickets ont les répartitions demandées : réseau 22, logiciel 20, matériel 16, accès/sécurité 14. Les données sont synthétiques et une seule étiquette de classe ne constitue pas une validation indépendante.
+`app/main.py` expose FastAPI. `schemas.py` définit le contrat public, `classifieur.py` la simulation par mots-clés et `regles_metier.py` les règles indépendantes. `validation_fichiers.py` examine les octets réels. `outils.py` donne accès au parc fictif. `evaluation/metriques.py` contient des calculs simples. Les 72 tickets ont les répartitions demandées : réseau 22, logiciel 20, matériel 16, accès/sécurité 14. Le RAG indexe 37 passages de procédure; son test comprend 44 questions distinctes (36 répondables, 8 hors base), et son calibrage séparé comprend 18 questions. Les données sont synthétiques et une seule étiquette de classe ne constitue pas une validation indépendante.
+
+## 3.1 RAG expliqué pas à pas
+
+RAG signifie « rechercher d'abord, rédiger ensuite ». L'API reçoit une question. MiniLM transforme la question en vecteur, c'est-à-dire une liste de nombres qui décrit son sens. Les mêmes règles transforment chacun des 37 passages. Comme les vecteurs sont normalisés, `index @ vecteur_question` calcule leurs similarités cosinus. `numpy.argsort(scores)[::-1][:k]` garde les scores les plus élevés : `argsort` trie de petit à grand, `[::-1]` inverse l'ordre, puis `[:3]` garde les trois meilleurs.
+
+Le code mesure le meilleur score avant de générer une réponse. Une question dont le score arrondi à deux décimales est inférieur ou égal au seuil reçoit directement « Information insuffisante », avec revue humaine; aucun fournisseur Groq n'est créé ou appelé. Au-dessus du seuil, le mode simulé renvoie le texte du premier passage et son ID. Le mode réel envoie seulement la question et les passages retrouvés au modèle Groq, qui doit renvoyer un JSON. Les citations qui ne correspondent pas aux IDs fournis font rejeter la réponse.
+
+Le seuil est balayé de 0,20 à 0,70 par pas de 0,05 sur 18 questions de calibration distinctes. Le choix vise zéro refus à tort parmi les répondables de calibration puis maximise les refus corrects parmi les inconnues. MiniLM choisit 0,35; MPNet choisit 0,40. Ce seuil ne promet pas une certitude : les jeux sont petits et formulés synthétiquement.
+
+| Embedding | Dimensions | Seuil choisi | Recall@1 | Recall@3 | Recall@5 | MRR | Refus à tort sur test | Inconnues refusées |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| MiniLM | 384 | 0,35 | 19/36 (0,528) | 29/36 (0,806) | 34/36 (0,944) | 0,689 | 0/36 | 7/8 |
+| MPNet | 768 | 0,40 | 20/36 (0,556) | 29/36 (0,806) | 30/36 (0,833) | 0,668 | 0/36 | 7/8 |
+
+La différence de Recall@3 est de zéro question; celle de Recall@5 est de quatre questions. La règle du projet demande au moins cinq exemples d'écart avant de déclarer un gagnant. Conclusion : pas de différence mesurable selon cette règle. MiniLM est gardé comme valeur par défaut en raison de ses vecteurs plus courts (384 dimensions contre 768), non parce que les scores prouvent sa supériorité. Une inconnue de chaque configuration passe quand même : MiniLM répond à tort à Q38 (télétravail), MPNet à Q42 (jour férié). Il faut montrer ce risque au professeur.
 
 ## 4. Résultats et décisions
 
-**Aucun benchmark de modèle réel n'a été exécuté.** `resultats/sortie_mesures.txt` porte l'en-tête obligatoire de mode simulé. Les valeurs de classification sont celles d'une heuristique locale, non représentatives de Groq. Les comparaisons de modèles, seuil cosinus et évaluations WER/agent ainsi que latences sur 20 requêtes restent à implémenter. Aucun choix de modèle ou seuil n'est revendiqué.
+**Aucun benchmark de modèle génératif réel n'a été exécuté.** `resultats/sortie_mesures.txt` porte l'en-tête obligatoire de mode simulé. Les valeurs de classification sont celles d'une heuristique locale, non représentatives de Groq. La recherche locale a été mesurée avec `evaluation/evaluer_rag.py`; le tableau précédent expose les deux embeddings. Le jeu d'évaluation comprend 44 questions distinctes. À 0,35, MiniLM refuse 7/8 questions hors base; Q38 passe à tort. Le script `evaluation/evaluer_reponses_rag.py` compare avec et sans procédures, mais il n'a pas été exécuté faute de clé Groq. Les comparaisons texte, voix/images, agent et latence restent à implémenter. Aucun résultat Groq n'est revendiqué.
+
+### Lecture orale de la recherche
+
+Pour MiniLM, Recall@3 vaut 0,806, soit 29 passages attendus retrouvés parmi les trois premiers sur 36. Sept recherches manquent encore le passage attendu au top 3; voir `resultats/rag_minilm.json`. Le MRR de 0,689 tient aussi compte du rang. Pour MPNet, Recall@3 vaut également 0,806 (29/36) et MRR 0,668. Selon la règle de cinq exemples, les résultats de recherche ne désignent pas de gagnant. Chaque modèle refuse une question hors base à tort, ce qui montre qu'un seuil sémantique n'est pas une garantie. Les questions test et calibration sont différentes; malgré cela, 44 exemples restent peu pour promettre un comportement général.
 
 ## 5. Sécurité et limites
 
-R-CRITIQUE force une revue si un mot critique est détecté. Les signatures d'image/audio sont comparées au contenu et les limites de taille renvoient 413. La création de ticket simulée nécessite un verbe explicite et le mot ticket. Le prototype ne réalise pas encore de contrôle d'identité/propriété avant consultation. Les routes audio et image n'analysent pas le média; `/question` utilise une recherche par mots-clés illustrative, pas FastEmbed; l'agent est un détecteur de motif et non une boucle de tool calling LLM.
+R-CRITIQUE force une revue si un mot critique est détecté. Les signatures d'image/audio sont comparées au contenu et les limites de taille renvoient 413. La création de ticket simulée nécessite un verbe explicite et le mot ticket. Le prototype ne réalise pas encore de contrôle d'identité/propriété avant consultation. Le RAG effectue la recherche et le refus avec FastEmbed; il refuse aussi une génération qui cite un identifiant absent des passages fournis. Le script d'évaluation des réponses est écrit mais n'a pas été exécuté sans clé Groq. L'agent est un détecteur de motif et non une boucle de tool calling LLM.
 
 ## 6. Correspondance aux attentes
 
@@ -37,6 +56,7 @@ R-CRITIQUE force une revue si un mot critique est détecté. Les signatures d'im
 | API et schémas | `app/main.py`, `app/schemas.py` | Présents, mode simulé |
 | Règles et revue | `app/regles_metier.py` | R-CRITIQUE, R-COURT, R-INVALIDE |
 | Mesures artisanales | `evaluation/metriques.py` | Accuracy, P/R/F1, confusion, Recall@k, MRR |
+| Recherche RAG et seuil | `app/rag.py`, `evaluation/evaluer_rag.py` | FastEmbed local, calibration séparée, refus avant génération, sources citées; Recall@3 mesuré |
 | Validation média | `app/validation_fichiers.py` | Signatures partielles, limites appliquées dans routes |
 | Rapport et guide | `docs/` | Version initiale, annexes détaillées à compléter |
 

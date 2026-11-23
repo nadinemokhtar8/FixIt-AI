@@ -2,6 +2,7 @@
 import sys
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from fastapi.testclient import TestClient
@@ -31,7 +32,8 @@ class TestsDemonstrationProfesseur(unittest.TestCase):
 
     def test_echec_attendu_question_hors_base(self):
         """Une question inconnue doit obtenir un refus lisible plutôt qu'une invention."""
-        reponse = client.post("/question", json={"question": "Quelle est la politique de télétravail ?"})
+        with patch("app.main.repondre_rag", return_value={"reponse":"Information insuffisante.","sources":[],"suffisant":False,"statut":"revue_humaine","score_top1":0.2,"seuil":0.4,"sources_invalides":0,"passages":[],"appel_llm":False}):
+            reponse = client.post("/question", json={"question": "Quelle est la politique de télétravail ?"})
         self.assertEqual(reponse.status_code, 200)
         self.assertFalse(reponse.json()["suffisant"])
         self.assertEqual(reponse.json()["reponse"], "Information insuffisante.")

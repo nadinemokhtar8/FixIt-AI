@@ -1,0 +1,156 @@
+{
+  "nature": "mesure locale FastEmbed; aucune génération LLM mesurée",
+  "modele_embedding": "mpnet",
+  "dimensions": 768,
+  "questions": 44,
+  "repondables": 36,
+  "hors_base": 8,
+  "seuil_calibre_sur_questions_separees": 0.4,
+  "refus_repondables_a_tort": 0,
+  "refus_hors_base_corrects": 7,
+  "questions_repondables_refusees": [],
+  "questions_hors_base_acceptees": [
+    "Q42"
+  ],
+  "recall_denominator": 36,
+  "recall_at_1": 0.5555555555555556,
+  "recall_at_3": 0.8055555555555556,
+  "recall_at_5": 0.8333333333333334,
+  "mrr": 0.6675925925925926,
+  "erreurs_recherche_top3": [
+    {
+      "id": "Q11",
+      "attendu": [
+        "P11"
+      ],
+      "trouves": [
+        "P05",
+        "P04",
+        "P12"
+      ]
+    },
+    {
+      "id": "Q13",
+      "attendu": [
+        "P13"
+      ],
+      "trouves": [
+        "P05",
+        "P04",
+        "P35"
+      ]
+    },
+    {
+      "id": "Q14",
+      "attendu": [
+        "P14"
+      ],
+      "trouves": [
+        "P30",
+        "P25",
+        "P07"
+      ]
+    },
+    {
+      "id": "Q20",
+      "attendu": [
+        "P20"
+      ],
+      "trouves": [
+        "P32",
+        "P23",
+        "P16"
+      ]
+    },
+    {
+      "id": "Q21",
+      "attendu": [
+        "P21"
+      ],
+      "trouves": [
+        "P30",
+        "P37",
+        "P25"
+      ]
+    },
+    {
+      "id": "Q22",
+      "attendu": [
+        "P22"
+      ],
+      "trouves": [
+        "P34",
+        "P26",
+        "P37"
+      ]
+    },
+    {
+      "id": "Q36",
+      "attendu": [
+        "P13"
+      ],
+      "trouves": [
+        "P05",
+        "P11",
+        "P04"
+      ]
+    }
+  ],
+  "balayage_calibration": [
+    {
+      "seuil": 0.2,
+      "refus_a_tort": 0,
+      "refus_corrects": 1
+    },
+    {
+      "seuil": 0.25,
+      "refus_a_tort": 0,
+      "refus_corrects": 2
+    },
+    {
+      "seuil": 0.3,
+      "refus_a_tort": 0,
+      "refus_corrects": 3
+    },
+    {
+      "seuil": 0.35,
+      "refus_a_tort": 0,
+      "refus_corrects": 6
+    },
+    {
+      "seuil": 0.4,
+      "refus_a_tort": 0,
+      "refus_corrects": 7
+    },
+    {
+      "seuil": 0.45,
+      "refus_a_tort": 2,
+      "refus_corrects": 8
+    },
+    {
+      "seuil": 0.5,
+      "refus_a_tort": 3,
+      "refus_corrects": 8
+    },
+    {
+      "seuil": 0.55,
+      "refus_a_tort": 3,
+      "refus_corrects": 8
+    },
+    {
+      "seuil": 0.6,
+      "refus_a_tort": 4,
+      "refus_corrects": 8
+    },
+    {
+      "seuil": 0.65,
+      "refus_a_tort": 5,
+      "refus_corrects": 8
+    },
+    {
+      "seuil": 0.7,
+      "refus_a_tort": 7,
+      "refus_corrects": 8
+    }
+  ]
+}

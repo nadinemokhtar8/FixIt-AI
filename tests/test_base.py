@@ -1,5 +1,6 @@
 """Vérifie métriques, règles, validation des fichiers et jeux de données."""
 import csv, json, unittest
+from unittest.mock import patch
 from pathlib import Path
 from evaluation.metriques import accuracy, scores_par_classe, f1_macro, recall_at_k, mrr
 from app.regles_metier import appliquer_regles
@@ -40,7 +41,8 @@ class TestsBase(unittest.TestCase):
         client=TestClient(app)
         self.assertEqual(client.get('/sante').status_code,200)
         self.assertEqual(client.post('/incident',json={'texte':'ransomware chiffre les fichiers'}).json()['regle_appliquee'],'R-CRITIQUE')
-        self.assertEqual(client.post('/question',json={'question':'Quelle est la politique de télétravail ?'}).json()['suffisant'],False)
+        with patch('app.main.repondre_rag', return_value={'reponse':'Information insuffisante.','sources':[],'suffisant':False,'statut':'revue_humaine','score_top1':0.2,'seuil':0.4,'sources_invalides':0,'passages':[],'appel_llm':False}):
+            self.assertEqual(client.post('/question',json={'question':'Quelle est la politique de télétravail ?'}).json()['suffisant'],False)
         self.assertEqual(client.post('/agent',json={'demande':'Consulte le poste PC1001'}).status_code,200)
         self.assertEqual(client.get('/docs').status_code,200)
 

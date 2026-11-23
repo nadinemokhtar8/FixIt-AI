@@ -32,6 +32,9 @@ class ReponseRAG(BaseModel):
     sources: list[str]
     suffisant: bool
     statut: Statut
+    score_top1: float | None = None
+    seuil: float | None = None
+    sources_invalides: int = 0
 
 class AgentEntree(BaseModel):
     demande: str = Field(min_length=3, max_length=2000)

@@ -6,13 +6,15 @@ from app.regles_metier import appliquer_regles
 from app.validation_fichiers import valider
 from app.agent import executer_agent
 from app.fournisseurs import obtenir_fournisseur
+from app.rag import repondre as repondre_rag
+from app import config
 
 app = FastAPI(title="FixIT AI", description="Prototype pédagogique en mode simulé par défaut", version="1.0")
 
 @app.get("/sante")
 def sante():
     """Expose le mode de fonctionnement sans révéler de secret."""
-    return {"etat": "ok", "mode": "simule"}
+    return {"etat": "ok", "mode": config.MODE}
 
 @app.post("/incident", response_model=IncidentSortie)
 def incident(entree: IncidentEntree):
@@ -54,12 +56,14 @@ def incident_image(fichier: UploadFile = File(...)):
 
 @app.post("/question", response_model=ReponseRAG)
 def question(entree: QuestionEntree):
-    """Recherche rudimentaire par mots-clés dans les procédures locales."""
-    texte = entree.question.lower()
-    correspondance = "garantie de 36 mois" if "garantie" in texte else ("sauvegarde quotidienne à 02 h 00, conservée 30 jours" if "sauvegarde" in texte else "")
-    if not correspondance:
-        return ReponseRAG(reponse="Information insuffisante.", sources=[], suffisant=False, statut=Statut.revue_humaine)
-    return ReponseRAG(reponse=correspondance, sources=["P14" if "garantie" in texte else "P19"], suffisant=True, statut=Statut.traite)
+    """Cherche des procédures par embeddings et applique le seuil avant réponse."""
+    # Ne crée même pas le client Groq avant le contrôle du seuil dans le moteur RAG.
+    mode = "reel" if config.MODE == "reel" else "simule"
+    try:
+        resultat = repondre_rag(entree.question, mode)
+    except (OSError, RuntimeError, ValueError) as erreur:
+        raise HTTPException(status_code=503, detail=f"Moteur RAG indisponible : {erreur}")
+    return ReponseRAG(**{k: resultat[k] for k in ("reponse", "sources", "suffisant", "statut", "score_top1", "seuil", "sources_invalides")})
 
 @app.post("/agent", response_model=AgentSortie)
 def agent(entree: AgentEntree):

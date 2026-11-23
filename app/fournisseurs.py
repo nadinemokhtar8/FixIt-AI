@@ -11,12 +11,15 @@ class Fournisseur:
     def classer(self, texte): raise NotImplementedError
     def transcrire(self, contenu, nom): raise NotImplementedError
     def classer_image(self, contenu, mime): raise NotImplementedError
+    def repondre_rag(self, question, passages): raise NotImplementedError
 
 class FournisseurSimule(Fournisseur):
     """Utilise des règles locales déterministes sans réseau."""
     def classer(self, texte): return classer_local(texte)
     def transcrire(self, contenu, nom): return ""
     def classer_image(self, contenu, mime): return "invalide"
+    def repondre_rag(self, question, passages):
+        return {"reponse": passages[0]["texte"], "sources": [passages[0]["id"]], "suffisant": True}
 
 class FournisseurGroq(Fournisseur):
     """Envoie les tâches au service Groq à température nulle."""
@@ -59,6 +62,43 @@ class FournisseurGroq(Fournisseur):
             cat=json.loads(rep.choices[0].message.content).get("categorie", "").strip().lower()
             return cat if cat in ("reseau","materiel","logiciel","acces_securite") else "invalide"
         except (ValueError, AttributeError, TypeError): return "invalide"
+
+    def repondre_rag(self, question, passages):
+        """Rédige à partir des seuls passages reçus et vérifie le JSON."""
+        import time
+        time.sleep(7.5)
+        consigne = ("Réponds uniquement avec les informations des passages fournis. "
+                    "Si elles ne suffisent pas, réponds Information insuffisante, sources=[] et suffisant=false. "
+                    "Cite uniquement les identifiants présents. Réponds en JSON: reponse, sources, suffisant.")
+        contenu = "\n".join(f"[{p['id']}] {p['texte']}" for p in passages)
+        rep = self._chat_json([{"role":"system","content":consigne},
+                               {"role":"user","content":f"Question: {question}\nPassages:\n{contenu}"}])
+        try:
+            objet = json.loads(rep.choices[0].message.content)
+            if (not isinstance(objet.get("reponse"), str)
+                    or not isinstance(objet.get("sources"), list)
+                    or not all(isinstance(source, str) for source in objet["sources"])
+                    or not isinstance(objet.get("suffisant"), bool)):
+                raise ValueError("champs JSON incorrects")
+            return objet
+        except (ValueError, AttributeError, TypeError):
+            return {"reponse":"Information insuffisante.","sources":[],"suffisant":False}
+
+    def repondre_sans_rag(self, question):
+        """Produit une réponse de référence sans procédures, pour comparer le RAG."""
+        import time
+        time.sleep(7.5)
+        consigne = ("Réponds à la question à partir de tes connaissances générales. "
+                    "Si tu ne sais pas, réponds Information insuffisante. "
+                    "Réponds en JSON avec reponse, sources (liste vide), suffisant (booléen).")
+        rep = self._chat_json([{"role":"system","content":consigne},
+                               {"role":"user","content":question}])
+        try:
+            objet = json.loads(rep.choices[0].message.content)
+            return {"reponse":str(objet.get("reponse", "")), "sources":[],
+                    "suffisant":bool(objet.get("suffisant", False))}
+        except (ValueError, AttributeError, TypeError):
+            return {"reponse":"", "sources":[], "suffisant":False}
 
 def obtenir_fournisseur():
     """Construit le fournisseur explicitement demandé par la configuration."""
