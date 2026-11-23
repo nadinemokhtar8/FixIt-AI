@@ -5,6 +5,7 @@ from app.classifieur import classer
 from app.regles_metier import appliquer_regles
 from app.validation_fichiers import valider
 from app.agent import executer_agent
+from app.fournisseurs import obtenir_fournisseur
 
 app = FastAPI(title="FixIT AI", description="Prototype pédagogique en mode simulé par défaut", version="1.0")
 
@@ -16,9 +17,10 @@ def sante():
 @app.post("/incident", response_model=IncidentSortie)
 def incident(entree: IncidentEntree):
     """Classe un ticket puis applique les règles métier de gravité."""
-    categorie = classer(entree.texte)
+    fournisseur = obtenir_fournisseur()
+    categorie = fournisseur.classer(entree.texte)
     gravite, statut, regle, raison = appliquer_regles(entree.texte, categorie)
-    return IncidentSortie(categorie=categorie if categorie != "invalide" else None, gravite=gravite, statut=statut, regle_appliquee=regle, raison=raison, mode="simule")
+    return IncidentSortie(categorie=categorie if categorie != "invalide" else None, gravite=gravite, statut=statut, regle_appliquee=regle, raison=raison, mode="reel" if fournisseur.__class__.__name__ == "FournisseurGroq" else "simule")
 
 @app.post("/incident/audio")
 def incident_audio(fichier: UploadFile = File(...)):
@@ -27,7 +29,13 @@ def incident_audio(fichier: UploadFile = File(...)):
     code = valider(contenu, "audio/", 25 * 1024 * 1024)
     if code != 200:
         raise HTTPException(status_code=code, detail="Fichier audio invalide ou non pris en charge")
-    return {"transcription": "Mode simulé : transcription non disponible", "categorie": None, "statut": "revue_humaine", "mode": "simule"}
+    fournisseur = obtenir_fournisseur()
+    if fournisseur.__class__.__name__ == "FournisseurSimule":
+        return {"transcription": "", "categorie": None, "statut": "revue_humaine", "mode": "simule"}
+    texte = fournisseur.transcrire(contenu, fichier.filename or "audio.bin")
+    categorie = fournisseur.classer(texte)
+    gravite, statut, regle, raison = appliquer_regles(texte, categorie)
+    return {"transcription": texte, "categorie": categorie if categorie != "invalide" else None, "gravite": gravite, "statut": statut, "raison": raison, "mode": "reel"}
 
 @app.post("/incident/image")
 def incident_image(fichier: UploadFile = File(...)):
@@ -36,7 +44,13 @@ def incident_image(fichier: UploadFile = File(...)):
     code = valider(contenu, "image/", 4 * 1024 * 1024)
     if code != 200:
         raise HTTPException(status_code=code, detail="Image invalide ou non prise en charge")
-    return {"categorie": None, "statut": "revue_humaine", "raison": "Vision indisponible en mode simulé", "mode": "simule"}
+    fournisseur = obtenir_fournisseur()
+    if fournisseur.__class__.__name__ == "FournisseurSimule":
+        return {"categorie": None, "statut": "revue_humaine", "raison": "Vision indisponible en mode simulé", "mode": "simule"}
+    mime = "image/png" if contenu.startswith(b"\x89PNG\r\n\x1a\n") else "image/jpeg"
+    categorie = fournisseur.classer_image(contenu, mime)
+    gravite, statut, regle, raison = appliquer_regles("image reçue", categorie)
+    return {"categorie": categorie if categorie != "invalide" else None, "statut": statut, "raison": raison, "mode": "reel"}
 
 @app.post("/question", response_model=ReponseRAG)
 def question(entree: QuestionEntree):

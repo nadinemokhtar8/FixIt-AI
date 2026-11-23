@@ -2,7 +2,7 @@
 
 ## 1. Présentation
 
-FixIT AI est un prototype d'assistant pour le service informatique fictif Solenis. Il propose six routes HTTP : santé, tri texte, audio, image, question documentaire et agent. Le mode simulé est le mode par défaut. Le présent dépôt n'inclut pas encore d'appel Groq, d'ASR, de vision ou d'embeddings exécutés : les fonctions concernées sont signalées comme indisponibles plutôt que de fabriquer des mesures.
+FixIT AI est un prototype d'assistant pour le service informatique fictif Solenis. Il propose six routes HTTP : santé, tri texte, audio, image, question documentaire et agent. Le mode simulé est le mode par défaut. Le fournisseur Groq est raccordé au tri texte, à la transcription audio et au classement d'images, mais aucune requête réelle n'a été exécutée pendant cette livraison. La recherche documentaire est encore une démonstration par mots-clés et l'agent n'est pas une boucle LLM.
 
 ## 2. Notions de cours
 
@@ -24,7 +24,7 @@ FixIT AI est un prototype d'assistant pour le service informatique fictif Soleni
 
 ## 4. Résultats et décisions
 
-**Aucun benchmark de modèle réel n'a été exécuté.** `resultats/sortie_mesures.txt` porte l'en-tête obligatoire de mode simulé. Les valeurs de classification sont celles d'une heuristique locale, non représentatives de Groq. Les mesures comparatives, le seuil cosinus, le WER, les appels agent évalués et latences sur 20 requêtes restent à remplir après implémentation des évaluateurs réels. Aucun choix de modèle ou seuil n'est revendiqué.
+**Aucun benchmark de modèle réel n'a été exécuté.** `resultats/sortie_mesures.txt` porte l'en-tête obligatoire de mode simulé. Les valeurs de classification sont celles d'une heuristique locale, non représentatives de Groq. Les comparaisons de modèles, seuil cosinus et évaluations WER/agent ainsi que latences sur 20 requêtes restent à implémenter. Aucun choix de modèle ou seuil n'est revendiqué.
 
 ## 5. Sécurité et limites
 
@@ -42,7 +42,7 @@ R-CRITIQUE force une revue si un mot critique est détecté. Les signatures d'im
 
 ## Annexe A — fichiers
 
-Les fichiers sont commentés en français et les fonctions principales ont des docstrings. Cette version ne fournit pas encore de listing commenté ligne par ligne de chaque source; le rapport doit être complété avec le code final après raccordement des modules manquants.
+Les fichiers principaux sont commentés en français et les fonctions principales ont des docstrings. Cette version ne fournit pas encore de listing commenté ligne par ligne de chaque source; le rapport doit être complété après implémentation des modules manquants.
 
 ## Annexe B — glossaire (sélection)
 

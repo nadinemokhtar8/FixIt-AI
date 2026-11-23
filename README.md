@@ -1,6 +1,6 @@
 # FixIT AI
 
-Prototype pédagogique de tri d'incidents, recherche dans des procédures et agent à outils. Le mode par défaut est simulé et ne produit aucune mesure de modèle réel.
+Prototype pédagogique de tri d'incidents, recherche dans des procédures et agent à outils. Le mode par défaut est simulé et ne produit aucune mesure de modèle réel. Un fournisseur Groq est raccordé aux routes texte, audio et image; les évaluateurs complets de comparaison ne sont pas encore raccordés.
 
 ## Installation et lancement
 
@@ -14,7 +14,7 @@ python -m evaluation.mesurer_tout --simule
 uvicorn app.main:app --reload
 ```
 
-Ouvrir http://127.0.0.1:8000/docs. Pour le mode réel, ajouter `GROQ_API_KEY` dans `.env`, définir `FIXIT_MODE=reel`, puis lancer `python -m evaluation.mesurer_tout --reel`. Les résultats simulés sont pédagogiques et ne doivent jamais être interprétés comme des performances de LLM.
+Ouvrir http://127.0.0.1:8000/docs. Pour les routes texte, audio et image en mode réel, ajouter `GROQ_API_KEY` dans `.env` et définir `FIXIT_MODE=reel`. `python -m evaluation.mesurer_tout --reel` sert uniquement de rappel et n'effectue pas encore de mesures. Les résultats simulés sont pédagogiques et ne doivent jamais être interprétés comme des performances de LLM.
 
 ## Routes
 
