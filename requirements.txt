@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+python-dotenv
+groq
+python-multipart
+Pillow
+numpy
+fastembed
+jiwer

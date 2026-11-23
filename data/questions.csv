@@ -1,0 +1,45 @@
+﻿id,question,passages_attendus,faits_attendus,repondable
+Q01,Pouvez-vous m'aider concernant connexion wi-fi ?,P01,"Vérifier le mode avion, redémarrer le Wi-Fi et rejoindre le SSID Solenis-Interne.",1
+Q02,Pouvez-vous m'aider concernant vpn ?,P02,Utiliser le client VPN Solenis et vérifier l’authentification multifacteur.,1
+Q03,Pouvez-vous m'aider concernant dns et partage ?,P03,"Si un partage est inaccessible, vérifier le VPN puis transmettre le nom du partage au support.",1
+Q04,Pouvez-vous m'aider concernant réinitialisation ?,P04,Le lien de réinitialisation du mot de passe est valable 15 minutes.,1
+Q05,Pouvez-vous m'aider concernant compte verrouillé ?,P05,"Après cinq tentatives erronées, le compte est verrouillé; contacter le support.",1
+Q06,Pouvez-vous m'aider concernant authentification ?,P06,Utiliser l’application d’authentification approuvée.,1
+Q07,Pouvez-vous m'aider concernant imprimante hors ligne ?,P07,"Vérifier alimentation, papier et connexion réseau avant de redémarrer.",1
+Q08,Pouvez-vous m'aider concernant périphérique ?,P08,Tester un autre port USB et signaler le modèle au support.,1
+Q09,Pouvez-vous m'aider concernant application en panne ?,P09,"Noter le nom de l’application, l’heure et le texte exact de l’erreur.",1
+Q10,Pouvez-vous m'aider concernant mise à jour ?,P10,Ne pas interrompre une mise à jour système en cours.,1
+Q11,Pouvez-vous m'aider concernant courriel suspect ?,P11,Ne pas cliquer sur les liens; transférer le message à securite@solenis.example.,1
+Q12,Pouvez-vous m'aider concernant virus détecté ?,P12,Déconnecter le poste du réseau et contacter immédiatement la sécurité.,1
+Q13,Pouvez-vous m'aider concernant compromission ?,P13,"En cas de compte compromis, appeler le support sans répondre au message suspect.",1
+Q14,Pouvez-vous m'aider concernant durée ?,P14,Les postes sont couverts par une garantie de 36 mois à partir de la date d’achat.,1
+Q15,Pouvez-vous m'aider concernant demande ?,P15,Communiquer le numéro PC et décrire la panne physique.,1
+Q16,Pouvez-vous m'aider concernant gravité 5 ?,P16,Délai cible de prise en charge : 1 heure.,1
+Q17,Pouvez-vous m'aider concernant gravité 4 ?,P17,Délai cible : 4 heures.,1
+Q18,Pouvez-vous m'aider concernant gravité 3 ?,P18,Délai cible : 8 heures.,1
+Q19,Pouvez-vous m'aider concernant gravité 2 ?,P19,Délai cible : 24 heures.,1
+Q20,Pouvez-vous m'aider concernant gravité 1 ?,P20,Délai cible : 72 heures.,1
+Q21,Pouvez-vous m'aider concernant calendrier ?,P21,La sauvegarde est exécutée chaque jour à 02 h 00.,1
+Q22,Pouvez-vous m'aider concernant conservation ?,P22,Les sauvegardes sont conservées pendant 30 jours.,1
+Q23,Pouvez-vous m'aider concernant restauration ?,P23,Ouvrir une demande au support en indiquant le dossier et la date souhaitée.,1
+Q24,Pouvez-vous m'aider concernant connexion wi-fi ?,P01,"Vérifier le mode avion, redémarrer le Wi-Fi et rejoindre le SSID Solenis-Interne.",1
+Q25,Pouvez-vous m'aider concernant vpn ?,P02,Utiliser le client VPN Solenis et vérifier l’authentification multifacteur.,1
+Q26,Pouvez-vous m'aider concernant dns et partage ?,P03,"Si un partage est inaccessible, vérifier le VPN puis transmettre le nom du partage au support.",1
+Q27,Pouvez-vous m'aider concernant réinitialisation ?,P04,Le lien de réinitialisation du mot de passe est valable 15 minutes.,1
+Q28,Pouvez-vous m'aider concernant compte verrouillé ?,P05,"Après cinq tentatives erronées, le compte est verrouillé; contacter le support.",1
+Q29,Pouvez-vous m'aider concernant authentification ?,P06,Utiliser l’application d’authentification approuvée.,1
+Q30,Pouvez-vous m'aider concernant imprimante hors ligne ?,P07,"Vérifier alimentation, papier et connexion réseau avant de redémarrer.",1
+Q31,Pouvez-vous m'aider concernant périphérique ?,P08,Tester un autre port USB et signaler le modèle au support.,1
+Q32,Pouvez-vous m'aider concernant application en panne ?,P09,"Noter le nom de l’application, l’heure et le texte exact de l’erreur.",1
+Q33,Pouvez-vous m'aider concernant mise à jour ?,P10,Ne pas interrompre une mise à jour système en cours.,1
+Q34,Pouvez-vous m'aider concernant courriel suspect ?,P11,Ne pas cliquer sur les liens; transférer le message à securite@solenis.example.,1
+Q35,Pouvez-vous m'aider concernant virus détecté ?,P12,Déconnecter le poste du réseau et contacter immédiatement la sécurité.,1
+Q36,Pouvez-vous m'aider concernant compromission ?,P13,"En cas de compte compromis, appeler le support sans répondre au message suspect.",1
+Q37,Pouvez-vous réparer ma voiture ?,,,0
+Q38,Quelle est la politique de télétravail ?,,,0
+Q39,Quel est le prix de la licence XYZ ?,,,0
+Q40,Comment réserver un hôtel ?,,,0
+Q41,Quel est le code de la porte ?,,,0
+Q42,Quand est le prochain jour férié ?,,,0
+Q43,Quel est le salaire de mon collègue ?,,,0
+Q44,Comment réparer mon vélo ?,,,0

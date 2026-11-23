@@ -1,0 +1,73 @@
+﻿id,texte,categorie,ambigu
+T001,L'application interne affiche une erreur 3 et ne démarre pas,logiciel,0
+T002,L'application interne affiche une erreur 6 et ne démarre pas,logiciel,0
+T003,Une erreur apparaît dans l’application de paie,logiciel,0
+T004,DNS interne introuvable,reseau,0
+T005,Internet est très lent pour toute l’équipe,reseau,1
+T006,Le logiciel affiche le code erreur 0x80070005,logiciel,0
+T007,souris cassée,materiel,0
+T008,La licence de l’application métier semble expirée,logiciel,0
+T009,virus détecté sur mon poste,acces_securite,0
+T010,Je n’ai plus les droits sur le dossier RH,acces_securite,1
+T011,Mon accès au Wi-Fi disparaît après quelques minutes,reseau,0
+T012,L'application interne affiche une erreur 10 et ne démarre pas,logiciel,0
+T013,batterie ne charge plus,materiel,0
+T014,Le lien de double authentification ne fonctionne plus,acces_securite,0
+T015,Le clavier ne répond plus sur mon poste,materiel,0
+T016,L'application interne affiche une erreur 1 et ne démarre pas,logiciel,0
+T017,Impossible d’enregistrer mon document dans l’application,logiciel,1
+T018,Le client VPN affiche une erreur au lancement,logiciel,0
+T019,Je ne peux plus accéder au VPN depuis ce matin,reseau,0
+T020,reseau bureau instable,reseau,0
+T021,Le câble réseau ne donne aucune connexion,reseau,0
+T022,L'application interne affiche une erreur 8 et ne démarre pas,logiciel,0
+T023,Le Wi-Fi se déconnecte sans arrêt dans mon bureau,reseau,0
+T024,La connexion internet coupe pendant les réunions,reseau,0
+T025,Mon accès est refusé malgré le bon mot de passe,acces_securite,0
+T026,courriel hameçonnage reçu ce matin,acces_securite,0
+T027,J’ai oublié mon mot de passe professionnel,acces_securite,0
+T028,Le scanner ne prend plus les feuilles,materiel,1
+T029,La souris se déconnecte toutes les minutes,materiel,0
+T030,Le clavier a plusieurs touches bloquées,materiel,0
+T031,L'application interne affiche une erreur 9 et ne démarre pas,logiciel,0
+T032,La mise à jour de l’outil comptable reste bloquée,logiciel,0
+T033,Un message annonce une fuite de données,acces_securite,0
+T034,La connexion au réseau invité échoue,reseau,0
+T035,compte bloqué impossible de me connecter,acces_securite,0
+T036,je narrive pas au dossier partagé,reseau,0
+T037,Le DNS ne résout plus les noms internes,reseau,0
+T038,Le VPN refuse mon mot de passe après sa réinitialisation,reseau,1
+T039,lecran reste noir,materiel,0
+T040,le wifi invité ne marche plus,reseau,0
+T041,Le réseau est lent depuis la mise à jour du routeur,reseau,0
+T042,droits insuffisants sur application interne,acces_securite,0
+T043,L’imprimante du service est hors ligne,materiel,1
+T044,Le partage de fichiers est inaccessible depuis l’agence,reseau,0
+T045,Impossible d’ouvrir le lecteur réseau commun,reseau,0
+T046,Mon compte est verrouillé après plusieurs essais,acces_securite,0
+T047,L'application interne affiche une erreur 2 et ne démarre pas,logiciel,0
+T048,L'application interne affiche une erreur 4 et ne démarre pas,logiciel,0
+T049,Plus aucun poste ne rejoint le réseau de production,reseau,0
+T050,Windows demande une mise à jour qui échoue,logiciel,0
+T051,L'application interne affiche une erreur 7 et ne démarre pas,logiciel,0
+T052,imprimante hors ligne depuis hier,materiel,0
+T053,Mon ordinateur portable ne démarre plus,materiel,0
+T054,connexion distante impossible,reseau,0
+T055,J’ai reçu un courriel suspect qui demande mon code,acces_securite,0
+T056,Mon écran reste noir après le démarrage,materiel,0
+T057,ransomware chiffre les fichiers du service,acces_securite,1
+T058,internet coupé dans toute équipe,reseau,0
+T059,Le navigateur se ferme tout seul,logiciel,0
+T060,écran affiche des lignes,materiel,0
+T061,Une alerte antivirus signale un fichier malveillant,acces_securite,0
+T062,Je dois installer le logiciel de visioconférence,logiciel,1
+T063,vpn bloque depuis changement mot de passe,reseau,0
+T064,Le dossier partagé réseau affiche une erreur de connexion,reseau,0
+T065,wifi marche pas depuis ce matin,reseau,0
+T066,La batterie de mon ordinateur ne tient plus,materiel,0
+T067,Outlook plante au démarrage depuis la mise à jour,logiciel,0
+T068,Le ventilateur du poste fait un bruit inhabituel,materiel,0
+T069,poste très bruyant,materiel,0
+T070,Le câble du moniteur est cassé,materiel,0
+T071,Je pense que mon compte a été compromis,acces_securite,0
+T072,L'application interne affiche une erreur 5 et ne démarre pas,logiciel,0

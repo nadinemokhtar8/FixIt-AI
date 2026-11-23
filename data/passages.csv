@@ -1,0 +1,24 @@
+﻿id,source,titre,texte
+P01,01_reseau.md,Connexion Wi-Fi,"Vérifier le mode avion, redémarrer le Wi-Fi et rejoindre le SSID Solenis-Interne."
+P02,01_reseau.md,VPN,Utiliser le client VPN Solenis et vérifier l’authentification multifacteur.
+P03,01_reseau.md,DNS et partage,"Si un partage est inaccessible, vérifier le VPN puis transmettre le nom du partage au support."
+P04,02_comptes.md,Réinitialisation,Le lien de réinitialisation du mot de passe est valable 15 minutes.
+P05,02_comptes.md,Compte verrouillé,"Après cinq tentatives erronées, le compte est verrouillé; contacter le support."
+P06,02_comptes.md,Authentification,Utiliser l’application d’authentification approuvée.
+P07,03_peripheriques.md,Imprimante hors ligne,"Vérifier alimentation, papier et connexion réseau avant de redémarrer."
+P08,03_peripheriques.md,Périphérique,Tester un autre port USB et signaler le modèle au support.
+P09,04_logiciels.md,Application en panne,"Noter le nom de l’application, l’heure et le texte exact de l’erreur."
+P10,04_logiciels.md,Mise à jour,Ne pas interrompre une mise à jour système en cours.
+P11,05_securite.md,Courriel suspect,Ne pas cliquer sur les liens; transférer le message à securite@solenis.example.
+P12,05_securite.md,Virus détecté,Déconnecter le poste du réseau et contacter immédiatement la sécurité.
+P13,05_securite.md,Compromission,"En cas de compte compromis, appeler le support sans répondre au message suspect."
+P14,06_materiel.md,Durée,Les postes sont couverts par une garantie de 36 mois à partir de la date d’achat.
+P15,06_materiel.md,Demande,Communiquer le numéro PC et décrire la panne physique.
+P16,07_sla.md,Gravité 5,Délai cible de prise en charge : 1 heure.
+P17,07_sla.md,Gravité 4,Délai cible : 4 heures.
+P18,07_sla.md,Gravité 3,Délai cible : 8 heures.
+P19,07_sla.md,Gravité 2,Délai cible : 24 heures.
+P20,07_sla.md,Gravité 1,Délai cible : 72 heures.
+P21,08_sauvegarde.md,Calendrier,La sauvegarde est exécutée chaque jour à 02 h 00.
+P22,08_sauvegarde.md,Conservation,Les sauvegardes sont conservées pendant 30 jours.
+P23,08_sauvegarde.md,Restauration,Ouvrir une demande au support en indiquant le dossier et la date souhaitée.

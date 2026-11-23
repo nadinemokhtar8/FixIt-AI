@@ -1,0 +1,21 @@
+﻿id,fichier,voix,texte_oral,categorie
+M01,,non générée,L'application interne affiche une erreur 3 et ne démarre pas,logiciel
+M02,,non générée,L'application interne affiche une erreur 6 et ne démarre pas,logiciel
+M03,,non générée,Une erreur apparaît dans l’application de paie,logiciel
+M04,,non générée,DNS interne introuvable,reseau
+M05,,non générée,Internet est très lent pour toute l’équipe,reseau
+M06,,non générée,Le logiciel affiche le code erreur 0x80070005,logiciel
+M07,,non générée,souris cassée,materiel
+M08,,non générée,La licence de l’application métier semble expirée,logiciel
+M09,,non générée,virus détecté sur mon poste,acces_securite
+M10,,non générée,Je n’ai plus les droits sur le dossier RH,acces_securite
+M11,,non générée,Mon accès au Wi-Fi disparaît après quelques minutes,reseau
+M12,,non générée,L'application interne affiche une erreur 10 et ne démarre pas,logiciel
+M13,,non générée,batterie ne charge plus,materiel
+M14,,non générée,Le lien de double authentification ne fonctionne plus,acces_securite
+M15,,non générée,Le clavier ne répond plus sur mon poste,materiel
+M16,,non générée,L'application interne affiche une erreur 1 et ne démarre pas,logiciel
+M17,,non générée,Impossible d’enregistrer mon document dans l’application,logiciel
+M18,,non générée,Le client VPN affiche une erreur au lancement,logiciel
+M19,,non générée,Je ne peux plus accéder au VPN depuis ce matin,reseau
+M20,,non générée,reseau bureau instable,reseau

@@ -1,0 +1,90 @@
+[
+  {
+    "numero_poste": "PC1001",
+    "utilisateur": "Utilisateur 1",
+    "service": "Finance",
+    "modele": "SolenisBook 14",
+    "os": "Windows 11",
+    "date_achat": "2022-01-15",
+    "etat": "actif",
+    "antivirus": "à jour",
+    "garantie": true
+  },
+  {
+    "numero_poste": "PC1002",
+    "utilisateur": "Utilisateur 2",
+    "service": "Support",
+    "modele": "SolenisBook 14",
+    "os": "Windows 11",
+    "date_achat": "2023-02-15",
+    "etat": "en réparation",
+    "antivirus": "expiré",
+    "garantie": true
+  },
+  {
+    "numero_poste": "PC1003",
+    "utilisateur": "Utilisateur 3",
+    "service": "RH",
+    "modele": "SolenisBook 14",
+    "os": "Windows 11",
+    "date_achat": "2024-03-15",
+    "etat": "actif",
+    "antivirus": "à jour",
+    "garantie": true
+  },
+  {
+    "numero_poste": "PC1004",
+    "utilisateur": "Utilisateur 4",
+    "service": "Production",
+    "modele": "SolenisBook 14",
+    "os": "Windows 11",
+    "date_achat": "2025-04-15",
+    "etat": "à vérifier",
+    "antivirus": "expiré",
+    "garantie": true
+  },
+  {
+    "numero_poste": "PC1005",
+    "utilisateur": "Utilisateur 5",
+    "service": "Finance",
+    "modele": "SolenisBook 14",
+    "os": "Windows 11",
+    "date_achat": "2022-05-15",
+    "etat": "actif",
+    "antivirus": "à jour",
+    "garantie": false
+  },
+  {
+    "numero_poste": "PC1006",
+    "utilisateur": "Utilisateur 6",
+    "service": "Support",
+    "modele": "SolenisBook 14",
+    "os": "Windows 11",
+    "date_achat": "2023-06-15",
+    "etat": "en réparation",
+    "antivirus": "expiré",
+    "garantie": false
+  },
+  {
+    "numero_poste": "PC1007",
+    "utilisateur": "Utilisateur 7",
+    "service": "RH",
+    "modele": "SolenisBook 14",
+    "os": "Windows 11",
+    "date_achat": "2024-07-15",
+    "etat": "actif",
+    "antivirus": "à jour",
+    "garantie": false
+  },
+  {
+    "numero_poste": "PC1008",
+    "utilisateur": "Utilisateur 8",
+    "service": "Production",
+    "modele": "SolenisBook 14",
+    "os": "Windows 11",
+    "date_achat": "2025-08-15",
+    "etat": "à vérifier",
+    "antivirus": "expiré",
+    "garantie": false
+  }
+]

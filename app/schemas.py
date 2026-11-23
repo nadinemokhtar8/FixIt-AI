@@ -1,0 +1,43 @@
+"""Contrats d'entrée et de sortie de l'API, indépendants du fournisseur."""
+from enum import Enum
+from typing import Literal
+from pydantic import BaseModel, Field
+
+class Categorie(str, Enum):
+    reseau = "reseau"
+    materiel = "materiel"
+    logiciel = "logiciel"
+    acces_securite = "acces_securite"
+
+class Statut(str, Enum):
+    traite = "traite"
+    revue_humaine = "revue_humaine"
+
+class IncidentEntree(BaseModel):
+    texte: str = Field(min_length=3, max_length=2000)
+
+class IncidentSortie(BaseModel):
+    categorie: Categorie | None
+    gravite: int = Field(ge=1, le=5)
+    statut: Statut
+    raison: str
+    mode: Literal["simule", "reel"]
+    regle_appliquee: str | None = None
+
+class QuestionEntree(BaseModel):
+    question: str = Field(min_length=3, max_length=2000)
+
+class ReponseRAG(BaseModel):
+    reponse: str
+    sources: list[str]
+    suffisant: bool
+    statut: Statut
+
+class AgentEntree(BaseModel):
+    demande: str = Field(min_length=3, max_length=2000)
+
+class AgentSortie(BaseModel):
+    reponse: str
+    appels: list[dict]
+    tours: int
+    abandon: bool

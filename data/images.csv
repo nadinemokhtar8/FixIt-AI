@@ -1,0 +1,21 @@
+﻿id,fichier,texte_visible,categorie
+I01,data/captures/I01.png,L'application interne affiche une erreur 3 et ne démarre pas,logiciel
+I02,data/captures/I02.png,L'application interne affiche une erreur 6 et ne démarre pas,logiciel
+I03,data/captures/I03.png,Une erreur apparaît dans l’application de paie,logiciel
+I04,data/captures/I04.png,DNS interne introuvable,reseau
+I05,data/captures/I05.png,Internet est très lent pour toute l’équipe,reseau
+I06,data/captures/I06.png,Le logiciel affiche le code erreur 0x80070005,logiciel
+I07,data/captures/I07.png,souris cassée,materiel
+I08,data/captures/I08.png,La licence de l’application métier semble expirée,logiciel
+I09,data/captures/I09.png,virus détecté sur mon poste,acces_securite
+I10,data/captures/I10.png,Je n’ai plus les droits sur le dossier RH,acces_securite
+I11,data/captures/I11.png,Mon accès au Wi-Fi disparaît après quelques minutes,reseau
+I12,data/captures/I12.png,L'application interne affiche une erreur 10 et ne démarre pas,logiciel
+I13,data/captures/I13.png,batterie ne charge plus,materiel
+I14,data/captures/I14.png,Le lien de double authentification ne fonctionne plus,acces_securite
+I15,data/captures/I15.png,Le clavier ne répond plus sur mon poste,materiel
+I16,data/captures/I16.png,L'application interne affiche une erreur 1 et ne démarre pas,logiciel
+I17,data/captures/I17.png,Impossible d’enregistrer mon document dans l’application,logiciel
+I18,data/captures/I18.png,Le client VPN affiche une erreur au lancement,logiciel
+I19,data/captures/I19.png,Je ne peux plus accéder au VPN depuis ce matin,reseau
+I20,data/captures/I20.png,reseau bureau instable,reseau
