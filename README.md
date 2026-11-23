@@ -16,6 +16,8 @@ uvicorn app.main:app --reload
 
 Ouvrir http://127.0.0.1:8000/docs. Pour les routes texte, audio et image en mode réel, ajouter `GROQ_API_KEY` dans `.env` et définir `FIXIT_MODE=reel`. `python -m evaluation.mesurer_tout --reel` sert uniquement de rappel et n'effectue pas encore de mesures. Les résultats simulés sont pédagogiques et ne doivent jamais être interprétés comme des performances de LLM.
 
+Pour préparer la démonstration orale, lire [le guide simplifié en anglais](docs/Study_Guide_Simple_English.md). Pour les exemples réussis et refusés exécutables, lancer `python tests/test_demo_prof.py`.
+
 ## Routes
 
 - `GET /sante`

@@ -15,7 +15,18 @@
 | 8–9 | Montrer `python -m evaluation.mesurer_tout --simule`; préciser que cette heuristique ne mesure pas Groq. |
 | 9–10 | Expliquer le plan de mesures réelles à implémenter et les limites des jeux synthétiques. |
 
-Commandes : `uvicorn app.main:app --reload`, puis ouvrir `http://127.0.0.1:8000/docs`. Pour la démo hors réseau, toutes les routes actuellement implémentées sont locales.
+Commandes : `python -m uvicorn app.main:app --reload`, puis ouvrir `http://127.0.0.1:8000/docs`. Pour exécuter les cas positifs et les rejets attendus : `python tests/test_demo_prof.py`. Pour la démo hors réseau, utiliser le mode simulé.
+
+## Cas réussis et cas refusés à montrer
+
+- Réussite : `POST /incident` avec `{"texte":"Le Wi-Fi est lent dans le bureau"}` donne `reseau`.
+- Revue humaine : `POST /incident` avec `{"texte":"ransomware chiffre les fichiers du service"}` déclenche `R-CRITIQUE`.
+- Rejet de formulaire : `POST /incident` avec `{"texte":"ok"}` donne HTTP 422.
+- Refus documentaire : question sur le télétravail renvoie « Information insuffisante ».
+- Rejet du faux fichier : `python tests/test_demo_prof.py` vérifie qu'un faux PNG reçoit HTTP 415.
+- Rejet de la taille : le même script vérifie HTTP 413 pour un fichier trop grand.
+
+Un cas refusé correctement est une réussite du test. Il ne faut pas casser le programme exprès devant le professeur.
 
 ## Réponses courtes
 
