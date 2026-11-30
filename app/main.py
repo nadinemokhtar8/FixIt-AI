@@ -67,5 +67,10 @@ def question(entree: QuestionEntree):
 
 @app.post("/agent", response_model=AgentSortie)
 def agent(entree: AgentEntree):
-    """Répond à une demande en utilisant l'agent local déterministe."""
-    return executer_agent(entree.demande)
+    """Répond à une demande en utilisant l'agent LLM Groq ou l'agent local simulé."""
+    if entree.mode == "reel":
+        from app.fournisseurs import FournisseurGroq
+        fournisseur = FournisseurGroq()
+    else:
+        fournisseur = obtenir_fournisseur()
+    return executer_agent(entree.demande, fournisseur=fournisseur)

@@ -6,5 +6,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 if __name__ == "__main__":
     resultat = unittest.TextTestRunner(verbosity=2).run(unittest.defaultTestLoader.discover("tests"))
     echecs = len(resultat.failures) + len(resultat.errors)
-    print(f"{resultat.testsRun - echecs}/{resultat.testsRun} tests réussis")
+    reussis = resultat.testsRun - echecs - len(resultat.skipped)
+    print(f"{reussis}/{resultat.testsRun} tests réussis; {len(resultat.skipped)} ignoré(s)")
     raise SystemExit(not resultat.wasSuccessful())

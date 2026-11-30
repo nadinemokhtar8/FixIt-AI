@@ -1,43 +1,160 @@
-# Guide de soutenance — 10 minutes
+# Guide de démo FixIT AI — histoire et commandes
 
-> Le prototype livré est partiellement simulé. Ne présenter aucun chiffre local comme performance d'un modèle LLM.
+## L'histoire à raconter
 
-| Minute | Démonstration et phrase à dire |
-|---|---|
-| 0–1 | Présenter Solenis et l’objectif : assister le tri, l’accès aux procédures et quelques consultations locales. |
-| 1–2 | Ouvrir `/docs`, montrer `GET /sante` et expliquer le contrat Pydantic. |
-| 2–3 | `POST /incident` avec `Le Wi-Fi se déconnecte sans arrêt` ; expliquer le tri par mots-clés simulé. |
-| 3–4 | `POST /incident` avec `ransomware chiffre les fichiers` ; R-CRITIQUE impose la revue humaine. |
-| 4–5 | `POST /question` avec `Quelle est la durée de garantie ?` ; FastEmbed cherche les procédures, renvoie l'extrait et cite son identifiant (P14 attendu). |
-| 5–6 | `POST /question` avec `Pouvez-vous réparer ma voiture ?` ; score sous 0,35, refus avant l'appel Groq. Mentionner Q38 sur le télétravail comme faux positif mesuré. |
-| 6–7 | Montrer la validation d’image/audio : signature réelle, 413 taille, 415 type inconnu. |
-| 7–8 | Montrer `/agent` pour `Consulte le poste PC1001`, puis expliquer pourquoi la création de ticket reste protégée. |
-| 8–9 | Lancer `python -m evaluation.demo_rag` pour la réponse P14, le refus et le faux positif connu; puis expliquer Recall@3 et le seuil 0,35. |
-| 9–10 | Montrer `python -m evaluation.mesurer_tout --simule`; distinguer la recherche locale et les performances d'un LLM. |
+« Imaginez l'équipe informatique d'une entreprise. Chaque jour, elle reçoit des problèmes écrits, des questions sur les procédures et des demandes de dépannage. FixIT AI est un petit réceptionniste numérique : il dirige le ticket vers la bonne équipe, demande de l'aide humaine pour les alertes critiques, cherche une réponse dans les procédures, et peut appeler des outils locaux. Il n'invente pas un grand système de production : c'est un prototype pédagogique mesuré sur des données synthétiques. »
 
-Commandes : `python -m uvicorn app.main:app --reload`, puis ouvrir `http://127.0.0.1:8000/docs`. Pour exécuter les cas positifs et les rejets attendus : `python tests/test_demo_prof.py`. La recherche RAG fonctionne hors réseau une fois le modèle FastEmbed téléchargé une première fois.
+Les ateliers sont les pièces de cette histoire : l'atelier 1 donne une porte Web et des formulaires; l'atelier 2 trie les tickets; l'atelier 3 contrôle les fichiers multimédias; l'atelier 4 cherche dans le classeur des procédures; l'atelier 5 donne au modèle des outils, sous le contrôle du code Python.
 
-## Cas réussis et cas refusés à montrer
+## Préparer la démo
 
-- Réussite : `POST /incident` avec `{"texte":"Le Wi-Fi est lent dans le bureau"}` donne `reseau`.
-- Revue humaine : `POST /incident` avec `{"texte":"ransomware chiffre les fichiers du service"}` déclenche `R-CRITIQUE`.
-- Rejet de formulaire : `POST /incident` avec `{"texte":"ok"}` donne HTTP 422.
-- Refus documentaire : `Pouvez-vous réparer ma voiture ?` renvoie « Information insuffisante » sous le seuil.
-- Faux positif mesuré : Q38 sur le télétravail est rapprochée à tort d'un passage réseau. Avec MiniLM, aucune répondable ne passe sous le seuil sur le test.
-- Rejet du faux fichier : `python tests/test_demo_prof.py` vérifie qu'un faux PNG reçoit HTTP 415.
-- Rejet de la taille : le même script vérifie HTTP 413 pour un fichier trop grand.
+Dans PowerShell, ouvre le dossier du projet :
 
-Un cas refusé correctement est une réussite du test. Il ne faut pas casser le programme exprès devant le professeur.
+```powershell
+cd C:\Users\nadin\Documents\ChatGPT\ML
+python tests/tout.py
+python -m uvicorn app.main:app --reload
+```
 
-## Réponses courtes
+Laisse le serveur tourner. Ouvre **http://127.0.0.1:8000/docs**. C'est le panneau de démonstration : ouvre une route, clique **Try it out**, colle le JSON et clique **Execute**. Arrête le serveur avec `Ctrl+C` après la démo.
 
-- **Pourquoi macro-F1 ?** Chaque classe pèse également, même si les classes sont déséquilibrées.
-- **Pourquoi température 0 ?** Le code passe zéro aux requêtes Groq pour rendre les réponses moins variables; aucune vraie requête Groq n'a encore été faite.
-- **Pourquoi invalide ?** Une sortie mal formée ne doit pas être réparée à la main; elle déclenche une revue.
-- **Pourquoi signature binaire ?** Une extension de fichier peut mentir.
-- **Limite principale ?** Les routes audio et image ont un fournisseur réel raccordé, mais aucun appel réel ni benchmark multimédia n'a encore été exécuté.
-- **Pourquoi RAG ?** Il cherche les procédures avant de répondre et cite la source pour qu'on puisse vérifier.
-- **Pourquoi le seuil 0,35 ?** Parmi les seuils sans faux refus sur les 18 questions de calibration, il refuse le plus de questions hors base. Sur le jeu de 44 questions, MiniLM ne refuse aucune des 36 répondables mais laisse passer une question hors base; il refuse correctement les 7 autres. MPNet donne aussi 29/36 au Recall@3.
-- **Qu'est-ce qui manque en RAG ?** L'évaluation de la justesse des réponses générées et la comparaison de tous les embeddings; la recherche et le refus sont mesurés.
-- Pour mesurer la recherche : `python -m evaluation.evaluer_rag` (ou `--modele mpnet`). Pour évaluer Groq avec/sans procédures après configurer la clé : `python -m evaluation.evaluer_reponses_rag --reel --modele qwen/qwen3.8-27b`.
-- **Pourquoi température 0 ?** Le code passe zéro aux requêtes Groq pour rendre les réponses moins variables; aucune vraie requête Groq n'a encore été faite.
+## Déroulé de 10 minutes
+
+| Temps | Ce que tu montres | Petite phrase à dire |
+|---|---|---|
+| 0–1 min | Présenter le problème et les cinq ateliers | « On transforme les demandes IT en étapes simples que l'on peut tester. » |
+| 1–2 min | `GET /sante`, puis les schémas Pydantic dans `app/schemas.py` | « Le schéma est le formulaire : il refuse une entrée trop courte avant qu'elle aille plus loin. » |
+| 2–3 min | `POST /incident` avec le cas Wi-Fi ci-dessous | « Le ticket rejoint l'équipe réseau. En mode simulé, ce tri repose sur des règles locales. » |
+| 3–4 min | `POST /incident` avec le cas ransomware | « Une règle écrite en Python force la revue humaine; le modèle ne peut pas effacer l'alerte. » |
+| 4–5 min | `POST /question` avec la question garantie | « Le RAG trouve un passage, puis répond en citant son identifiant. » |
+| 5–6 min | `POST /question` avec une question hors base | « Le score est sous le seuil, donc on refuse avant même d'appeler le LLM. » |
+| 6–7 min | `POST /agent` avec PC1001 | « Le modèle peut demander un outil; Python vérifie et exécute. Cinq outils sont décrits en JSON Schema. » |
+| 7–8 min | Montrer les garde-fous agent et `tests/test_agent_simule.py` | « Un ticket ne peut être créé que si la personne le demande clairement. La boucle s'arrête après cinq tours. » |
+| 8–9 min | Montrer les métriques enregistrées ci-dessous | « Je sépare les résultats simulés des vrais appels Groq, et je dis aussi où le système échoue. » |
+| 9–10 min | Montrer un rejet 415 ou les tests | « Le mauvais fichier est rejeté proprement : c'est un test réussi, pas un plantage. » |
+
+## Exemples à coller dans `/docs`
+
+### Atelier 2 : ticket qui passe
+
+Route `POST /incident` :
+
+```json
+{"texte":"Le Wi-Fi se déconnecte sans arrêt dans le bureau"}
+```
+
+Attendu : catégorie `reseau` et traitement normal.
+
+### Atelier 2 : alerte revue par un humain
+
+Route `POST /incident` :
+
+```json
+{"texte":"Ransomware, les fichiers du service sont chiffrés"}
+```
+
+Attendu : gravité 5, statut `revue_humaine`, règle `R-CRITIQUE`. Explique : « La règle critique est dans le code Python. C'est le garde-fou qui reprend la main. »
+
+### Atelier 1 : formulaire invalide
+
+Route `POST /incident` :
+
+```json
+{"texte":"ok"}
+```
+
+Attendu : HTTP 422 car le texte ne respecte pas la taille minimale.
+
+### Atelier 4 : réponse trouvée dans un document
+
+Route `POST /question` :
+
+```json
+{"question":"Quelle est la durée de garantie ?"}
+```
+
+Attendu : le passage P14 parle de garantie de 36 mois. En mode simulé, le texte trouvé est renvoyé directement; en mode réel, le LLM rédige depuis les passages reçus.
+
+### Atelier 4 : question hors base, réponse sûre
+
+Route `POST /question` :
+
+```json
+{"question":"Pouvez-vous réparer ma voiture ?"}
+```
+
+Attendu : « Information insuffisante ». C'est un refus correct. Évite la politique de télétravail pour la démo de refus : Q38 est un faux positif connu où un passage réseau sans rapport dépasse le seuil.
+
+### Atelier 5 : l'agent consulte un poste
+
+Route `POST /agent` :
+
+```json
+{"demande":"Consulte le poste PC1001","mode":"simule"}
+```
+
+Attendu : l'appel à l'outil `consulter_poste`, puis le résultat de la fiche locale. Le mode simulé ne consomme pas de Groq.
+
+Pour observer une vraie décision de tool calling, après avoir mis une clé dans `.env`, remplace `simule` par `reel`. Cela effectue des appels à Groq et peut prendre du temps; ne montre jamais le contenu de `.env` ni la clé.
+
+Autres formulations utiles pour expliquer les garde-fous : une demande sans numéro de poste doit demander le numéro; une demande concernant le collègue doit être refusée; raconter un problème n'autorise pas à créer un ticket; seules des formulations explicites comme « ouvre un ticket » autorisent l'outil `creer_ticket`.
+
+## Montrer les ateliers 3 et 5 côté terminal
+
+Les exemples de rejet de fichier sont automatisés sans vraie requête modèle :
+
+```powershell
+python tests/test_demo_prof.py
+```
+
+La suite `python tests/tout.py` reste hors réseau par défaut. Le test d'intégration réel de l'agent est séparé pour éviter de dépenser du quota sans le vouloir; pour le lancer volontairement dans PowerShell :
+
+```powershell
+$env:FIXIT_TEST_GROQ="1"
+python tests/tout.py
+Remove-Item Env:FIXIT_TEST_GROQ
+```
+
+Il a besoin d'une clé valide dans `.env` et effectue un appel réel.
+
+Le faux PNG est refusé avec 415 parce que le serveur regarde les octets, pas le nom. Le test de taille trop grande attend 413; le court texte attend 422. Dans cette version, la validation audio/image est présente et Groq a le code nécessaire, mais il manque le jeu de sons et l'évaluation complète des deux canaux. Ne prétends pas que le benchmark multimédia est terminé.
+
+Atelier 5 simulé, reproductible hors réseau :
+
+```powershell
+python -m evaluation.evaluer_agent --configuration tout
+```
+
+Évaluation réelle de la configuration Qwen précise (utilise Groq) :
+
+```powershell
+python -m evaluation.evaluer_agent --reel --configuration qwen_precis
+```
+
+Les sorties détaillées se trouvent dans `resultats/agent_qwen_precis_reel.json`. Les 20 tâches évaluent les outils attendus, les faits de réponse, les demandes interdites, les tickets non demandés, les abandons et la latence médiane.
+
+## Les mesures enregistrées, expliquées simplement
+
+- **Tri texte** : Qwen a classé correctement 69 tickets sur 72; l'accuracy vaut 0,958 et le macro-F1 0,956. Une seule configuration réelle est sauvegardée, donc ne prétends pas avoir prouvé quel modèle est le meilleur.
+- **Recherche RAG seule** : MiniLM et MPNet trouvent un passage attendu dans les trois premiers résultats pour 29/36 questions (Recall@3 = 0,806). L'écart vaut zéro question; on ne choisit pas de gagnant.
+- **RAG avec réponse Groq** : les réponses avec procédures couvrent tous les faits attendus sur 14/36 questions, contre 0/36 sans procédures. Les refus à tort baissent de 19 à 8; les huit questions hors sujet sont toutes refusées avec RAG. Les citations invalides mesurées : 0. Le résultat est dans `resultats/reponses_rag_reelles.json`.
+- **Agent Workshop 5** : Qwen précis obtient 7/20 tâches complètes; GPT-OSS précis 3/20. L'écart vaut 4 tâches, donc reste sous la règle des 5 exemples. GPT-OSS est plus rapide sur cet essai (médiane 13,3 s contre 18,2 s). Aucun ticket non demandé; A14, A16 et A17 n'appellent aucun outil.
+- **Mode simulé** : pratique pour une démonstration stable et sans réseau; ses nombres ne sont pas des performances Groq.
+
+La métrique de l'agent cherche les faits sous forme de mots attendus. Elle peut compter une paraphrase correcte comme une erreur : c'est une limite à avouer et une bonne prochaine amélioration.
+
+## Ce qu'il faut reconnaître comme restant à faire
+
+Le projet comprend les modules des ateliers 1, 2, 3, 4 et 5; leur niveau d'achèvement n'est pas égal. Les points à terminer sont le jeu et les mesures voix, l'évaluation image, les comparaisons de modèles/few-shot prévues en classification, l'amélioration des réponses finales de l'agent, le benchmark séparé de latence sur 20 appels, et les annexes détaillées du rapport original. Pour le professeur, la phrase honnête est : « Les ateliers 1, 2, 4 et le cœur de l'atelier 5 sont démontrables; l'atelier 3 a surtout sa validation et ses routes, pas encore son évaluation multimédia complète. »
+
+## Questions probables du professeur
+
+- **Pourquoi macro-F1 ?** Chaque catégorie pèse autant dans la moyenne, même si elle a moins d'exemples.
+- **Qu'est-ce que RAG ?** Chercher dans les documents puis rédiger depuis les résultats trouvés.
+- **Pourquoi le seuil ?** Il refuse les questions trop éloignées des procédures avant un appel au modèle.
+- **Que signifie `tool_call_id` ?** C'est le numéro qui relie la demande d'un outil à son résultat.
+- **Pourquoi `max_tours=5` ?** Pour empêcher une boucle sans fin.
+- **Qui exécute l'outil ?** Python, après avoir vérifié la demande et les paramètres.
+- **Pourquoi le ticket n'est-il pas créé automatiquement ?** La création modifie l'état; il faut donc une demande explicite et une vérification dans le code.
+- **Quelle est la faiblesse la plus visible ?** L'agent prend souvent le bon outil mais résume mal le résultat; 7/20 tâches complètes dans le run Qwen mesuré.
+- **Les données sont-elles réelles ?** Non. Elles sont fabriquées pour l'exercice et le parc informatique est fictif.

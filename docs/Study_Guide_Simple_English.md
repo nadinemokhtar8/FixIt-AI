@@ -4,18 +4,19 @@ This guide uses small words on purpose. It is for learning and for explaining th
 
 ## The project in one sentence
 
-FixIT AI is a small help-desk assistant demo: it reads a problem, puts it in a team bucket, flags dangerous problems for a person, looks up a tiny set of help notes, and demonstrates one computer lookup tool.
+FixIT AI is a small help-desk assistant demo: it reads a problem, puts it in a team bucket, flags dangerous problems for a person, looks up a tiny set of help notes, and can ask a language model to use local support tools.
 
 Think of a school office. A student gives a note saying “the Wi-Fi is broken.” FixIT puts that note in the network tray. If the note says “ransomware,” FixIT raises its hand and asks a human for help. If someone asks a question, FixIT looks in the instruction book and points to the page it used. It should not pretend that every answer is certain.
 
 ## Important honesty: what this version really does
 
-- The default demo is **simulated**. It uses simple word rules. It is not an AI model.
-- There is Groq connection code for text, audio, image, and RAG answer calls. No real model call or real LLM benchmark has been run here.
+- The default demo is **simulated**. It uses simple word rules and a deterministic pretend agent. It is not an AI model.
+- Real Groq calls were run for text classification, RAG answer generation, and three Workshop 5 agent settings. The saved JSON files under `resultats/` contain those runs. Audio and image calls were not benchmarked.
 - The question route now uses the local MiniLM embedding model to find procedure passages. It checks a measured refusal threshold before any Groq answer call. Simulated answers quote the retrieved passage.
-- The agent route is a simple pattern matcher. It is not yet the Workshop 5 LLM tool-calling loop.
+- Workshop 5 is implemented: `/agent` has five JSON Schema tools, a real Groq tool-calling loop, argument checks, a five-turn limit, and a code guard against unrequested tickets. The local simulated mode is still a predictable rule based demo.
 - The CSV data and generated error pictures are examples made for the project, not real company records.
 - `python -m evaluation.mesurer_tout --simule` reports the local rule demo. Never call that a Groq score.
+- Workshop 5 real results are mixed: Qwen chose the expected tools on 19/20 tasks, but only 7/20 final answers contained every required fact. A correct tool choice does not guarantee a good explanation afterward.
 
 ## RAG: search first, answer second
 
@@ -44,7 +45,7 @@ python -m pip install -r requirements.txt
 python tests/tout.py
 ```
 
-The test command should end with **`23/23 tests réussis`**. The tests include expected rejections. A test can pass by proving that bad input is refused correctly.
+The test command should end with **`32/32 tests réussis`** (or a newer count if tests have been added). The tests include expected rejections. A test can pass by proving that bad input is refused correctly.
 
 Start the web API with:
 
@@ -127,12 +128,12 @@ The brief adds up six core items to 14 points. There are separate demonstration 
 
 | Points | What the teacher wants | Plain meaning | Current state |
 |---:|---|---|---|
-| 2 | API, Pydantic contract, simulated/real modes, secret in `.env` | A clear front door, checked forms, and a secret kept private | API and schemas exist; some Groq calls are connected; no real call tested |
+| 2 | API, Pydantic contract, simulated/real modes, secret in `.env` | A clear front door, checked forms, and a secret kept private | API and schemas exist; real Groq text, RAG, and agent runs are saved in `resultats/` |
 | 2 | Constrained output and a business rule | Allowed labels and a code rule that can overrule a guess | Categories and R-CRITIQUE work |
 | 1 | “I do not know” / human review justified by a measured threshold | Refuse uncertain cases using evidence | RAG thresholds are measured; each has one false acceptance on the held-out unknown questions, which must be discussed |
-| 4 | Agent, at least 3 JSON Schema tools, max turns, no unasked action | Model asks for tools; code checks each action | **Mostly missing:** current `/agent` is a simple pattern matcher |
-| 3 | At least 20 labelled examples plus a metric | Try the system on known examples and count results | 72 synthetic tickets and hand-written metrics exist; full evaluator is missing |
-| 2 | Controlled comparison, change one thing, count examples of difference | Fairly compare two versions | **Missing:** no full controlled model comparisons |
+| 4 | Agent, at least 3 JSON Schema tools, max turns, no unasked action | Model asks for tools; code checks each action | Five tools, a 5-turn loop, ticket guard, tests, and three agent configurations exist; the real answer score still needs improvement |
+| 3 | At least 20 labelled examples plus a metric | Try the system on known examples and count results | 72 synthetic tickets and hand-written metrics exist; a real Qwen run is saved |
+| 2 | Controlled comparison, change one thing, count examples of difference | Fairly compare two versions | Agent model and tool-description comparisons are measured; a full three-model classification comparison is still missing |
 
 The brief also asks for a demo (successful case, refused/review case, handled error) and gives bonus marks for media, RAG, error diagnosis, and latency. Those are additional expectations, not part of the 14-point sum above.
 
@@ -140,15 +141,20 @@ The brief also asks for a demo (successful case, refused/review case, handled er
 
 **Yes.** The project brief itself maps “the agent and its tools” to Workshop 5. The key idea is: the model can suggest a tool and arguments, but the Python program checks and runs that tool. The program must not let the model secretly create a ticket or loop forever.
 
-In a complete Workshop 5 version, expect to explain:
+In Workshop 5, explain it like this:
 
 1. A tool is an ordinary Python function, such as looking up `PC1001`.
 2. A JSON Schema is a small form describing the tool's inputs.
 3. `tool_call_id` connects the model's request to the tool's result.
 4. `max_tours=5` stops the conversation from looping forever.
 5. The program, not the model, enforces safety rules.
+6. `app/agent.py` keeps a conversation: user asks, model requests a tool, Python runs it, its result is sent back with the matching `tool_call_id`, then the model writes the final answer.
+7. `app/outils.py` has five tools: read a computer record, check warranty, calculate SLA, search a procedure, and create a ticket.
+8. `evaluation/evaluer_agent.py` runs 20 tasks and checks chosen tools and required answer facts. Run `python -m evaluation.evaluer_agent --reel --configuration qwen_precis` to repeat the real Qwen run.
 
-In this checkout, those are concepts in the brief, but the full loop, schemas, five-tool set, and agent evaluation have **not** been implemented. Do not claim they are complete in this demo.
+The real Qwen precise-schema result is **19/20 correct tool sequences and 7/20 fully correct tasks**. The GPT-OSS precise-schema result is 18/20 tools and 3/20 full tasks. Their full-task difference is 4, below the project's 5-example rule; GPT-OSS was faster in this run (median 13.3 seconds vs 18.2 seconds). Report that trade-off and do not claim a reliable winner. Both had zero unrequested tickets and zero failures on A14/A16/A17. The Qwen vague-schema run got 6/20 tasks right, made one extra tool call on A08, and reached the 5-turn cap once. Full traces are in the three `resultats/agent_*_reel.json` files.
+
+One honest weakness: the evaluator checks required words in the final answer. This is a simple school metric, so a paraphrase may be marked wrong even if a person would accept it. It also found many cases where the tool was right but the written answer missed a required fact. The next improvement is to make the agent summarize tool results with a short checked template, then measure again.
 
 ## Explain the main files like you are five
 
@@ -161,7 +167,7 @@ In this checkout, those are concepts in the brief, but the full loop, schemas, f
 | `app/fournisseurs.py` | The switch between the pretend helper and the Groq service. |
 | `app/validation_fichiers.py` | The doorman. It checks file size and real file signature. |
 | `app/outils.py` | Small local actions, such as looking up a pretend computer. |
-| `app/agent.py` | A tiny demo that notices a computer number; it is not yet a full AI agent. |
+| `app/agent.py` | The Workshop 5 brain: it asks the model for tools, checks each request, runs it, and sends the result back. |
 | `app/embeddings.py`, `app/recherche.py`, `app/decoupage.py`, `app/rag.py` | Turn procedures into vectors, find close passages, apply the refusal threshold, and return a cited passage. |
 | `evaluation/metriques.py` | The scorekeeper. It counts correct and incorrect answers by hand. |
 | `data/tickets.csv` | Practice notes with the expected team written beside each one. |
@@ -197,7 +203,7 @@ In this checkout, those are concepts in the brief, but the full loop, schemas, f
 24. **What is MRR?** A score that rewards the expected passage for appearing near the top.
 25. **What happens below threshold?** “Information insufficient”; the Groq answer method is not called.
 26. **What is an agent supposed to do?** Choose a permitted tool; the program checks before running it.
-27. **What is still missing?** The full LLM agent, controlled comparisons, answer-quality evaluation, and real media evaluation.
+27. **What is still missing?** A complete voice dataset and benchmark, image benchmark, all planned controlled model comparisons, and improvement of the agent's final-answer quality.
 28. **What is a passage?** One small piece of a procedure.
 29. **Why split documents into pieces?** It is easier to find one helpful paragraph than search a whole book.
 30. **What is an embedding?** A list of numbers that represents what a sentence means.
@@ -229,15 +235,22 @@ In this checkout, those are concepts in the brief, but the full loop, schemas, f
 56. **What does real mode add?** Groq writes an answer using only the retrieved passages.
 57. **What does simulated mode add?** It lets us show search without a network call by returning the passage itself.
 
-## What is missing before saying the original brief is complete?
+## The workshop story, from the front door to the helper
 
-1. Full agent tool-calling loop, five JSON Schemas, `tool_call_id`, max-turn test, and safety evaluations.
-2. Run the RAG answer-quality evaluator after adding a Groq key, and compare both embeddings. The local embedding search, source citation, measured threshold, pre-LLM refusal, and evaluator script are implemented.
-3. Full test sets for 20 real-style voice messages and 20 image examples; voice files and transcription cache.
-4. Evaluators for the three text models, few-shot comparison, voice, images, agent configurations, and latency. A real RAG answer evaluator is ready but has not been run.
-5. Real Groq run with the student's key, saved result JSON, and honest analysis. No result should be invented.
-6. Better source verification and an access-control check before reading another employee's computer record.
-7. The complete French report appendices: every source line explained, 40+ glossary entries, 50+ oral questions, full result tables and failure analysis.
-8. Additional tests requested by the brief (including every API route, 413, all data consistency checks, and agent safety edge cases).
+Imagine the IT desk as a little office with five rooms:
 
-This is the honest answer if asked: “I have a working educational prototype and a rehearsable safe-failure demo. The full research and evaluation scope is not complete yet.”
+1. **Workshop 1 — the front desk.** `app/main.py` gives the project web doors like `/incident`; `app/schemas.py` checks the forms. Run the server with `python -m uvicorn app.main:app --reload`, then use `http://127.0.0.1:8000/docs`.
+2. **Workshop 2 — the sorting desk.** `app/classifieur.py` assigns one of four support teams. `evaluation/metriques.py` counts correct and mistaken labels. A real Qwen run on 72 tickets scored 69/72 correct (accuracy 0.958) and macro-F1 0.956. This is one model run, not a comparison of all three models from the brief.
+3. **Workshop 3 — the noisy mail room.** `app/validation_fichiers.py` checks real file bytes and size before accepting audio or images. `app/fournisseurs.py` has Groq/Whisper and vision call code, but there are no audio recordings or full audio/image benchmark runs in this project. The image folder has generated examples; it still needs a scored image evaluation. So explain this as a partial workshop, not a finished multimodal benchmark.
+4. **Workshop 4 — the library.** `app/decoupage.py` makes passages from the procedure books; `app/embeddings.py` and `app/recherche.py` find likely pages; `app/rag.py` refuses when the match is too weak, then asks Groq to answer from passages and checks citations. Search-only Recall@3 is 29/36 for both MiniLM and MPNet. On the real answer comparison, RAG covered all expected facts on 14/36 answerable questions; without RAG it covered 0/36. RAG also had 8 false refusals versus 19 without RAG, and all 8 out-of-scope questions were refused with RAG. This shows a measured improvement, but 14/36 also means the answer quality needs work. See `resultats/reponses_rag_reelles.json`.
+5. **Workshop 5 — the assistant with hands.** `app/agent.py` offers five tools described by JSON Schema. The model chooses; Python validates arguments and decides whether to run them. `tool_call_id` matches a tool answer to the request, and `max_tours=5` prevents endless looping. `creer_ticket` has a separate code guard: no explicit request, no new ticket. Qwen had 7/20 fully correct tasks and GPT-OSS 3/20; the four-task gap is below the five-example rule. GPT-OSS was faster in this run. Neither run created an unrequested ticket. The details are in `resultats/agent_*_reel.json`.
+
+## What is still missing before the original brief is fully complete?
+
+- Workshop 3 needs audio files, transcription cache, end-to-end WER/classification measurements, and an image evaluator.
+- Workshop 2 needs the planned model-to-model and few-shot comparisons. Only one real text classification run is saved.
+- Workshop 5 has real Qwen and GPT-OSS runs on the same task set, plus the precise/vague schema comparison. The final response checker is simple word matching and misses valid paraphrases; improving that measurement and the model's summaries would help.
+- The latency bonus asks for 20 repeated calls and min/median/max; the current agent evaluator reports task median, not that separate 20-repeat classifier benchmark.
+- The long report and demo guide should be treated as study notes; they do not yet provide every requested line-by-line code explanation and every appendix in the original brief.
+
+The honest presentation line is: “The core route, measured RAG, and Workshop 5 tool loop are implemented. I can show their tests and real saved runs. The media benchmarks and some planned comparisons remain incomplete, and the agent's final answers are the clearest weakness.”

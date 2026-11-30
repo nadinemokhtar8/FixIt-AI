@@ -1,6 +1,6 @@
 # FixIT AI
 
-Prototype pédagogique de tri d'incidents, recherche RAG dans des procédures et agent à outils. Le mode par défaut est simulé. La recherche utilise FastEmbed localement et le seuil de refus est calibré sur des questions séparées; ces résultats ne mesurent pas un LLM générateur. Groq est raccordé au tri texte, à l'audio, à l'image et à la génération RAG; les comparaisons complètes ne sont pas encore raccordées.
+Prototype pédagogique des ateliers 1 à 5 : API, tri d'incidents, validation multimédia, RAG et agent avec outils. Le mode par défaut est simulé. Des mesures Groq réelles sont sauvegardées pour le tri, les réponses RAG et deux configurations de l'agent; les évaluations audio et image complètes et plusieurs comparaisons de modèles restent à faire.
 
 ## Installation et lancement
 
@@ -15,7 +15,7 @@ python -m evaluation.evaluer_rag
 python -m uvicorn app.main:app --reload
 ```
 
-Ouvrir http://127.0.0.1:8000/docs. Au premier lancement, FastEmbed peut télécharger MiniLM (384 dimensions); il sera ensuite mis en cache localement. Pour utiliser Groq, ajouter `GROQ_API_KEY` dans `.env` et définir `FIXIT_MODE=reel`. La commande `python -m evaluation.mesurer_tout --reel` ne lance pas encore les comparaisons complètes. La mesure RAG évalue seulement la recherche locale, pas les réponses d'un LLM.
+Ouvrir http://127.0.0.1:8000/docs. Au premier lancement, FastEmbed peut télécharger MiniLM; il sera ensuite mis en cache localement. Pour utiliser Groq, ajouter `GROQ_API_KEY` dans `.env` et ne jamais partager ce fichier. L'agent accepte aussi `{"demande":"Consulte le poste PC1001","mode":"reel"}` pour un appel réel, ou `"mode":"simule"` pour une démo hors réseau.
 
 Pour préparer la démonstration orale, lire [le guide simplifié en anglais](docs/Study_Guide_Simple_English.md). Pour les exemples réussis et refusés exécutables, lancer `python tests/test_demo_prof.py`.
 
@@ -23,7 +23,36 @@ Pour mesurer Recall@1/3/5, MRR, le seuil et les passages manqués, lancer `pytho
 
 Démo orale RAG avec un cas répondu, un refus et le faux positif connu Q38 : `python -m evaluation.demo_rag`.
 
-Lancer l'évaluation des réponses (sans inventer de résultat simulé) : `python -m evaluation.evaluer_reponses_rag`. Après avoir configuré `.env` avec une vraie clé Groq, lancer `python -m evaluation.evaluer_reponses_rag --reel --modele qwen/qwen3.8-27b`. Cela compare la réponse sans procédures à la réponse RAG; les appels sont pausés selon les limites configurées et le parcours complet peut prendre plusieurs minutes.
+Lancer l'évaluation des réponses RAG : `python -m evaluation.evaluer_reponses_rag --reel --modele qwen/qwen3.8-27b`. Cela compare sans procédures et avec RAG sur les mêmes questions. Un run a déjà été sauvegardé dans `resultats/reponses_rag_reelles.json`.
+
+## Workshop 5 — agent à outils
+
+L'agent dispose de cinq outils dans `app/outils.py` : consulter un poste, vérifier sa garantie, calculer un délai SLA, chercher une procédure et créer un ticket. `app/agent.py` décrit les outils en JSON Schema, exécute une boucle limitée à cinq tours, valide les arguments et bloque la création d'un ticket sans demande explicite.
+
+Évaluation hors réseau :
+
+```powershell
+python -m evaluation.evaluer_agent --configuration tout
+```
+
+Évaluation Groq réelle pour une configuration :
+
+```powershell
+python -m evaluation.evaluer_agent --reel --configuration qwen_precis
+python -m evaluation.evaluer_agent --reel --configuration oss_precis
+python -m evaluation.evaluer_agent --reel --configuration qwen_vague
+```
+
+Les JSON sauvegardent les traces et les scores dans `resultats/`. Le résultat Qwen précis actuel est 19/20 bons choix d'outils, 7/20 tâches entièrement réussies, et zéro ticket non demandé. Les tâches A14, A16 et A17 sont refusées sans appel d'outil. Ces chiffres sont une mesure réelle de cette exécution, pas une garantie générale.
+
+## État des mesures
+
+- Tri : Qwen a obtenu 69/72 tickets corrects (accuracy 0,958; macro-F1 0,956). La comparaison complète des trois modèles et du few-shot n'est pas encore faite.
+- RAG recherche : `resultats/rag_minilm.json` et `resultats/rag_mpnet.json` contiennent Recall@k, MRR et les seuils. Les deux modèles ont Recall@3 de 29/36.
+- RAG génération : 14/36 questions répondables ont tous les faits attendus avec RAG, contre 0/36 sans documents; 8/8 questions hors base ont été refusées avec RAG. Voir `resultats/reponses_rag_reelles.json`.
+- Média : validation des signatures et tailles existe, mais les fichiers audio et les évaluations multimédia de bout en bout restent incomplets.
+
+Lire [le guide de soutenance](docs/Guide_soutenance.md) pour le récit, les requêtes à coller dans Swagger, les tests positifs/négatifs et les limites à expliquer.
 
 ## Routes
 

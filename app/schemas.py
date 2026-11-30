@@ -38,6 +38,7 @@ class ReponseRAG(BaseModel):
 
 class AgentEntree(BaseModel):
     demande: str = Field(min_length=3, max_length=2000)
+    mode: Literal["simule", "reel"] | None = None
 
 class AgentSortie(BaseModel):
     reponse: str

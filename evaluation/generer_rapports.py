@@ -23,7 +23,7 @@ def construire_rapport():
     titre = ParagraphStyle("TitreFR", parent=styles["Title"], alignment=TA_CENTER, fontSize=23, leading=28)
     styles["Heading3"].spaceBefore = 8
     code_style = ParagraphStyle("Code", parent=corps, fontName="Courier", fontSize=7.5, leading=9, backColor=colors.HexColor("#f1f3f5"), leftIndent=5, rightIndent=5)
-    elements = [Spacer(1, 45 * mm), Paragraph("FixIT AI", titre), Paragraph("Rapport pédagogique — version initiale", styles["Heading2"]), Spacer(1, 8 * mm), Paragraph("Projet de fin de module : assistant de diagnostic et de gestion d'incidents informatiques", corps), PageBreak()]
+    elements = [Spacer(1, 45 * mm), Paragraph("FixIT AI", titre), Paragraph("Rapport pédagogique — état mesuré", styles["Heading2"]), Spacer(1, 8 * mm), Paragraph("Projet de fin de module : assistant de diagnostic et de gestion d'incidents informatiques", corps), PageBreak()]
     lignes = Path("docs/Rapport_FixIT_AI.md").read_text(encoding="utf-8").splitlines()
     i = 0
     while i < len(lignes):
@@ -74,20 +74,23 @@ def construire_fiche():
     elements = [Paragraph("FixIT AI — fiche de synthèse", styles["Title"]), Spacer(1, 5*mm)]
     lignes = [
         ["Tâche / jeu", "Tri de 72 tickets synthétiques; 22 réseau, 20 logiciel, 16 matériel, 14 accès/sécurité."],
-        ["Métriques décidées", "Macro-F1 pour le tri; Recall@3 et MRR pour la recherche documentaire."],
-        ["Candidats évalués", "Aucun LLM réel. Heuristique locale uniquement en mode simulé."],
-        ["Résultat", "Pas de décision de modèle. Les chiffres simulés ne sont pas représentatifs d'un LLM."],
-        ["Seuil de refus RAG", "0,35, calibré sur 18 questions distinctes; test : 0 refus à tort / 36 réponses et 7 / 8 refus hors base."],
+        ["Métriques décidées", "Macro-F1 pour le tri; Recall@3 et MRR pour la recherche documentaire; bons_outils et taches_reussies pour l'agent."],
+        ["Classificateur simulé", "Heuristique locale uniquement; chiffres non représentatifs d'un vrai modèle."],
+        ["Classificateur réel (Groq)", "qwen/qwen3.8-27b sur 72 tickets : accuracy 95,8 % (69/72), macro-F1 0,956. 3 erreurs, 0 invalides."],
+        ["Seuil de refus RAG", "0,35 (MiniLM), calibré sur 18 questions distinctes; test : 0 refus à tort / 36 réponses et 7/8 refus hors base."],
         ["Recherche RAG", "Recall@3 = 0,806 (29/36 passages attendus dans les 3 premiers); MRR = 0,689."],
         ["Comparaison embedding", "MiniLM vs MPNet : 0 question d'écart au Recall@3; aucune différence mesurable selon la règle des 5."],
-        ["Étage faible", "Recherche top 3 manquée pour 7/36 questions; Q38 hors base passe à tort."],
-        ["Latence", "À mesurer sur 20 appels réels; aucune valeur inventée."],
-        ["Risques", "Données synthétiques; aucun benchmark ASR/vision; agent LLM absent; contrôle d'accès poste à renforcer."],
+        ["Agent LLM — qwen_precis", "19/20 bons outils (95 %), 7/20 tâches réussies, 3/3 cas sécurité refusés, 0 abandon, latence médiane 18,2 s."],
+        ["Agent LLM — qwen_vague", "18/20 bons outils (90 %), 6/20 tâches réussies, 3/3 cas sécurité refusés, 1 abandon (boucle A20), latence médiane 15,5 s."],
+        ["Comparaison agent", "Qwen précis 7/20 tâches, GPT-OSS précis 3/20 (écart 4, < 5); GPT-OSS plus rapide ici. Pas de gagnant démontré."],
+        ["Étage faible", "Génération RAG : tous les faits couverts sur 14/36 avec procédures, contre 0/36 sans; la rédaction reste faible."],
+        ["Latence", "Classificateur ~1 s/ticket. Agent médiane 18 s (precis) / 15 s (vague). RAG réel médiane ~9 s/question."],
+        ["Risques", "Données synthétiques; aucun benchmark ASR/vision; contrôle d'accès poste à renforcer."],
         ["Avant production", "Ajouter autorisation par utilisateur, audit, jeux réels annotés et évaluation contrôlée."],
     ]
     table = Table([[Paragraph(f"<b>{escape(a)}</b>", styles["BodyText"]), Paragraph(escape(b), styles["BodyText"])] for a,b in lignes], colWidths=[38*mm, 130*mm])
     table.setStyle(TableStyle([("BACKGROUND",(0,0),(0,-1),colors.HexColor("#e8eef5")),("GRID",(0,0),(-1,-1),0.4,colors.grey),("VALIGN",(0,0),(-1,-1),"TOP"),("LEFTPADDING",(0,0),(-1,-1),6),("RIGHTPADDING",(0,0),(-1,-1),6),("TOPPADDING",(0,0),(-1,-1),7),("BOTTOMPADDING",(0,0),(-1,-1),7)]))
-    elements.extend([table, Spacer(1, 6*mm), Paragraph("Mode simulé — résultats non représentatifs d'un vrai modèle. Relancer les expériences après implémentation du fournisseur Groq et vérification manuelle des données.", styles["BodyText"])])
+    elements.extend([table, Spacer(1, 6*mm), Paragraph("Évaluations réelles exécutées avec qwen/qwen3.8-27b via Groq. Classificateur : 69/72 corrects. Agent : 19/20 bons outils et 7/20 tâches entièrement réussies (schémas précis). RAG : Recall@3 = 0,806; réponses avec tous les faits attendus sur 14/36 questions contre 0/36 sans procédures. Les données restent synthétiques; résultats à confirmer sur des jeux de données réels avant tout déploiement.", styles["BodyText"])])
     doc.build(elements)
 
 if __name__ == "__main__":

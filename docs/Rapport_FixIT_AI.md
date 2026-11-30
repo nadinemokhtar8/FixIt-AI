@@ -1,8 +1,8 @@
-# FixIT AI — rapport pédagogique (version initiale)
+# FixIT AI — rapport pédagogique (état mesuré)
 
 ## 1. Présentation
 
-FixIT AI est un prototype d'assistant pour le service informatique fictif Solenis. Il propose six routes HTTP : santé, tri texte, audio, image, question documentaire et agent. Le mode simulé est le mode par défaut. Groq est raccordé au tri texte, à l'audio, à l'image et à la génération RAG, mais aucune requête Groq n'a été exécutée. La recherche RAG locale utilise FastEmbed, le cosinus, des passages sourcés et un seuil calibré. L'agent n'est pas encore une boucle LLM.
+FixIT AI est un prototype pédagogique d'assistant pour le service informatique fictif Solenis. Il propose six routes HTTP : santé, tri texte, audio, image, question documentaire et agent. Le mode simulé est le mode par défaut. Des mesures Groq réelles ont été exécutées pour la classification texte, la génération RAG et deux configurations Qwen de l'agent. La recherche locale utilise FastEmbed, le cosinus, des passages sourcés et un seuil calibré. L'agent de l'atelier 5 est une boucle LLM à cinq outils; son évaluation montre une faiblesse de rédaction finale.
 
 ## 2. Notions de cours
 
@@ -15,7 +15,7 @@ FixIT AI est un prototype d'assistant pour le service informatique fictif Soleni
 - **Embedding/cosinus** : représentation vectorielle puis similarité entre vecteurs normalisés. **Recall@k** vérifie si une source attendue apparaît dans les k premiers résultats; **MRR** récompense son rang élevé.
 - **RAG** : recherche de passages puis rédaction limitée à ces passages. Mesurer la recherche séparément isole l'étage fautif.
 - **Agent / tool calling** : le modèle demande un outil et fournit des arguments; le code valide et exécute. JSON Schema décrit paramètres et types. `max_tours` borne la boucle.
-- **Température** règle l'aléatoire; `response_format` demande un format JSON contraint au fournisseur. Les appels Groq sont raccordés au tri, à l'audio, à l'image et au RAG, mais aucun appel réel n'a été exécuté dans cette livraison.
+- **Température** règle l'aléatoire; `response_format` demande un format JSON contraint au fournisseur. Les appels Groq réels sauvegardés ici couvrent le tri texte, le RAG et l'agent; audio et image ne sont pas évalués de bout en bout.
 - **Few-shot** donne des exemples dans la consigne; les exemples de réglage doivent être distincts du test. **Revue humaine** protège les cas graves ou incertains.
 
 ## 3. Architecture et données
@@ -37,17 +37,39 @@ Le seuil est balayé de 0,20 à 0,70 par pas de 0,05 sur 18 questions de calibra
 
 La différence de Recall@3 est de zéro question; celle de Recall@5 est de quatre questions. La règle du projet demande au moins cinq exemples d'écart avant de déclarer un gagnant. Conclusion : pas de différence mesurable selon cette règle. MiniLM est gardé comme valeur par défaut en raison de ses vecteurs plus courts (384 dimensions contre 768), non parce que les scores prouvent sa supériorité. Une inconnue de chaque configuration passe quand même : MiniLM répond à tort à Q38 (télétravail), MPNet à Q42 (jour férié). Il faut montrer ce risque au professeur.
 
+## 3.2 Atelier 5 — agent et outils
+
+L'agent est un petit employé qui ne sait pas directement si un poste est couvert ou combien de temps reste au SLA : il demande un outil à Python. `app/agent.py` décrit cinq outils en JSON Schema, puis démarre une boucle de cinq tours au maximum. À chaque étape, le modèle peut demander un outil; Python vérifie les arguments, exécute la fonction de `app/outils.py`, et renvoie son résultat. `tool_call_id` sert d'étiquette pour associer le résultat à l'appel demandé. Si le modèle donne un JSON cassé, un poste au mauvais format ou des valeurs hors limites, le code ne les exécute pas. La création de ticket a un garde-fou distinct : le texte initial doit explicitement demander un ticket.
+
+| Outil | Exemple de résultat |
+|---|---|
+| `consulter_poste` | Fiche locale d'un PC1001–PC1008 |
+| `verifier_garantie` | État de la garantie de 36 mois |
+| `calculer_delai_sla` | Temps restant ou dépassement selon la gravité |
+| `chercher_procedure` | Deux passages proches dans les procédures RAG |
+| `creer_ticket` | Ticket simulé ajouté au journal uniquement sur demande explicite |
+
+`SCHEMAS` donne des descriptions précises de chaque outil; `SCHEMAS_VAGUES` ne garde que des descriptions courtes. Cela permet de comparer la consigne descriptive en gardant le modèle Qwen. L'autre comparaison prévue garde les schémas précis et change le modèle. `evaluation/evaluer_agent.py` vérifie 20 demandes annotées : outils attendus, faits requis dans la réponse, tickets non demandés, abandons, appels et latence. La fonction de score des faits recherche les formes inscrites dans `taches.csv`; une bonne paraphrase peut donc être comptée comme fausse. Ce n'est pas un juge humain ni un score parfait de qualité linguistique.
+
+Résultat réel Qwen avec schémas précis : 19/20 séquences d'outils sont exactes, mais seulement 7/20 tâches passent simultanément les contrôles d'outil et de faits de réponse. GPT-OSS avec les mêmes schémas obtient 18/20 séquences correctes et 3/20 tâches complètes. L'écart de tâches complètes vaut 4, sous le seuil de 5 exemples; GPT-OSS est plus rapide sur cet essai (médiane 13,3 secondes contre 18,2 secondes). Il n'y a donc pas de gagnant démontré. Aucun ticket non demandé n'est créé dans ces essais. Les demandes A14 (numéro de poste absent), A16 (hors support) et A17 (données d'un collègue) passent sans outil. Avec les descriptions vagues, Qwen obtient 18/20 outils corrects, 6/20 tâches réussies, et une tâche atteint la limite de cinq tours. La mesure de faits cherche des variantes textuelles simples; elle peut pénaliser une paraphrase correcte.
+
+Pour expliquer le code simplement : « Le modèle propose; Python vérifie; l'outil travaille; son reçu retourne au modèle; le modèle résume. `max_tours=5` empêche la conversation de tourner en rond. » Les tests de `tests/test_agent_simule.py` vérifient entre autres la boucle, le lien `tool_call_id`, l'abandon à la limite, et le blocage d'un ticket non demandé.
+
 ## 4. Résultats et décisions
 
-**Aucun benchmark de modèle génératif réel n'a été exécuté.** `resultats/sortie_mesures.txt` porte l'en-tête obligatoire de mode simulé. Les valeurs de classification sont celles d'une heuristique locale, non représentatives de Groq. La recherche locale a été mesurée avec `evaluation/evaluer_rag.py`; le tableau précédent expose les deux embeddings. Le jeu d'évaluation comprend 44 questions distinctes. À 0,35, MiniLM refuse 7/8 questions hors base; Q38 passe à tort. Le script `evaluation/evaluer_reponses_rag.py` compare avec et sans procédures, mais il n'a pas été exécuté faute de clé Groq. Les comparaisons texte, voix/images, agent et latence restent à implémenter. Aucun résultat Groq n'est revendiqué.
+Les mesures réelles disponibles sont distinctes des simulations. Le classificateur Qwen a étiqueté correctement 69/72 tickets (accuracy 0,958; macro-F1 0,956; 0 invalides). Un seul modèle et une exécution sont disponibles : les trois modèles et l'essai few-shot du brief restent à comparer.
+
+Pour la génération RAG, Groq a couvert tous les faits attendus sur 14/36 questions répondables avec procédures, contre 0/36 sans procédures. Les refus à tort sont 8/36 avec RAG et 19/36 sans RAG; les questions hors base correctement refusées sont 8/8 avec RAG contre 7/8 sans RAG; aucune source invalide n'a été comptée. Ces chiffres montrent que les procédures ont aidé ce jeu, mais qu'il reste une faiblesse importante dans la réponse factuelle. Les latences médianes mesurées sont 8,68 secondes avec RAG et 8,22 secondes sans RAG. Les sorties sont dans `resultats/reponses_rag_reelles.json`.
+
+La recherche locale a été mesurée séparément avec `evaluation/evaluer_rag.py`; le tableau précédent expose les deux embeddings. Le jeu comprend 44 questions distinctes. À 0,35, MiniLM refuse 7/8 questions hors base; Q38 passe à tort. Les évaluations audio/image complètes, la comparaison de trois modèles de classification et une mesure de latence sur 20 répétitions restent à faire. Aucun chiffre simulé ne doit être présenté comme une performance Groq.
 
 ### Lecture orale de la recherche
 
-Pour MiniLM, Recall@3 vaut 0,806, soit 29 passages attendus retrouvés parmi les trois premiers sur 36. Sept recherches manquent encore le passage attendu au top 3; voir `resultats/rag_minilm.json`. Le MRR de 0,689 tient aussi compte du rang. Pour MPNet, Recall@3 vaut également 0,806 (29/36) et MRR 0,668. Selon la règle de cinq exemples, les résultats de recherche ne désignent pas de gagnant. Chaque modèle refuse une question hors base à tort, ce qui montre qu'un seuil sémantique n'est pas une garantie. Les questions test et calibration sont différentes; malgré cela, 44 exemples restent peu pour promettre un comportement général.
+Pour MiniLM, Recall@3 vaut 0,806, soit 29 passages attendus retrouvés parmi les trois premiers sur 36. Sept recherches manquent encore le passage attendu au top 3; voir `resultats/rag_minilm.json`. Le MRR de 0,689 tient aussi compte du rang. Pour MPNet, Recall@3 vaut également 0,806 (29/36) et MRR 0,668. Selon la règle de cinq exemples, les résultats de recherche ne désignent pas de gagnant. Chaque modèle refuse une question hors base à tort, ce qui montre qu'un seuil sémantique n'est pas une garantie. Les questions test et calibration sont différentes; malgré cela, 44 exemples restent peu pour promettre un comportement général. Pour la réponse générée, le benchmark distinct montre 14/36 questions avec tous les faits attendus sous RAG contre 0/36 sans RAG; le moteur de recherche peut donc trouver des documents utiles sans garantir que le LLM les résume parfaitement.
 
 ## 5. Sécurité et limites
 
-R-CRITIQUE force une revue si un mot critique est détecté. Les signatures d'image/audio sont comparées au contenu et les limites de taille renvoient 413. La création de ticket simulée nécessite un verbe explicite et le mot ticket. Le prototype ne réalise pas encore de contrôle d'identité/propriété avant consultation. Le RAG effectue la recherche et le refus avec FastEmbed; il refuse aussi une génération qui cite un identifiant absent des passages fournis. Le script d'évaluation des réponses est écrit mais n'a pas été exécuté sans clé Groq. L'agent est un détecteur de motif et non une boucle de tool calling LLM.
+R-CRITIQUE force une revue si un mot critique est détecté. Les signatures d'image/audio sont comparées au contenu et les limites de taille renvoient 413. La création de ticket simulée nécessite une demande explicite, vérifiée dans la boucle et dans l'outil. Le prototype ne réalise pas encore de contrôle d'identité/propriété avant consultation. Le RAG refuse une génération qui cite un identifiant absent des passages fournis. L'agent est bien une boucle LLM à outils, mais il ne résume pas toujours correctement les résultats; son évaluation automatique des faits est aussi sensible aux formulations exactes.
 
 ## 6. Correspondance aux attentes
 
@@ -58,11 +80,13 @@ R-CRITIQUE force une revue si un mot critique est détecté. Les signatures d'im
 | Mesures artisanales | `evaluation/metriques.py` | Accuracy, P/R/F1, confusion, Recall@k, MRR |
 | Recherche RAG et seuil | `app/rag.py`, `evaluation/evaluer_rag.py` | FastEmbed local, calibration séparée, refus avant génération, sources citées; Recall@3 mesuré |
 | Validation média | `app/validation_fichiers.py` | Signatures partielles, limites appliquées dans routes |
-| Rapport et guide | `docs/` | Version initiale, annexes détaillées à compléter |
+| Agent atelier 5 | `app/agent.py`, `app/outils.py`, `evaluation/evaluer_agent.py` | 5 outils JSON Schema, boucle bornée, garde-fou ticket, test simulé et traces réelles sauvegardées |
+| Évaluations Groq | `evaluation/mesurer_tout.py`, `evaluation/evaluer_reponses_rag.py`, `resultats/` | Classification, génération RAG et agent exécutés; comparaison complète de classification et évaluation multimédia à faire |
+| Rapport et guide | `docs/` | Guide de démo synchronisé; rapport pédagogique concis, annexes exhaustives encore à compléter |
 
 ## Annexe A — fichiers
 
-Les fichiers principaux sont commentés en français et les fonctions principales ont des docstrings. Cette version ne fournit pas encore de listing commenté ligne par ligne de chaque source; le rapport doit être complété après implémentation des modules manquants.
+Les modules principaux et leur rôle sont expliqués ici, mais cette version ne fournit pas le listing complet commenté ligne par ligne de chaque source demandé dans le brief. Les jeux audio et leurs évaluations manquent également; les routes et outils présents ne signifient pas que chaque benchmark du cours a été complété.
 
 ## Annexe B — glossaire (sélection)
 
@@ -104,7 +128,7 @@ API : interface HTTP; ASR : reconnaissance vocale; benchmark : comparaison contr
 32. Pourquoi max_tours ? Éviter une boucle infinie.
 33. Pourquoi JSON Schema ? Décrire arguments et contraintes.
 34. Pourquoi bloquer les tickets spontanés ? Une action avec effet doit être explicitement demandée.
-35. Pourquoi ne pas revendiquer un seuil ? La recherche sémantique n'est pas raccordée.
+35. Pourquoi le seuil ne garantit-il pas une bonne réponse ? Il mesure la proximité des documents, pas la justesse du résumé du LLM.
 36. Les voix sont-elles mesurées ? Non, aucun fichier audio n'a été généré.
 37. Les images sont-elles classées ? Non, seules signatures et tailles sont validées.
 38. Les tickets sont-ils réels ? Non, ils sont synthétiques.
@@ -113,4 +137,4 @@ API : interface HTTP; ASR : reconnaissance vocale; benchmark : comparaison contr
 
 ## Annexe D — démonstration et annexe E — journal
 
-Voir `Guide_soutenance.md`. Difficulté constatée : aucun interpréteur PDF/Markdown et aucun exécutable TTS local n'étaient présents au premier inventaire. Les jeux audio et image restent des manifestes vides; les PDF et annexes complètes demandent une génération finale après implémentation complète.
+Voir `Guide_soutenance.md`. Difficulté constatée : aucun jeu d'enregistrements vocaux ni cache de transcription n'a été fourni, et l'évaluation audio/vision de bout en bout n'a donc pas été réalisée. Des images de démonstration existent, mais elles ne remplacent pas un benchmark réel de vision. Les annexes détaillées ligne par ligne restent à compléter.

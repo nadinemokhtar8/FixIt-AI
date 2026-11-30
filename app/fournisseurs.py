@@ -20,6 +20,10 @@ class FournisseurSimule(Fournisseur):
     def classer_image(self, contenu, mime): return "invalide"
     def repondre_rag(self, question, passages):
         return {"reponse": passages[0]["texte"], "sources": [passages[0]["id"]], "suffisant": True}
+    def completer_avec_outils(self, messages, schemas, modele=None):
+        """Utilise le planificateur déterministe local de la boucle d'agent."""
+        from app.agent import FournisseurAgentSimule
+        return FournisseurAgentSimule().completer_avec_outils(messages, schemas, modele)
 
 class FournisseurGroq(Fournisseur):
     """Envoie les tâches au service Groq à température nulle."""
@@ -30,15 +34,21 @@ class FournisseurGroq(Fournisseur):
         self.client = Groq(api_key=config.CLE_GROQ)
 
     def _chat_json(self, messages, modele=None):
-        """Effectue une requête JSON et réessaie une fois après quota."""
-        from groq import RateLimitError
-        for tentative in range(2):
+        """Effectue une requête JSON et réessaie une fois après quota ou erreur vide."""
+        from groq import RateLimitError, BadRequestError
+        for tentative in range(3):
             try:
                 return self.client.chat.completions.create(model=modele or config.MODELE_TEXTE, temperature=0.0, response_format={"type":"json_object"}, messages=messages)
             except RateLimitError:
-                if tentative:
+                if tentative >= 2:
                     raise
                 time.sleep(2.1)
+            except BadRequestError as exc:
+                # Groq renvoie parfois une sortie vide; on réessaie une fois.
+                if tentative >= 2:
+                    raise
+                print(f"  BadRequestError (_chat_json) tentative {tentative+1}: {exc}")
+                time.sleep(5)
 
     def classer(self, texte):
         """Récupère et valide la catégorie JSON proposée par le modèle."""
@@ -99,6 +109,30 @@ class FournisseurGroq(Fournisseur):
                     "suffisant":bool(objet.get("suffisant", False))}
         except (ValueError, AttributeError, TypeError):
             return {"reponse":"", "sources":[], "suffisant":False}
+
+    def completer_avec_outils(self, messages, schemas, modele=None):
+        """Demande une décision d'outil à Groq et applique la pause token du cours."""
+        from groq import RateLimitError, BadRequestError
+        from types import SimpleNamespace
+        for tentative in range(2):
+            try:
+                reponse = self.client.chat.completions.create(
+                    model=modele or config.MODELE_TEXTE, temperature=0.0,
+                    messages=messages, tools=schemas, tool_choice="auto")
+                total = getattr(getattr(reponse, "usage", None), "total_tokens", 0) or 0
+                time.sleep(total / 8000 * 60)
+                return reponse
+            except RateLimitError:
+                if tentative:
+                    raise
+                time.sleep(7.5)
+            except BadRequestError as erreur:
+                # Le modèle a produit des arguments invalides; on renvoie un message
+                # sans appel d'outil pour que la boucle puisse se terminer proprement.
+                msg = SimpleNamespace(
+                    content=f"Appel d'outil refusé par l'API : {erreur}",
+                    tool_calls=None)
+                return SimpleNamespace(choices=[SimpleNamespace(message=msg)])
 
 def obtenir_fournisseur():
     """Construit le fournisseur explicitement demandé par la configuration."""
