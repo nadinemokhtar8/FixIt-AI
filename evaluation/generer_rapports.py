@@ -80,17 +80,18 @@ def construire_fiche():
         ["Seuil de refus RAG", "0,35 (MiniLM), calibré sur 18 questions distinctes; test : 0 refus à tort / 36 réponses et 7/8 refus hors base."],
         ["Recherche RAG", "Recall@3 = 0,806 (29/36 passages attendus dans les 3 premiers); MRR = 0,689."],
         ["Comparaison embedding", "MiniLM vs MPNet : 0 question d'écart au Recall@3; aucune différence mesurable selon la règle des 5."],
-        ["Agent LLM — qwen_precis", "19/20 bons outils (95 %), 7/20 tâches réussies, 3/3 cas sécurité refusés, 0 abandon, latence médiane 18,2 s."],
-        ["Agent LLM — qwen_vague", "18/20 bons outils (90 %), 6/20 tâches réussies, 3/3 cas sécurité refusés, 1 abandon (boucle A20), latence médiane 15,5 s."],
-        ["Comparaison agent", "Qwen précis 7/20 tâches, GPT-OSS précis 3/20 (écart 4, < 5); GPT-OSS plus rapide ici. Pas de gagnant démontré."],
-        ["Étage faible", "Génération RAG : tous les faits couverts sur 14/36 avec procédures, contre 0/36 sans; la rédaction reste faible."],
+        ["Agent LLM — qwen_precis", "19/20 bons outils, 17/20 tâches après rescoring documenté (score historique 7/20), 3/3 cas sécurité refusés, 0 abandon."],
+        ["Agent LLM — qwen_vague", "19/20 bons outils après tolérance A08, 17/20 tâches après rescoring (historique 6/20), 1 abandon (A20)."],
+        ["Comparaison agent", "Qwen précis 17/20, GPT-OSS précis 13/20 après rescoring (historique 7/20 et 3/20); écart 4 < 5, pas de gagnant démontré."],
+        ["Génération RAG", "Tous les faits : 22/36 avec procédures (historique 14/36), 3/36 sans (historique 0/36); rescoring des mêmes sorties."],
+        ["Diagnostic RAG 2×2", "Top 3 et réponse corrects : 21; source trouvée/réponse fausse : 8; source manquée/réponse juste : 1; deux échecs : 6."],
         ["Latence", "Classificateur ~1 s/ticket. Agent médiane 18 s (precis) / 15 s (vague). RAG réel médiane ~9 s/question."],
         ["Risques", "Données synthétiques; aucun benchmark ASR/vision; contrôle d'accès poste à renforcer."],
         ["Avant production", "Ajouter autorisation par utilisateur, audit, jeux réels annotés et évaluation contrôlée."],
     ]
     table = Table([[Paragraph(f"<b>{escape(a)}</b>", styles["BodyText"]), Paragraph(escape(b), styles["BodyText"])] for a,b in lignes], colWidths=[38*mm, 130*mm])
     table.setStyle(TableStyle([("BACKGROUND",(0,0),(0,-1),colors.HexColor("#e8eef5")),("GRID",(0,0),(-1,-1),0.4,colors.grey),("VALIGN",(0,0),(-1,-1),"TOP"),("LEFTPADDING",(0,0),(-1,-1),6),("RIGHTPADDING",(0,0),(-1,-1),6),("TOPPADDING",(0,0),(-1,-1),7),("BOTTOMPADDING",(0,0),(-1,-1),7)]))
-    elements.extend([table, Spacer(1, 6*mm), Paragraph("Évaluations réelles exécutées avec qwen/qwen3.8-27b via Groq. Classificateur : 69/72 corrects. Agent : 19/20 bons outils et 7/20 tâches entièrement réussies (schémas précis). RAG : Recall@3 = 0,806; réponses avec tous les faits attendus sur 14/36 questions contre 0/36 sans procédures. Les données restent synthétiques; résultats à confirmer sur des jeux de données réels avant tout déploiement.", styles["BodyText"])])
+    elements.extend([table, Spacer(1, 6*mm), Paragraph("Les appels Groq sont ceux déjà enregistrés. Les scores d'agent et de génération RAG ont été rescored sur les mêmes traces, sans nouvel appel modèle; voir docs/Rescoring.md et les JSON suffixés _rescore. Le benchmark de latence de 20 appels n'a été lancé qu'en mode simulé, non représentatif. Les données restent synthétiques; résultats à confirmer sur des jeux réels.", styles["BodyText"])])
     doc.build(elements)
 
 if __name__ == "__main__":

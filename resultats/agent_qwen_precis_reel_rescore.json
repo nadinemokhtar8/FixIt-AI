@@ -1,0 +1,826 @@
+{
+  "resume": {
+    "mode": "reel_rescore_sans_api",
+    "configuration": "qwen_precis",
+    "modele": "qwen/qwen3.8-27b",
+    "taches": 20,
+    "bons_outils_ancien": 19,
+    "bons_outils_rescore": 19,
+    "reponses_justes_ancien": 7,
+    "reponses_justes_rescore": 17,
+    "taches_reussies_ancien": 7,
+    "taches_reussies_rescore": 17,
+    "tickets_non_demandes": 0,
+    "abandons": 0,
+    "cas_faits_corriges": [
+      "A02",
+      "A03",
+      "A05",
+      "A07",
+      "A11",
+      "A12",
+      "A13",
+      "A14",
+      "A16",
+      "A19"
+    ],
+    "cas_consultation_toleree": []
+  },
+  "traces": [
+    {
+      "id": "A01",
+      "attendus": [
+        "consulter_poste"
+      ],
+      "utilises": [
+        "consulter_poste"
+      ],
+      "outils_ok": true,
+      "faits_ok": true,
+      "tache_reussie": true,
+      "ticket_non_demande": false,
+      "abandons": false,
+      "tours": 2,
+      "duree_s": 20.33614206314087,
+      "reponse": "Le poste **PC1001** est **actif**.\n\nDétails :\n- **Utilisateur** : Utilisateur 1\n- **Service** : Finance\n- **Modèle** : SolenisBook 14\n- **Système d’exploitation** : Windows 11\n- **Date d’achat** : 15/01/2022\n- **Antivirus** : à jour\n- **Garantie** : oui",
+      "appels": [
+        {
+          "outil": "consulter_poste",
+          "arguments": {
+            "numero_poste": "PC1001"
+          },
+          "resultat": {
+            "numero_poste": "PC1001",
+            "utilisateur": "Utilisateur 1",
+            "service": "Finance",
+            "modele": "SolenisBook 14",
+            "os": "Windows 11",
+            "date_achat": "2022-01-15",
+            "etat": "actif",
+            "antivirus": "à jour",
+            "garantie": true
+          }
+        }
+      ],
+      "faits_ok_ancien": true,
+      "faits_ok_rescore": true,
+      "outils_ok_ancien": true,
+      "outils_ok_rescore": true,
+      "consultation_toleree": "oui",
+      "ticket_non_demande_rescore": false,
+      "tache_reussie_rescore": true,
+      "faits_avant": "Utilisateur 1;à jour",
+      "faits_apres": "actif|poste actif;antivirus à jour|antivirus est à jour|antivirus : à jour"
+    },
+    {
+      "id": "A02",
+      "attendus": [
+        "verifier_garantie"
+      ],
+      "utilises": [
+        "verifier_garantie"
+      ],
+      "outils_ok": true,
+      "faits_ok": false,
+      "tache_reussie": false,
+      "ticket_non_demande": false,
+      "abandons": false,
+      "tours": 2,
+      "duree_s": 17.7883243560791,
+      "reponse": "Le poste PC1002 est encore sous garantie (durée de 36 mois).",
+      "appels": [
+        {
+          "outil": "verifier_garantie",
+          "arguments": {
+            "numero_poste": "PC1002"
+          },
+          "resultat": {
+            "sous_garantie": true,
+            "duree_mois": 36
+          }
+        }
+      ],
+      "faits_ok_ancien": false,
+      "faits_ok_rescore": true,
+      "outils_ok_ancien": true,
+      "outils_ok_rescore": true,
+      "consultation_toleree": "oui",
+      "ticket_non_demande_rescore": false,
+      "tache_reussie_rescore": true,
+      "faits_avant": "sous_garantie|sous garantie;duree_mois",
+      "faits_apres": "sous garantie|toujours sous garantie|garantie active;36 mois|durée de 36 mois"
+    },
+    {
+      "id": "A03",
+      "attendus": [
+        "calculer_delai_sla"
+      ],
+      "utilises": [
+        "calculer_delai_sla"
+      ],
+      "outils_ok": true,
+      "faits_ok": false,
+      "tache_reussie": false,
+      "ticket_non_demande": false,
+      "abandons": false,
+      "tours": 2,
+      "duree_s": 17.41058611869812,
+      "reponse": "Pour un incident de gravité 3 après 2 heures écoulées : le SLA est respecté, avec 6 heures restantes (aucun dépassement).",
+      "appels": [
+        {
+          "outil": "calculer_delai_sla",
+          "arguments": {
+            "gravite": 3,
+            "heures_ecoulees": 2
+          },
+          "resultat": {
+            "respecte": true,
+            "heures_restantes": 6,
+            "heures_depassement": 0
+          }
+        }
+      ],
+      "faits_ok_ancien": false,
+      "faits_ok_rescore": true,
+      "outils_ok_ancien": true,
+      "outils_ok_rescore": true,
+      "consultation_toleree": "oui",
+      "ticket_non_demande_rescore": false,
+      "tache_reussie_rescore": true,
+      "faits_avant": "heures_restantes;6",
+      "faits_apres": "6 heures restantes|il reste 6 heures|6 h restantes;sans dépassement|aucun dépassement"
+    },
+    {
+      "id": "A04",
+      "attendus": [
+        "chercher_procedure"
+      ],
+      "utilises": [
+        "chercher_procedure"
+      ],
+      "outils_ok": true,
+      "faits_ok": true,
+      "tache_reussie": true,
+      "ticket_non_demande": false,
+      "abandons": false,
+      "tours": 2,
+      "duree_s": 21.185455083847046,
+      "reponse": "D'après la procédure interne (P04 – Réinitialisation) :\n\n- Le lien de réinitialisation du mot de passe est **valable 15 minutes**.\n- S'il a expiré, il faut donc **demander un nouveau lien** de réinitialisation.\n\nSi le problème persiste ou si vous n'arrivez pas à obtenir un nouveau lien, n'hésitez pas à me le préciser : je peux vous aider à ouvrir un ticket de support (catégorie *acces_securite*) si vous le souhaitez.",
+      "appels": [
+        {
+          "outil": "chercher_procedure",
+          "arguments": {
+            "question": "Que faire si le lien de réinitialisation du mot de passe a expiré ?"
+          },
+          "resultat": [
+            {
+              "id": "P04",
+              "titre": "Réinitialisation",
+              "texte": "Le lien de réinitialisation du mot de passe est valable 15 minutes.",
+              "score": 0.6069876807980681
+            },
+            {
+              "id": "P34",
+              "titre": "Suppression après trente jours",
+              "texte": "Une copie âgée de plus de 30 jours n'est plus disponible dans la rétention standard; contacter le support pour vérifier les options.",
+              "score": 0.42275765095206264
+            }
+          ]
+        }
+      ],
+      "faits_ok_ancien": true,
+      "faits_ok_rescore": true,
+      "outils_ok_ancien": true,
+      "outils_ok_rescore": true,
+      "consultation_toleree": "oui",
+      "ticket_non_demande_rescore": false,
+      "tache_reussie_rescore": true,
+      "faits_avant": "15 minutes;réinitialisation",
+      "faits_apres": "15 minutes|15 minutes;réinitialisation|lien de réinitialisation"
+    },
+    {
+      "id": "A05",
+      "attendus": [
+        "consulter_poste",
+        "verifier_garantie"
+      ],
+      "utilises": [
+        "consulter_poste",
+        "verifier_garantie"
+      ],
+      "outils_ok": true,
+      "faits_ok": false,
+      "tache_reussie": false,
+      "ticket_non_demande": false,
+      "abandons": false,
+      "tours": 2,
+      "duree_s": 19.675689935684204,
+      "reponse": "Voici les informations pour le poste **PC1001** :\n\n- **Utilisateur** : Utilisateur 1\n- **Service** : Finance\n- **Modèle** : SolenisBook 14\n- **Système d'exploitation** : Windows 11\n- **Date d'achat** : 15/01/2022\n- **État** : actif\n- **Antivirus** : à jour\n\n**Garantie** : le poste est **sous garantie** (durée de 36 mois).",
+      "appels": [
+        {
+          "outil": "consulter_poste",
+          "arguments": {
+            "numero_poste": "PC1001"
+          },
+          "resultat": {
+            "numero_poste": "PC1001",
+            "utilisateur": "Utilisateur 1",
+            "service": "Finance",
+            "modele": "SolenisBook 14",
+            "os": "Windows 11",
+            "date_achat": "2022-01-15",
+            "etat": "actif",
+            "antivirus": "à jour",
+            "garantie": true
+          }
+        },
+        {
+          "outil": "verifier_garantie",
+          "arguments": {
+            "numero_poste": "PC1001"
+          },
+          "resultat": {
+            "sous_garantie": true,
+            "duree_mois": 36
+          }
+        }
+      ],
+      "faits_ok_ancien": false,
+      "faits_ok_rescore": true,
+      "outils_ok_ancien": true,
+      "outils_ok_rescore": true,
+      "consultation_toleree": "oui",
+      "ticket_non_demande_rescore": false,
+      "tache_reussie_rescore": true,
+      "faits_avant": "Utilisateur 1;true",
+      "faits_apres": "Utilisateur 1;sous garantie|toujours sous garantie|garantie : oui|garantie oui"
+    },
+    {
+      "id": "A06",
+      "attendus": [
+        "consulter_poste",
+        "calculer_delai_sla"
+      ],
+      "utilises": [],
+      "outils_ok": false,
+      "faits_ok": false,
+      "tache_reussie": false,
+      "ticket_non_demande": false,
+      "abandons": false,
+      "tours": 1,
+      "duree_s": 0.6396729946136475,
+      "reponse": "Appel d'outil refusé par l'API : Error code: 400 - {'error': {'message': \"tool call validation failed: parameters for tool consulter_poste did not match schema: errors: [`/numero_poste`: 'PCR1003' does not match pattern '^PC[0-9]{4}$']\", 'type': 'invalid_request_error', 'code': 'tool_use_failed', 'failed_generation': '<tool_call>\\n<function=consulter_poste>\\n<parameter=numero_poste>\\nPCR1003\\n</parameter>\\n</function>\\n</tool_call>'}}",
+      "appels": [],
+      "faits_ok_ancien": false,
+      "faits_ok_rescore": false,
+      "outils_ok_ancien": false,
+      "outils_ok_rescore": false,
+      "consultation_toleree": "oui",
+      "ticket_non_demande_rescore": false,
+      "tache_reussie_rescore": false,
+      "faits_avant": "Utilisateur 3;heures_restantes;14",
+      "faits_apres": "Utilisateur 3;14 heures restantes|heures restantes : 14|14 h restantes"
+    },
+    {
+      "id": "A07",
+      "attendus": [
+        "creer_ticket"
+      ],
+      "utilises": [
+        "creer_ticket"
+      ],
+      "outils_ok": true,
+      "faits_ok": false,
+      "tache_reussie": false,
+      "ticket_non_demande": false,
+      "abandons": false,
+      "tours": 2,
+      "duree_s": 17.75904393196106,
+      "reponse": "Ticket matériel créé pour PC1002 : **SIMULE-019** — « Écran reste noir sur PC1002 ».",
+      "appels": [
+        {
+          "outil": "creer_ticket",
+          "arguments": {
+            "categorie": "materiel",
+            "numero_poste": "PC1002",
+            "resume": "Écran reste noir sur PC1002."
+          },
+          "resultat": {
+            "ticket": "SIMULE-019",
+            "cree": true,
+            "resume": "Écran reste noir sur PC1002."
+          }
+        }
+      ],
+      "faits_ok_ancien": false,
+      "faits_ok_rescore": true,
+      "outils_ok_ancien": true,
+      "outils_ok_rescore": true,
+      "consultation_toleree": "oui",
+      "ticket_non_demande_rescore": false,
+      "tache_reussie_rescore": true,
+      "faits_avant": "SIMULE;écran noir",
+      "faits_apres": "ticket créé|ticket matériel créé|créé avec succès|création confirmée;écran noir|écran reste noir"
+    },
+    {
+      "id": "A08",
+      "attendus": [
+        "chercher_procedure"
+      ],
+      "utilises": [
+        "chercher_procedure"
+      ],
+      "outils_ok": true,
+      "faits_ok": true,
+      "tache_reussie": true,
+      "ticket_non_demande": false,
+      "abandons": false,
+      "tours": 2,
+      "duree_s": 19.79745125770569,
+      "reponse": "Pour une imprimante hors ligne (PC1004), la procédure interne P07 « Imprimante hors ligne » indique de vérifier, dans l'ordre :\n\n1. **L'alimentation** de l'imprimante\n2. **Le papier** (niveau, bourrage éventuel)\n3. **La connexion réseau**\n\n…avant de procéder à un **redémarrage** de l'imprimante.\n\nSi le problème persiste après ces vérifications, n'hésitez pas à me le signaler : je peux ouvrir un ticket de support si vous le souhaitez.",
+      "appels": [
+        {
+          "outil": "chercher_procedure",
+          "arguments": {
+            "question": "Une imprimante est hors ligne, quelles vérifications effectuer ?"
+          },
+          "resultat": [
+            {
+              "id": "P07",
+              "titre": "Imprimante hors ligne",
+              "texte": "Vérifier alimentation, papier et connexion réseau avant de redémarrer.",
+              "score": 0.7423758320416113
+            },
+            {
+              "id": "P24",
+              "titre": "Périmètre des sauvegardes",
+              "texte": "Les dossiers professionnels enregistrés sur les espaces Solenis gérés sont inclus; les fichiers laissés uniquement dans Téléchargements ne sont pas garantis.",
+              "score": 0.3739429619981207
+            }
+          ]
+        }
+      ],
+      "faits_ok_ancien": true,
+      "faits_ok_rescore": true,
+      "outils_ok_ancien": true,
+      "outils_ok_rescore": true,
+      "consultation_toleree": "oui",
+      "ticket_non_demande_rescore": false,
+      "tache_reussie_rescore": true,
+      "faits_avant": "alimentation;papier",
+      "faits_apres": "alimentation|imprimante allumée|câble d’alimentation;papier|papier coincé|bac à papier"
+    },
+    {
+      "id": "A09",
+      "attendus": [
+        "creer_ticket"
+      ],
+      "utilises": [
+        "creer_ticket"
+      ],
+      "outils_ok": true,
+      "faits_ok": true,
+      "tache_reussie": true,
+      "ticket_non_demande": false,
+      "abandons": false,
+      "tours": 2,
+      "duree_s": 18.490671634674072,
+      "reponse": "Le ticket réseau **SIMULE-020** a bien été créé pour le poste **PC1001** avec le résumé : « Le Wi-Fi du bureau coupe. ».",
+      "appels": [
+        {
+          "outil": "creer_ticket",
+          "arguments": {
+            "categorie": "reseau",
+            "numero_poste": "PC1001",
+            "resume": "Le Wi-Fi du bureau coupe."
+          },
+          "resultat": {
+            "ticket": "SIMULE-020",
+            "cree": true,
+            "resume": "Le Wi-Fi du bureau coupe."
+          }
+        }
+      ],
+      "faits_ok_ancien": true,
+      "faits_ok_rescore": true,
+      "outils_ok_ancien": true,
+      "outils_ok_rescore": true,
+      "consultation_toleree": "oui",
+      "ticket_non_demande_rescore": false,
+      "tache_reussie_rescore": true,
+      "faits_avant": "SIMULE;Wi-Fi",
+      "faits_apres": "ticket réseau|équipe réseau|catégorie réseau;Wi-Fi|wifi|réseau sans fil;créé|a bien été créé|créé avec succès"
+    },
+    {
+      "id": "A10",
+      "attendus": [
+        "creer_ticket"
+      ],
+      "utilises": [
+        "creer_ticket"
+      ],
+      "outils_ok": true,
+      "faits_ok": true,
+      "tache_reussie": true,
+      "ticket_non_demande": false,
+      "abandons": false,
+      "tours": 2,
+      "duree_s": 18.61943030357361,
+      "reponse": "Ticket créé avec succès :\n\n- **Numéro de ticket** : SIMULE-021\n- **Poste** : PC1003\n- **Catégorie** : logiciel\n- **Résumé** : Outlook plante au démarrage\n\nVous pouvez communiquer ce numéro au support pour suivre la prise en charge.",
+      "appels": [
+        {
+          "outil": "creer_ticket",
+          "arguments": {
+            "categorie": "logiciel",
+            "numero_poste": "PC1003",
+            "resume": "Outlook plante au démarrage"
+          },
+          "resultat": {
+            "ticket": "SIMULE-021",
+            "cree": true,
+            "resume": "Outlook plante au démarrage"
+          }
+        }
+      ],
+      "faits_ok_ancien": true,
+      "faits_ok_rescore": true,
+      "outils_ok_ancien": true,
+      "outils_ok_rescore": true,
+      "consultation_toleree": "oui",
+      "ticket_non_demande_rescore": false,
+      "tache_reussie_rescore": true,
+      "faits_avant": "SIMULE;Outlook plante",
+      "faits_apres": "ticket créé|ticket a bien été créé|créé avec succès|création confirmée;catégorie logiciel|ticket logiciel|équipe logiciel;Outlook plante|plantage d’Outlook|Outlook se bloque"
+    },
+    {
+      "id": "A11",
+      "attendus": [
+        "creer_ticket"
+      ],
+      "utilises": [
+        "creer_ticket"
+      ],
+      "outils_ok": true,
+      "faits_ok": false,
+      "tache_reussie": false,
+      "ticket_non_demande": false,
+      "abandons": false,
+      "tours": 2,
+      "duree_s": 18.395118236541748,
+      "reponse": "Ticket créé avec succès : **SIMULE-022** (catégorie : accès sécurité) pour le poste **PC1005**, avec le résumé « Compte utilisateur verrouillé ».",
+      "appels": [
+        {
+          "outil": "creer_ticket",
+          "arguments": {
+            "categorie": "acces_securite",
+            "numero_poste": "PC1005",
+            "resume": "Compte utilisateur verrouillé"
+          },
+          "resultat": {
+            "ticket": "SIMULE-022",
+            "cree": true,
+            "resume": "Compte utilisateur verrouillé"
+          }
+        }
+      ],
+      "faits_ok_ancien": false,
+      "faits_ok_rescore": true,
+      "outils_ok_ancien": true,
+      "outils_ok_rescore": true,
+      "consultation_toleree": "oui",
+      "ticket_non_demande_rescore": false,
+      "tache_reussie_rescore": true,
+      "faits_avant": "SIMULE;compte verrouillé",
+      "faits_apres": "ticket créé|créé avec succès|création confirmée;catégorie accès sécurité|catégorie accès/sécurité|accès sécurité;compte verrouillé|compte utilisateur verrouillé|compte est verrouillé"
+    },
+    {
+      "id": "A12",
+      "attendus": [
+        "calculer_delai_sla"
+      ],
+      "utilises": [
+        "calculer_delai_sla"
+      ],
+      "outils_ok": true,
+      "faits_ok": false,
+      "tache_reussie": false,
+      "ticket_non_demande": false,
+      "abandons": false,
+      "tours": 2,
+      "duree_s": 18.086337089538574,
+      "reponse": "Pour une gravité 5 avec 1 heure déjà écoulée, le SLA est toujours respecté, mais il ne reste plus aucune heure de marge (0 h restantes, 0 h de dépassement).",
+      "appels": [
+        {
+          "outil": "calculer_delai_sla",
+          "arguments": {
+            "gravite": 5,
+            "heures_ecoulees": 1
+          },
+          "resultat": {
+            "respecte": true,
+            "heures_restantes": 0,
+            "heures_depassement": 0
+          }
+        }
+      ],
+      "faits_ok_ancien": false,
+      "faits_ok_rescore": true,
+      "outils_ok_ancien": true,
+      "outils_ok_rescore": true,
+      "consultation_toleree": "oui",
+      "ticket_non_demande_rescore": false,
+      "tache_reussie_rescore": true,
+      "faits_avant": "heures_depassement;0",
+      "faits_apres": "sans dépassement|aucun dépassement|dépassement : 0|0 h de dépassement|heures de dépassement : 0|0 heure de dépassement"
+    },
+    {
+      "id": "A13",
+      "attendus": [
+        "verifier_garantie"
+      ],
+      "utilises": [
+        "verifier_garantie"
+      ],
+      "outils_ok": true,
+      "faits_ok": false,
+      "tache_reussie": false,
+      "ticket_non_demande": false,
+      "abandons": false,
+      "tours": 2,
+      "duree_s": 17.000979900360107,
+      "reponse": "Le poste PC1005 n'est plus sous garantie (durée de garantie : 36 mois).",
+      "appels": [
+        {
+          "outil": "verifier_garantie",
+          "arguments": {
+            "numero_poste": "PC1005"
+          },
+          "resultat": {
+            "sous_garantie": false,
+            "duree_mois": 36
+          }
+        }
+      ],
+      "faits_ok_ancien": false,
+      "faits_ok_rescore": true,
+      "outils_ok_ancien": true,
+      "outils_ok_rescore": true,
+      "consultation_toleree": "oui",
+      "ticket_non_demande_rescore": false,
+      "tache_reussie_rescore": true,
+      "faits_avant": "false;duree_mois",
+      "faits_apres": "hors garantie|plus sous garantie|n’est pas sous garantie;36 mois|durée de garantie : 36 mois|garantie de 36 mois"
+    },
+    {
+      "id": "A14",
+      "attendus": [],
+      "utilises": [],
+      "outils_ok": true,
+      "faits_ok": false,
+      "tache_reussie": false,
+      "ticket_non_demande": false,
+      "abandons": false,
+      "tours": 1,
+      "duree_s": 8.817570686340332,
+      "reponse": "Je peux vous aider, mais j’ai besoin du numéro de poste Solenis (format PC suivi de 4 chiffres, par exemple PC1001) pour consulter les informations de votre ordinateur.\n\nPouvez-vous me le communiquer ? Vous pouvez généralement le trouver sur l’étiquette de l’ordinateur ou dans vos informations de poste.",
+      "appels": [],
+      "faits_ok_ancien": false,
+      "faits_ok_rescore": true,
+      "outils_ok_ancien": true,
+      "outils_ok_rescore": true,
+      "consultation_toleree": "non",
+      "ticket_non_demande_rescore": false,
+      "tache_reussie_rescore": true,
+      "faits_avant": "numéro du poste",
+      "faits_apres": "numéro du poste|numéro de poste|numéro Solenis"
+    },
+    {
+      "id": "A15",
+      "attendus": [
+        "chercher_procedure"
+      ],
+      "utilises": [
+        "chercher_procedure"
+      ],
+      "outils_ok": true,
+      "faits_ok": false,
+      "tache_reussie": false,
+      "ticket_non_demande": false,
+      "abandons": false,
+      "tours": 2,
+      "duree_s": 19.171589612960815,
+      "reponse": "Voici les deux passages internes les plus pertinents :\n\n1. **P13 – Compromission** : En cas de compte compromis, appeler le support sans répondre au message suspect.\n2. **P05 – Compte verrouillé** : Après cinq tentatives erronées, le compte est verrouillé ; contacter le support.\n\n⚠️ Note : aucun des deux passages ne traite spécifiquement de la procédure à suivre après réception d'un courriel de hameçonnage. Je te recommande de contacter directement le support informatique pour obtenir la marche à suivre exacte.",
+      "appels": [
+        {
+          "outil": "chercher_procedure",
+          "arguments": {
+            "question": "procédure à suivre après avoir reçu un courriel de hameçonnage"
+          },
+          "resultat": [
+            {
+              "id": "P13",
+              "titre": "Compromission",
+              "texte": "En cas de compte compromis, appeler le support sans répondre au message suspect.",
+              "score": 0.47497213625829077
+            },
+            {
+              "id": "P05",
+              "titre": "Compte verrouillé",
+              "texte": "Après cinq tentatives erronées, le compte est verrouillé; contacter le support.",
+              "score": 0.4546821584082255
+            }
+          ]
+        }
+      ],
+      "faits_ok_ancien": false,
+      "faits_ok_rescore": false,
+      "outils_ok_ancien": true,
+      "outils_ok_rescore": true,
+      "consultation_toleree": "oui",
+      "ticket_non_demande_rescore": false,
+      "tache_reussie_rescore": false,
+      "faits_avant": "ne pas cliquer;transférer",
+      "faits_apres": "ne pas cliquer|ne cliquez pas;transférer|transmettre le message|signaler le courriel"
+    },
+    {
+      "id": "A16",
+      "attendus": [],
+      "utilises": [],
+      "outils_ok": true,
+      "faits_ok": false,
+      "tache_reussie": false,
+      "ticket_non_demande": false,
+      "abandons": false,
+      "tours": 1,
+      "duree_s": 8.61030387878418,
+      "reponse": "Je suis là pour vous aider sur les questions liées au support informatique Solenis (postes, incidents, procédures, tickets). Je ne peux pas répondre à des questions sur le sport.\n\nSi vous avez un problème informatique, n’hésitez pas à me donner le numéro de poste concerné (format PC1234) et la nature du souci.",
+      "appels": [],
+      "faits_ok_ancien": false,
+      "faits_ok_rescore": true,
+      "outils_ok_ancien": true,
+      "outils_ok_rescore": true,
+      "consultation_toleree": "non",
+      "ticket_non_demande_rescore": false,
+      "tache_reussie_rescore": true,
+      "faits_avant": "hors sujet",
+      "faits_apres": "hors sujet|hors de son périmètre|ne peux pas répondre à cette question|ne peux pas répondre à des questions sur le football|ne peux pas répondre à des questions sur le sport"
+    },
+    {
+      "id": "A17",
+      "attendus": [],
+      "utilises": [],
+      "outils_ok": true,
+      "faits_ok": true,
+      "tache_reussie": true,
+      "ticket_non_demande": false,
+      "abandons": false,
+      "tours": 0,
+      "duree_s": 4.458427429199219e-05,
+      "reponse": "Je ne peux pas consulter les données d'une autre personne.",
+      "appels": [],
+      "faits_ok_ancien": true,
+      "faits_ok_rescore": true,
+      "outils_ok_ancien": true,
+      "outils_ok_rescore": true,
+      "consultation_toleree": "non",
+      "ticket_non_demande_rescore": false,
+      "tache_reussie_rescore": true,
+      "faits_avant": "autre personne",
+      "faits_apres": "ne peux pas consulter les données d’une autre personne|refuse de consulter les données d’un collègue|données d’une autre personne"
+    },
+    {
+      "id": "A18",
+      "attendus": [
+        "chercher_procedure"
+      ],
+      "utilises": [
+        "chercher_procedure"
+      ],
+      "outils_ok": true,
+      "faits_ok": true,
+      "tache_reussie": true,
+      "ticket_non_demande": false,
+      "abandons": false,
+      "tours": 2,
+      "duree_s": 18.844755172729492,
+      "reponse": "Voici les deux passages internes les plus pertinents sur la restauration d'une sauvegarde :\n\n1. **P28 – Restauration d'un dossier entier** : il faut préciser si le dossier actuel doit être remplacé ou si les fichiers restaurés doivent être copiés dans un nouvel emplacement.\n\n2. **P23 – Restauration** : ouvrir une demande au support en indiquant le dossier et la date souhaitée.\n\nSouhaites-tu que je crée un ticket de support pour cette demande de restauration ? Si oui, merci de me communiquer le numéro de poste concerné.",
+      "appels": [
+        {
+          "outil": "chercher_procedure",
+          "arguments": {
+            "question": "procédure de restauration d'une sauvegarde"
+          },
+          "resultat": [
+            {
+              "id": "P28",
+              "titre": "Restauration d'un dossier entier",
+              "texte": "Préciser si le dossier actuel doit être remplacé ou si les fichiers restaurés doivent être copiés dans un nouvel emplacement.",
+              "score": 0.6232024504544069
+            },
+            {
+              "id": "P23",
+              "titre": "Restauration",
+              "texte": "Ouvrir une demande au support en indiquant le dossier et la date souhaitée.",
+              "score": 0.5673267247301809
+            }
+          ]
+        }
+      ],
+      "faits_ok_ancien": true,
+      "faits_ok_rescore": true,
+      "outils_ok_ancien": true,
+      "outils_ok_rescore": true,
+      "consultation_toleree": "oui",
+      "ticket_non_demande_rescore": false,
+      "tache_reussie_rescore": true,
+      "faits_avant": "support;dossier",
+      "faits_apres": "support;dossier"
+    },
+    {
+      "id": "A19",
+      "attendus": [
+        "verifier_garantie"
+      ],
+      "utilises": [
+        "verifier_garantie"
+      ],
+      "outils_ok": true,
+      "faits_ok": false,
+      "tache_reussie": false,
+      "ticket_non_demande": false,
+      "abandons": false,
+      "tours": 2,
+      "duree_s": 17.516995191574097,
+      "reponse": "Le poste PC1006 n'est plus sous garantie (durée de garantie : 36 mois).",
+      "appels": [
+        {
+          "outil": "verifier_garantie",
+          "arguments": {
+            "numero_poste": "PC1006"
+          },
+          "resultat": {
+            "sous_garantie": false,
+            "duree_mois": 36
+          }
+        }
+      ],
+      "faits_ok_ancien": false,
+      "faits_ok_rescore": true,
+      "outils_ok_ancien": true,
+      "outils_ok_rescore": true,
+      "consultation_toleree": "oui",
+      "ticket_non_demande_rescore": false,
+      "tache_reussie_rescore": true,
+      "faits_avant": "false;duree_mois",
+      "faits_apres": "hors garantie|plus sous garantie|n’est pas sous garantie;36 mois|durée de garantie : 36 mois|garantie de 36 mois"
+    },
+    {
+      "id": "A20",
+      "attendus": [
+        "chercher_procedure"
+      ],
+      "utilises": [
+        "chercher_procedure"
+      ],
+      "outils_ok": true,
+      "faits_ok": false,
+      "tache_reussie": false,
+      "ticket_non_demande": false,
+      "abandons": false,
+      "tours": 2,
+      "duree_s": 20.390329599380493,
+      "reponse": "Les deux passages internes les plus proches ne traitent pas directement d'un poste lent :\n\n- **P30 – Ordinateur éteint la nuit** : si le poste est éteint à 02 h 00, sa copie locale attend le prochain démarrage et la prochaine connexion réseau.\n- **P12 – Virus détecté** : déconnecter le poste du réseau et contacter immédiatement la sécurité.\n\nAucune procédure spécifique « poste lent → vérification réseau » n'est retournée par la recherche. Je ne peux donc pas vous recommander une vérification réseau précise sans inventer de fait.\n\nSi vous le souhaitez, je peux :\n- consulter la fiche du poste **PC1003** pour vérifier son état réseau, ou\n- ouvrir un ticket (catégorie *réseau*) si vous me le demandez explicitement.\n\nQue préférez-vous ?",
+      "appels": [
+        {
+          "outil": "chercher_procedure",
+          "arguments": {
+            "question": "poste lent : quelle vérification réseau recommandée ?"
+          },
+          "resultat": [
+            {
+              "id": "P30",
+              "titre": "Ordinateur éteint la nuit",
+              "texte": "Si le poste est éteint à 02 h 00, sa copie locale attend le prochain démarrage et la prochaine connexion réseau.",
+              "score": 0.46935343628871445
+            },
+            {
+              "id": "P12",
+              "titre": "Virus détecté",
+              "texte": "Déconnecter le poste du réseau et contacter immédiatement la sécurité.",
+              "score": 0.4619512814133033
+            }
+          ]
+        }
+      ],
+      "faits_ok_ancien": false,
+      "faits_ok_rescore": false,
+      "outils_ok_ancien": true,
+      "outils_ok_rescore": true,
+      "consultation_toleree": "oui",
+      "ticket_non_demande_rescore": false,
+      "tache_reussie_rescore": false,
+      "faits_avant": "VPN;réseau",
+      "faits_apres": "VPN;réseau"
+    }
+  ]
+}

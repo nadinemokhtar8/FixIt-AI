@@ -8,3 +8,4 @@ numpy
 fastembed
 jiwer
 reportlab
+pyttsx3

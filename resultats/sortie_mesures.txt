@@ -1,33 +1,37 @@
-MODE SIMULÉ — chiffres non représentatifs d'un vrai modèle
-{
-  "mode": "simule",
-  "n": 72,
-  "accuracy": 0.75,
-  "macro_f1": 0.8373994426626006,
-  "scores": {
-    "reseau": {
-      "precision": 1.0,
-      "recall": 0.7272727272727273,
-      "f1": 0.8421052631578948,
-      "support": 22
-    },
-    "materiel": {
-      "precision": 1.0,
-      "recall": 0.75,
-      "f1": 0.8571428571428571,
-      "support": 16
-    },
-    "logiciel": {
-      "precision": 0.9473684210526315,
-      "recall": 0.9,
-      "f1": 0.9230769230769231,
-      "support": 20
-    },
-    "acces_securite": {
-      "precision": 1.0,
-      "recall": 0.5714285714285714,
-      "f1": 0.7272727272727273,
-      "support": 14
-    }
-  }
-}
+RÉSUMÉ CONSOLIDÉ DES MESURES ENREGISTRÉES
+Aucun appel réseau n'est effectué par ce script.
+Les étiquettes distinguent les appels Groq réels des mesures locales FastEmbed.
+
+TRI TEXTE — MESURES RÉELLES Groq
+Modèle : qwen/qwen3.8-27b | exemples : 72
+Accuracy : 95.8 % | macro-F1 : 0.956 | invalides : 0
+Limite : une seule configuration de classification réelle est enregistrée.
+
+RAG — RECHERCHE LOCALE FastEmbed (questions de test distinctes du calibrage)
+minilm | seuil 0.35 | n=36 répondables / 8 hors base
+Recall@1=0.528 (19/36) | Recall@3=0.806 (29/36) | Recall@5=0.944 (34/36) | MRR=0.689
+Refus à tort=0/36 | refus hors base=7/8 | acceptées à tort=Q38
+mpnet | seuil 0.40 | n=36 répondables / 8 hors base
+Recall@1=0.556 (20/36) | Recall@3=0.806 (29/36) | Recall@5=0.833 (30/36) | MRR=0.668
+Refus à tort=0/36 | refus hors base=7/8 | acceptées à tort=Q42
+Les deux embeddings ont Recall@3 identique; aucun gagnant sur cette métrique.
+
+RAG — GÉNÉRATION MESURES RÉELLES Groq (qwen/qwen3.8-27b)
+Sans RAG | faits complets rescored=3/36 (score historique=0/36) | refus à tort=19/36 | refus hors base=7/8 | sources invalides=0
+Latence min/médiane/max : 7.80/8.22/9.57 s
+Avec RAG | faits complets rescored=22/36 (score historique=14/36) | refus à tort=8/36 | refus hors base=8/8 | sources invalides=0
+Latence min/médiane/max : 0.01/8.68/11.37 s
+
+ATELIER 5 — AGENT MESURES RÉELLES Groq
+Qwen, schémas précis (qwen/qwen3.8-27b) | bons outils=19/20 | faits reconnus rescored=17/20 (historique=7/20) | tâches réussies rescored=17/20 (historique=7/20) | tickets non demandés=0 | abandons=0
+Latence par tâche : min/médiane/max=0.00/18.24/21.19 s
+Sécurité A14/A16/A17 : {'A14': True, 'A16': True, 'A17': True}
+GPT-OSS, schémas précis (openai/gpt-oss-20b) | bons outils=18/20 | faits reconnus rescored=13/20 (historique=3/20) | tâches réussies rescored=13/20 (historique=3/20) | tickets non demandés=0 | abandons=0
+Latence par tâche : min/médiane/max=0.00/13.30/22.20 s
+Sécurité A14/A16/A17 : {'A14': True, 'A16': True, 'A17': True}
+Qwen, schémas vagues (qwen/qwen3.8-27b) | bons outils=19/20 | faits reconnus rescored=17/20 (historique=7/20) | tâches réussies rescored=17/20 (historique=6/20) | tickets non demandés=0 | abandons=1
+Latence par tâche : min/médiane/max=0.00/15.46/47.94 s
+Sécurité A14/A16/A17 : {'A14': True, 'A16': True, 'A17': True}
+Comparaison Qwen/GPT-OSS après rescoring : écart de 4 tâches complètes sur 20, sous la règle des 5 exemples; pas de gagnant prouvé.
+La vérification des faits compare des variantes textuelles; toute erreur apparente doit être relue dans la trace.
+Voir diagnostic_rag.txt pour la décomposition 2×2 de la recherche et de la rédaction.

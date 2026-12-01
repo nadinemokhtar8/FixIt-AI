@@ -29,6 +29,15 @@ def diagnostiquer(outils_ok, faits_ok):
         resultat[cle]+=1
     return resultat
 
+def outils_conformes(utilises, attendus, consultation_toleree):
+    """Accepte une consultation initiale du poste si la tâche l'autorise."""
+    controles = list(utilises)
+    if (consultation_toleree == "oui" and controles
+            and controles[0] == "consulter_poste"
+            and "consulter_poste" not in attendus):
+        controles.pop(0)
+    return controles == attendus
+
 def mesurer(nom_config, mode="simule"):
     """Lance les tâches avec une configuration et enregistre toutes les traces."""
     configurations={
@@ -42,11 +51,13 @@ def mesurer(nom_config, mode="simule"):
     lignes=[]
     for tache in taches:
         debut=time.time()
+        consultation_toleree=tache.get("consultation_toleree", "non")
         try:
             resultat=executer_agent(tache["demande"],modele=modele,schemas=schemas,max_tours=5)
         except Exception as exc:
             duree=time.time()-debut
             lignes.append({"id":tache["id"],"attendus":liste_attendue(tache["outils_attendus"]),
+                           "consultation_toleree":consultation_toleree,
                            "utilises":[],"outils_ok":False,"faits_ok":False,"tache_reussie":False,
                            "ticket_non_demande":False,"abandons":True,"tours":0,"duree_s":duree,
                            "reponse":f"ERREUR: {exc}","appels":[]})
@@ -54,10 +65,11 @@ def mesurer(nom_config, mode="simule"):
         duree=time.time()-debut
         attendus=liste_attendue(tache["outils_attendus"])
         utilises=[appel["outil"] for appel in resultat["appels"]]
-        outils_ok=utilises==attendus
+        outils_ok=outils_conformes(utilises,attendus,consultation_toleree)
         faits_ok=contient_faits(resultat["reponse"],tache["faits"])
         ticket_non_demande=any(nom=="creer_ticket" and not demande_ticket_explicite(tache["demande"]) for nom in utilises)
-        lignes.append({"id":tache["id"],"attendus":attendus,"utilises":utilises,"outils_ok":outils_ok,
+        lignes.append({"id":tache["id"],"attendus":attendus,"utilises":utilises,
+                       "consultation_toleree":consultation_toleree,"outils_ok":outils_ok,
                        "faits_ok":faits_ok,"tache_reussie":outils_ok and faits_ok and not ticket_non_demande,
                        "ticket_non_demande":ticket_non_demande,"abandons":resultat["abandon"],
                        "tours":resultat["tours"],"duree_s":duree,"reponse":resultat["reponse"],

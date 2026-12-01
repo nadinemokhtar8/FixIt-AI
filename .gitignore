@@ -2,6 +2,8 @@
 __pycache__/
 *.py[cod]
 .venv/
+.venv*/
 .cache/
 data/transcriptions/*
 !data/transcriptions/.gitkeep
+resultats/tickets_crees.jsonl

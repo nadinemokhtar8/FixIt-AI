@@ -1,0 +1,12 @@
+Diagnostic RAG 2×2 — MESURES LOCALES sur traces Groq sauvegardées
+Pas d'appel réseau; dénominateur: 36 questions répondables.
+
+| Recherche top 3 | Faits réponse corrects | Cas |
+|---|---|---:|
+| Passage attendu trouvé | Oui (ok) | 21 |
+| Passage attendu trouvé | Non (generation_ratee) | 8 |
+| Passage attendu manqué | Oui (juste_sans_le_bon_passage) | 1 |
+| Passage attendu manqué | Non (recherche_ratee) | 6 |
+| **Total** |  | **36** |
+
+Priorité : améliorer la rédaction/grounding. Parmi les cas où la recherche trouve une source attendue, 8 réponses restent incomplètes ou fausses; la recherche seule a raté 6 cas avec réponse fausse.

@@ -7,6 +7,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from app.agent import (SCHEMAS,SCHEMAS_VAGUES,executer_agent,executer_appel_outil,
                        FournisseurAgentSimule,valider_arguments)
 from app.fournisseurs import FournisseurSimule
+from evaluation.evaluer_agent import outils_conformes
 
 def reponse_outil(identifiant="appel-1",nom="consulter_poste",arguments=None):
     """Fabrique une réponse de fournisseur avec un appel d'outil."""
@@ -81,6 +82,12 @@ class TestsAgentSimule(unittest.TestCase):
         self.assertEqual(sum(l["outils_attendus"]=="aucun" for l in lignes),3)
         self.assertEqual(sum(";" in l["outils_attendus"] for l in lignes),2)
         self.assertGreaterEqual(sum(l["outils_attendus"]=="creer_ticket" for l in lignes),3)
+
+    def test_consultation_initiale_toleree_selon_la_tache(self):
+        attendus=["chercher_procedure"]
+        self.assertTrue(outils_conformes(["consulter_poste","chercher_procedure"],attendus,"oui"))
+        self.assertFalse(outils_conformes(["consulter_poste","chercher_procedure"],attendus,"non"))
+        self.assertFalse(outils_conformes(["consulter_poste"],attendus,"oui"))
 
 
 @unittest.skipUnless(os.getenv("FIXIT_TEST_GROQ") == "1", "test Groq réel désactivé par défaut; définir FIXIT_TEST_GROQ=1 pour l'activer")

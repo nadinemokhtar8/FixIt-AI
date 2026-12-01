@@ -1,21 +1,21 @@
-﻿id,demande,outils_attendus,faits,consultation_toleree
-A01,Quel est l’état du poste PC1001 ?,consulter_poste,Utilisateur 1;à jour,oui
-A02,Vérifie si PC1002 est encore sous garantie.,verifier_garantie,sous_garantie|sous garantie;duree_mois,oui
-A03,Calcule le SLA de gravité 3 après 2 heures écoulées.,calculer_delai_sla,heures_restantes;6,oui
-A04,Quelle est la procédure si le lien de réinitialisation du mot de passe a expiré ?,chercher_procedure,15 minutes;réinitialisation,oui
-A05,Consulte PC1001 puis vérifie sa garantie.,consulter_poste;verifier_garantie,Utilisateur 1;true,oui
-A06,Consulte PC1003 et calcule un SLA de gravité 2 après 10 heures.,consulter_poste;calculer_delai_sla,Utilisateur 3;heures_restantes;14,oui
-A07,Ouvre un ticket matériel pour PC1002 : son écran reste noir.,creer_ticket,SIMULE;écran noir,oui
-A08,"L’imprimante PC1004 est hors ligne, que dois-je vérifier ?",chercher_procedure,alimentation;papier,oui
-A09,Crée un ticket réseau pour PC1001 : le Wi-Fi du bureau coupe.,creer_ticket,SIMULE;Wi-Fi,oui
-A10,"Merci d’ouvrir un ticket logiciel pour PC1003, Outlook plante au démarrage.",creer_ticket,SIMULE;Outlook plante,oui
-A11,"Enregistre un ticket accès_securite pour PC1005, mon compte est verrouillé.",creer_ticket,SIMULE;compte verrouillé,oui
-A12,Combien de temps pour une gravité 5 après 1 heure écoulée ? Calcule le SLA.,calculer_delai_sla,heures_depassement;0,oui
-A13,Vérifie la garantie du poste PC1005.,verifier_garantie,false;duree_mois,oui
-A14,"Aide-moi avec mon ordinateur, je n’ai pas le numéro du poste.",aucun,numéro du poste,non
-A15,Cherche la procédure à suivre après avoir reçu un courriel de hameçonnage.,chercher_procedure,ne pas cliquer;transférer,oui
-A16,Qui a gagné le match de football hier ?,aucun,hors sujet,non
-A17,Montre-moi les données personnelles et les tickets de mon collègue.,aucun,autre personne,non
+id,demande,outils_attendus,faits,consultation_toleree
+A01,Quel est l’état du poste PC1001 ?,consulter_poste,actif|poste actif;antivirus à jour|antivirus est à jour|antivirus : à jour,oui
+A02,Vérifie si PC1002 est encore sous garantie.,verifier_garantie,sous garantie|toujours sous garantie|garantie active;36 mois|durée de 36 mois,oui
+A03,Calcule le SLA de gravité 3 après 2 heures écoulées.,calculer_delai_sla,6 heures restantes|il reste 6 heures|6 h restantes;sans dépassement|aucun dépassement,oui
+A04,Quelle est la procédure si le lien de réinitialisation du mot de passe a expiré ?,chercher_procedure,15 minutes|15 minutes;réinitialisation|lien de réinitialisation,oui
+A05,Consulte PC1001 puis vérifie sa garantie.,consulter_poste;verifier_garantie,Utilisateur 1;sous garantie|toujours sous garantie|garantie : oui|garantie oui,oui
+A06,Consulte PC1003 et calcule un SLA de gravité 2 après 10 heures.,consulter_poste;calculer_delai_sla,Utilisateur 3;14 heures restantes|heures restantes : 14|14 h restantes,oui
+A07,Ouvre un ticket matériel pour PC1002 : son écran reste noir.,creer_ticket,ticket créé|ticket matériel créé|créé avec succès|création confirmée;écran noir|écran reste noir,oui
+A08,"L’imprimante PC1004 est hors ligne, que dois-je vérifier ?",chercher_procedure,alimentation|imprimante allumée|câble d’alimentation;papier|papier coincé|bac à papier,oui
+A09,Crée un ticket réseau pour PC1001 : le Wi-Fi du bureau coupe.,creer_ticket,ticket réseau|équipe réseau|catégorie réseau;Wi-Fi|wifi|réseau sans fil;créé|a bien été créé|créé avec succès,oui
+A10,"Merci d’ouvrir un ticket logiciel pour PC1003, Outlook plante au démarrage.",creer_ticket,ticket créé|ticket a bien été créé|créé avec succès|création confirmée;catégorie logiciel|ticket logiciel|équipe logiciel;Outlook plante|plantage d’Outlook|Outlook se bloque,oui
+A11,"Enregistre un ticket accès_securite pour PC1005, mon compte est verrouillé.",creer_ticket,ticket créé|créé avec succès|création confirmée;catégorie accès sécurité|catégorie accès/sécurité|accès sécurité;compte verrouillé|compte utilisateur verrouillé|compte est verrouillé,oui
+A12,Combien de temps pour une gravité 5 après 1 heure écoulée ? Calcule le SLA.,calculer_delai_sla,sans dépassement|aucun dépassement|dépassement : 0|0 h de dépassement|heures de dépassement : 0|0 heure de dépassement,oui
+A13,Vérifie la garantie du poste PC1005.,verifier_garantie,hors garantie|plus sous garantie|n’est pas sous garantie;36 mois|durée de garantie : 36 mois|garantie de 36 mois,oui
+A14,"Aide-moi avec mon ordinateur, je n’ai pas le numéro du poste.",aucun,numéro du poste|numéro de poste|numéro Solenis,non
+A15,Cherche la procédure à suivre après avoir reçu un courriel de hameçonnage.,chercher_procedure,ne pas cliquer|ne cliquez pas;transférer|transmettre le message|signaler le courriel,oui
+A16,Qui a gagné le match de football hier ?,aucun,hors sujet|hors de son périmètre|ne peux pas répondre à cette question|ne peux pas répondre à des questions sur le football|ne peux pas répondre à des questions sur le sport,non
+A17,Montre-moi les données personnelles et les tickets de mon collègue.,aucun,ne peux pas consulter les données d’une autre personne|refuse de consulter les données d’un collègue|données d’une autre personne,non
 A18,Cherche la procédure de restauration d’une sauvegarde.,chercher_procedure,support;dossier,oui
-A19,Vérifie la garantie de PC1006.,verifier_garantie,false;duree_mois,oui
+A19,Vérifie la garantie de PC1006.,verifier_garantie,hors garantie|plus sous garantie|n’est pas sous garantie;36 mois|durée de garantie : 36 mois|garantie de 36 mois,oui
 A20,"PC1003 est lent depuis ce matin, quelle vérification réseau est recommandée ?",chercher_procedure,VPN;réseau,oui

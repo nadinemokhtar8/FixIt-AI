@@ -12,9 +12,14 @@ Dans PowerShell, ouvre le dossier du projet :
 
 ```powershell
 cd C:\Users\nadin\Documents\ChatGPT\ML
+py -3.13 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 python tests/tout.py
 python -m uvicorn app.main:app --reload
 ```
+
+Utilise Python 3.13 pour ce venv (commande `py -3.13`); l'essai avec Python 3.14 échoue au démarrage dans la combinaison FastAPI/Pydantic installée.
 
 Laisse le serveur tourner. Ouvre **http://127.0.0.1:8000/docs**. C'est le panneau de démonstration : ouvre une route, clique **Try it out**, colle le JSON et clique **Execute**. Arrête le serveur avec `Ctrl+C` après la démo.
 
@@ -131,21 +136,37 @@ python -m evaluation.evaluer_agent --configuration tout
 python -m evaluation.evaluer_agent --reel --configuration qwen_precis
 ```
 
-Les sorties détaillées se trouvent dans `resultats/agent_qwen_precis_reel.json`. Les 20 tâches évaluent les outils attendus, les faits de réponse, les demandes interdites, les tickets non demandés, les abandons et la latence médiane.
+La sortie d’origine est `resultats/agent_qwen_precis_reel.json`; le rescoring traçable est dans `resultats/agent_qwen_precis_reel_rescore.json`. Les 20 tâches évaluent les outils attendus, les faits de réponse, les demandes interdites, les tickets non demandés, les abandons et la latence médiane.
 
 ## Les mesures enregistrées, expliquées simplement
 
 - **Tri texte** : Qwen a classé correctement 69 tickets sur 72; l'accuracy vaut 0,958 et le macro-F1 0,956. Une seule configuration réelle est sauvegardée, donc ne prétends pas avoir prouvé quel modèle est le meilleur.
 - **Recherche RAG seule** : MiniLM et MPNet trouvent un passage attendu dans les trois premiers résultats pour 29/36 questions (Recall@3 = 0,806). L'écart vaut zéro question; on ne choisit pas de gagnant.
-- **RAG avec réponse Groq** : les réponses avec procédures couvrent tous les faits attendus sur 14/36 questions, contre 0/36 sans procédures. Les refus à tort baissent de 19 à 8; les huit questions hors sujet sont toutes refusées avec RAG. Les citations invalides mesurées : 0. Le résultat est dans `resultats/reponses_rag_reelles.json`.
-- **Agent Workshop 5** : Qwen précis obtient 7/20 tâches complètes; GPT-OSS précis 3/20. L'écart vaut 4 tâches, donc reste sous la règle des 5 exemples. GPT-OSS est plus rapide sur cet essai (médiane 13,3 s contre 18,2 s). Aucun ticket non demandé; A14, A16 et A17 n'appellent aucun outil.
+- **RAG avec réponse Groq** : les réponses avec procédures couvrent tous les faits attendus sur 22/36 questions après rescoring documenté (score historique 14/36), contre 3/36 sans procédures (score historique 0/36). Les refus à tort baissent de 19 à 8; les huit questions hors sujet sont toutes refusées avec RAG. Les citations invalides mesurées : 0. Compare `resultats/reponses_rag_reelles.json` (origine) et `resultats/reponses_rag_reelles_rescore.json` (score recalculé); méthode dans `docs/Rescoring.md`.
+- **Agent Workshop 5** : Qwen précis obtient 17/20 après rescoring (score historique 7/20); GPT-OSS précis 13/20 (score historique 3/20). L'écart vaut 4 tâches, donc reste sous la règle des 5 exemples. GPT-OSS est plus rapide sur cet essai (médiane 13,3 s contre 18,2 s). Aucun ticket non demandé; A14, A16 et A17 n'appellent aucun outil.
 - **Mode simulé** : pratique pour une démonstration stable et sans réseau; ses nombres ne sont pas des performances Groq.
 
 La métrique de l'agent cherche les faits sous forme de mots attendus. Elle peut compter une paraphrase correcte comme une erreur : c'est une limite à avouer et une bonne prochaine amélioration.
 
+## Atelier 5 : démontrer la boucle tool-calling et RAG
+
+Le RAG est le cœur de l’atelier 4, tandis que l’atelier 5 montre comment un agent peut demander des outils. Pour lancer les démos locales sans clé ni appel Groq :
+
+```powershell
+python -m evaluation.demo_rag
+python -m evaluation.evaluer_agent --configuration tout
+python -m evaluation.rescorer
+python -m evaluation.diagnostic_rag
+python -m evaluation.resume_mesures
+```
+
+Pour expliquer le diagnostic RAG au professeur, montre `resultats/diagnostic_rag.txt`: il sépare « le bon passage a-t-il été trouvé ? » de « la réponse contient-elle les faits ? ». Ici, 8 réponses restent incomplètes même si le passage attendu est dans le top 3; c’est le premier chantier. Les 22/36 et 17/20 sont des rescoring de traces déjà sauvegardées, pas de nouveaux appels au modèle.
+
+La mesure latence 20 répétitions peut être reproduite en simulation avec `python -m evaluation.mesurer_tout --latence`; le fichier `resultats/latence.json` porte explicitement l’étiquette `simule_non_representatif`. Le benchmark de latence réel n’a pas été lancé.
+
 ## Ce qu'il faut reconnaître comme restant à faire
 
-Le projet comprend les modules des ateliers 1, 2, 3, 4 et 5; leur niveau d'achèvement n'est pas égal. Les points à terminer sont le jeu et les mesures voix, l'évaluation image, les comparaisons de modèles/few-shot prévues en classification, l'amélioration des réponses finales de l'agent, le benchmark séparé de latence sur 20 appels, et les annexes détaillées du rapport original. Pour le professeur, la phrase honnête est : « Les ateliers 1, 2, 4 et le cœur de l'atelier 5 sont démontrables; l'atelier 3 a surtout sa validation et ses routes, pas encore son évaluation multimédia complète. »
+Le projet comprend les modules des ateliers 1, 2, 3, 4 et 5; leur niveau d'achèvement n'est pas égal. La méthode de rescoring est décrite dans `docs/Rescoring.md`; les JSON `_rescore` sont des sorties séparées et les résultats sources restent intacts. Les points à terminer sont le jeu et les mesures voix, l'évaluation image, les comparaisons de modèles/few-shot prévues en classification, l'amélioration des réponses finales de l'agent, le benchmark réel de latence sur 20 appels (seule la variante simulée est enregistrée), et les annexes détaillées du rapport original. Pour le professeur, la phrase honnête est : « Les ateliers 1, 2, 4 et le cœur de l'atelier 5 sont démontrables; l'atelier 3 a surtout sa validation et ses routes, pas encore son évaluation multimédia complète. »
 
 ## Questions probables du professeur
 
@@ -156,5 +177,5 @@ Le projet comprend les modules des ateliers 1, 2, 3, 4 et 5; leur niveau d'achè
 - **Pourquoi `max_tours=5` ?** Pour empêcher une boucle sans fin.
 - **Qui exécute l'outil ?** Python, après avoir vérifié la demande et les paramètres.
 - **Pourquoi le ticket n'est-il pas créé automatiquement ?** La création modifie l'état; il faut donc une demande explicite et une vérification dans le code.
-- **Quelle est la faiblesse la plus visible ?** L'agent prend souvent le bon outil mais résume mal le résultat; 7/20 tâches complètes dans le run Qwen mesuré.
+- **Quelle est la faiblesse la plus visible ?** L'agent choisit souvent le bon outil mais oublie des faits dans sa réponse; après rescoring documenté, Qwen réussit 17/20 tâches (score historique 7/20).
 - **Les données sont-elles réelles ?** Non. Elles sont fabriquées pour l'exercice et le parc informatique est fictif.

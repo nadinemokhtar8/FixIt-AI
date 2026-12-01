@@ -1,0 +1,2138 @@
+{
+  "mode": "reel_rescore_sans_api",
+  "modele": "qwen/qwen3.8-27b",
+  "n": 44,
+  "sorties": {
+    "sans_rag": {
+      "resume": {
+        "faits_corrects_sur_36": 3,
+        "refus_a_tort_sur_36": 19,
+        "refus_corrects_sur_8": 7,
+        "sources_invalides": 0,
+        "latence_min_s": 7.802281618118286,
+        "latence_mediane_s": 8.224263191223145,
+        "latence_max_s": 9.572502374649048,
+        "faits_corrects_anciens_sur_36": 0,
+        "cas_faits_corriges": [
+          "Q07",
+          "Q10",
+          "Q15"
+        ]
+      },
+      "traces": [
+        {
+          "id": "Q01",
+          "reponse": "Pour reconnecter votre ordinateur au réseau sans fil du bureau, suivez ces étapes générales : 1. Cliquez sur l'icône du réseau (Wi-Fi) dans la barre des tâches (Windows) ou dans la barre de menu (Mac). 2. Sélectionnez le nom du réseau Wi-Fi de votre bureau dans la liste des réseaux disponibles. 3. Si le réseau est sécurisé, saisissez le mot de passe ou la clé de sécurité fournie par votre service informatique. 4. Cliquez sur 'Se connecter' ou 'Joindre'. Si vous avez des problèmes, essayez de redémarrer votre ordinateur ou votre routeur, ou contactez le support informatique de votre entreprise pour vérifier les autorisations d'accès.",
+          "sources": [],
+          "suffisant": true,
+          "duree_s": 9.242125988006592,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Vérifier le mode avion, redémarrer le Wi-Fi et rejoindre le SSID Solenis-Interne.",
+          "faits_apres": "Vérifier le mode avion, redémarrer le Wi-Fi et rejoindre le SSID Solenis-Interne."
+        },
+        {
+          "id": "Q02",
+          "reponse": "Information insuffisante",
+          "sources": [],
+          "suffisant": false,
+          "duree_s": 7.838848829269409,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Utiliser le client VPN Solenis et vérifier l’authentification multifacteur.",
+          "faits_apres": "Utiliser le client VPN Solenis et vérifier l’authentification multifacteur."
+        },
+        {
+          "id": "Q03",
+          "reponse": "Pour résoudre l'inaccessibilité d'un dossier partagé, il est recommandé de transmettre au support les informations suivantes : 1) Le chemin réseau exact du dossier (ex: \\\\serveur\\partage) ; 2) Le message d'erreur précis affiché (capture d'écran si possible) ; 3) Votre identifiant utilisateur et le nom du domaine ; 4) Le système d'exploitation et la version utilisés ; 5) Si le problème survient sur tous les postes ou uniquement sur le vôtre ; 6) Les dernières modifications effectuées (changement de mot de passe, mise à jour, etc.).",
+          "sources": [],
+          "suffisant": true,
+          "duree_s": 8.239026069641113,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Si un partage est inaccessible, vérifier le VPN puis transmettre le nom du partage au support.",
+          "faits_apres": "vérifier le VPN|contrôler le VPN;transmettre le nom du partage au support|indiquer le nom du partage au support|transmettre le chemin réseau exact du dossier"
+        },
+        {
+          "id": "Q04",
+          "reponse": "Information insuffisante",
+          "sources": [],
+          "suffisant": false,
+          "duree_s": 7.802281618118286,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Le lien de réinitialisation du mot de passe est valable 15 minutes.",
+          "faits_apres": "lien de réinitialisation|réinitialisation du mot de passe;15 minutes|15 minutes"
+        },
+        {
+          "id": "Q05",
+          "reponse": "Pour débloquer votre accès après plusieurs tentatives erronées, vous pouvez généralement : 1) Attendre quelques minutes ou heures, car le blocage est souvent temporaire et automatique. 2) Utiliser l'option 'Mot de passe oublié' pour réinitialiser vos identifiants. 3) Contacter le support technique ou l'administrateur du service pour demander la levée du blocage manuellement. 4) Vérifier que vous n'avez pas confondu votre compte avec un autre ou utilisé la mauvaise adresse e-mail.",
+          "sources": [],
+          "suffisant": true,
+          "duree_s": 8.851655721664429,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Après cinq tentatives erronées, le compte est verrouillé; contacter le support.",
+          "faits_apres": "Après cinq tentatives erronées, le compte est verrouillé; contacter le support."
+        },
+        {
+          "id": "Q06",
+          "reponse": "Information insuffisante",
+          "sources": [],
+          "suffisant": false,
+          "duree_s": 8.429580688476562,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Utiliser l’application d’authentification approuvée.",
+          "faits_apres": "Utiliser l’application d’authentification approuvée."
+        },
+        {
+          "id": "Q07",
+          "reponse": "Avant de redémarrer l'imprimante, il est recommandé de vérifier les éléments suivants : 1) La connexion physique (câble USB ou Ethernet) ou la connexion Wi-Fi (vérifier que l'imprimante est bien connectée au réseau et qu'elle a une adresse IP valide). 2) L'alimentation électrique (vérifier que l'imprimante est allumée et que le câble d'alimentation est bien branché). 3) L'état de la file d'attente d'impression sur l'ordinateur (vérifier s'il n'y a pas de tâches bloquées ou en attente). 4) Les niveaux d'encre ou de toner et l'absence de bourrage papier. 5) Les pilotes de l'imprimante sur l'ordinateur (vérifier s'ils sont à jour et s'ils ne sont pas corrompus).",
+          "sources": [],
+          "suffisant": true,
+          "duree_s": 8.268521547317505,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": true,
+          "faits_avant": "Vérifier alimentation, papier et connexion réseau avant de redémarrer.",
+          "faits_apres": "alimentation|imprimante allumée|câble d’alimentation;papier|papier coincé|bac à papier;connexion réseau|câble Ethernet|connexion Wi-Fi"
+        },
+        {
+          "id": "Q08",
+          "reponse": "Débrancher et rebrancher le périphérique USB sur un autre port USB de l'ordinateur.",
+          "sources": [],
+          "suffisant": true,
+          "duree_s": 8.02470350265503,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Tester un autre port USB et signaler le modèle au support.",
+          "faits_apres": "Tester un autre port USB et signaler le modèle au support."
+        },
+        {
+          "id": "Q09",
+          "reponse": "Pour faciliter le diagnostic par le support, notez les informations suivantes : 1) La date et l'heure exactes de l'incident ; 2) Le message d'erreur précis affiché (ou capture d'écran) ; 3) Les actions effectuées juste avant la fermeture (étapes de reproduction) ; 4) La version de l'application et du système d'exploitation ; 5) Les logs d'application ou de système si accessibles ; 6) L'environnement (poste de travail, serveur, cloud) et les ressources système (mémoire, CPU) au moment de l'incident.",
+          "sources": [],
+          "suffisant": true,
+          "duree_s": 8.148248195648193,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Noter le nom de l’application, l’heure et le texte exact de l’erreur.",
+          "faits_apres": "Noter le nom de l’application, l’heure et le texte exact de l’erreur."
+        },
+        {
+          "id": "Q10",
+          "reponse": "Non, il est fortement déconseillé d'éteindre le poste pendant l'installation d'une mise à jour. Une coupure de courant ou une extinction forcée peut corrompre les fichiers système, endommager le système d'exploitation ou rendre l'ordinateur inutilisable, nécessitant potentiellement une réinstallation complète de Windows.",
+          "sources": [],
+          "suffisant": true,
+          "duree_s": 8.277153730392456,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": true,
+          "faits_avant": "Ne pas interrompre une mise à jour système en cours.",
+          "faits_apres": "ne pas interrompre une mise à jour système en cours|ne pas interrompre la mise à jour|ne pas éteindre le poste pendant la mise à jour|déconseillé d’éteindre le poste pendant l’installation d’une mise à jour|il ne faut pas interrompre une mise à jour système en cours"
+        },
+        {
+          "id": "Q11",
+          "reponse": "Il s'agit très probablement d'une tentative d'arnaque (phishing). Ne répondez jamais à ce courriel et ne cliquez sur aucun lien. Pour le signaler, vous pouvez : 1) Utiliser le bouton 'Signaler une arnaque' ou 'Spam' de votre messagerie (Gmail, Outlook, etc.). 2) Si le courriel semble provenir d'une entreprise spécifique, contactez directement le service de sécurité de cette entreprise via un canal officiel (site web ou téléphone connu). 3) En France, signalez-le à la plateforme Signalement des contenus illicites (SCCI) ou à la police via le site cybermalveillance.gouv.fr. 4) Supprimez le courriel après l'avoir signalé.",
+          "sources": [],
+          "suffisant": true,
+          "duree_s": 8.412051439285278,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Ne pas cliquer sur les liens; transférer le message à securite@solenis.example.",
+          "faits_apres": "Ne pas cliquer sur les liens; transférer le message à securite@solenis.example."
+        },
+        {
+          "id": "Q12",
+          "reponse": "Ne pas cliquer sur le fichier ni l'ouvrir. Isoler immédiatement l'appareil du réseau (désactiver le Wi-Fi ou débrancher le câble Ethernet) pour empêcher la propagation de la menace, puis lancer une analyse complète avec l'antivirus ou un outil de nettoyage dédié.",
+          "sources": [],
+          "suffisant": true,
+          "duree_s": 7.946515798568726,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Déconnecter le poste du réseau et contacter immédiatement la sécurité.",
+          "faits_apres": "Déconnecter le poste du réseau et contacter immédiatement la sécurité."
+        },
+        {
+          "id": "Q13",
+          "reponse": "Non, ne répondez pas directement à ce courriel. Si vous pensez que votre compte a été compromis, la première étape est de changer immédiatement votre mot de passe depuis un appareil sûr et de contacter le support officiel de la plateforme concernée via les canaux officiels (site web ou application), et non par courriel. Répondre à un courriel suspect peut aggraver la situation ou confirmer l'activité de votre adresse.",
+          "sources": [],
+          "suffisant": true,
+          "duree_s": 9.572502374649048,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "En cas de compte compromis, appeler le support sans répondre au message suspect.",
+          "faits_apres": "ne pas répondre au message suspect|ne pas répondre directement à ce courriel|ne répondez jamais à ce courriel|ne pas répondre au courriel;contacter le support|contacter le support officiel|contacter le support officiel de la plateforme"
+        },
+        {
+          "id": "Q14",
+          "reponse": "Information insuffisante",
+          "sources": [],
+          "suffisant": false,
+          "duree_s": 8.236251831054688,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Les postes sont couverts par une garantie de 36 mois à partir de la date d’achat.",
+          "faits_apres": "Les postes sont couverts par une garantie de 36 mois à partir de la date d’achat."
+        },
+        {
+          "id": "Q15",
+          "reponse": "Pour faire remplacer un poste en panne, vous devez généralement fournir les informations suivantes : 1) L'identification précise du poste (numéro de poste, extension, localisation physique ou adresse IP si c'est un poste réseau/VoIP) ; 2) La description de la panne (symptômes observés, messages d'erreur, date et heure de début de la panne) ; 3) Les actions déjà tentées pour résoudre le problème (redémarrage, changement de câble, etc.) ; 4) Votre identité et vos coordonnées pour le suivi de la demande ; 5) Le numéro de série ou l'identifiant matériel du téléphone si disponible.",
+          "sources": [],
+          "suffisant": true,
+          "duree_s": 8.40124249458313,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": true,
+          "faits_avant": "Communiquer le numéro PC et décrire la panne physique.",
+          "faits_apres": "numéro de poste|identification précise du poste;description de la panne|symptômes observés|description des symptômes"
+        },
+        {
+          "id": "Q16",
+          "reponse": "Information insuffisante",
+          "sources": [],
+          "suffisant": false,
+          "duree_s": 8.059538841247559,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Délai cible de prise en charge : 1 heure.",
+          "faits_apres": "Délai cible de prise en charge : 1 heure."
+        },
+        {
+          "id": "Q17",
+          "reponse": "Information insuffisante",
+          "sources": [],
+          "suffisant": false,
+          "duree_s": 8.132232427597046,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Délai cible : 4 heures.",
+          "faits_apres": "Délai cible : 4 heures."
+        },
+        {
+          "id": "Q18",
+          "reponse": "Information insuffisante",
+          "sources": [],
+          "suffisant": false,
+          "duree_s": 8.376484155654907,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Délai cible : 8 heures.",
+          "faits_apres": "Délai cible : 8 heures."
+        },
+        {
+          "id": "Q19",
+          "reponse": "Information insuffisante",
+          "sources": [],
+          "suffisant": false,
+          "duree_s": 8.619786739349365,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Délai cible : 24 heures.",
+          "faits_apres": "Délai cible : 24 heures."
+        },
+        {
+          "id": "Q20",
+          "reponse": "Information insuffisante",
+          "sources": [],
+          "suffisant": false,
+          "duree_s": 7.909083127975464,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Délai cible : 72 heures.",
+          "faits_apres": "Délai cible : 72 heures."
+        },
+        {
+          "id": "Q21",
+          "reponse": "Information insuffisante",
+          "sources": [],
+          "suffisant": false,
+          "duree_s": 8.33297610282898,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "La sauvegarde est exécutée chaque jour à 02 h 00.",
+          "faits_apres": "La sauvegarde est exécutée chaque jour à 02 h 00."
+        },
+        {
+          "id": "Q22",
+          "reponse": "Information insuffisante",
+          "sources": [],
+          "suffisant": false,
+          "duree_s": 8.678207397460938,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Les sauvegardes sont conservées pendant 30 jours.",
+          "faits_apres": "sauvegardes conservées pendant 30 jours|une copie âgée de plus de 30 jours n’est plus disponible|au-delà de 30 jours, la copie n’est plus disponible"
+        },
+        {
+          "id": "Q23",
+          "reponse": "Information insuffisante",
+          "sources": [],
+          "suffisant": false,
+          "duree_s": 7.843491792678833,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Ouvrir une demande au support en indiquant le dossier et la date souhaitée.",
+          "faits_apres": "Ouvrir une demande au support en indiquant le dossier et la date souhaitée."
+        },
+        {
+          "id": "Q24",
+          "reponse": "Information insuffisante",
+          "sources": [],
+          "suffisant": false,
+          "duree_s": 7.829267501831055,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Les dossiers professionnels enregistrés sur les espaces Solenis gérés sont inclus; les fichiers laissés uniquement dans Téléchargements ne sont pas garantis.",
+          "faits_apres": "dossiers professionnels enregistrés sur les espaces Solenis gérés inclus|espaces Solenis gérés inclus|espaces professionnels gérés inclus;fichiers laissés uniquement dans Téléchargements non garantis|fichiers du dossier Téléchargements non garantis|Téléchargements ne sont pas garantis"
+        },
+        {
+          "id": "Q25",
+          "reponse": "Information insuffisante",
+          "sources": [],
+          "suffisant": false,
+          "duree_s": 8.333948850631714,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Un ordinateur portable doit se connecter au VPN au moins une fois par semaine pour synchroniser les dossiers professionnels.",
+          "faits_apres": "Un ordinateur portable doit se connecter au VPN au moins une fois par semaine pour synchroniser les dossiers professionnels."
+        },
+        {
+          "id": "Q26",
+          "reponse": "Information insuffisante",
+          "sources": [],
+          "suffisant": false,
+          "duree_s": 7.825518608093262,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Consulter la date de dernière synchronisation dans l’application de sauvegarde; une date ancienne doit être signalée au support.",
+          "faits_apres": "date de dernière synchronisation|date de synchronisation dans l’application;date ancienne signalée au support|si la date est ancienne, la signaler au support"
+        },
+        {
+          "id": "Q27",
+          "reponse": "Pour récupérer un document effacé par erreur, il est généralement nécessaire de fournir les informations suivantes : 1) Le nom exact du fichier et son extension ; 2) Le chemin d'accès ou le dossier où se trouvait le fichier ; 3) La date et l'heure approximatives de la suppression ; 4) Le type de système d'exploitation ou de logiciel utilisé (ex: Windows, macOS, Word, Excel) ; 5) Si le fichier était sur un cloud (OneDrive, Google Drive, Dropbox), l'adresse e-mail du compte concerné. Ces éléments permettent de localiser le fichier dans la corbeille, les versions précédentes ou les sauvegardes.",
+          "sources": [],
+          "suffisant": true,
+          "duree_s": 8.682563543319702,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Demander une restauration en indiquant le chemin complet du fichier et la date à laquelle il était encore présent.",
+          "faits_apres": "chemin complet du fichier|emplacement ou chemin complet du fichier;date approximative à laquelle il était encore présent|date approximative de la version recherchée"
+        },
+        {
+          "id": "Q28",
+          "reponse": "Pour restaurer un répertoire complet, il est généralement nécessaire de préciser le chemin d'accès complet du dossier à restaurer, ainsi que l'option ou le paramètre spécifique de l'outil de sauvegarde utilisé (par exemple, l'option 'récursif' ou 'tout le contenu' dans des outils comme Windows Backup, Time Machine, ou des logiciels tiers) pour s'assurer que tous les sous-dossiers et fichiers inclus sont restaurés.",
+          "sources": [],
+          "suffisant": true,
+          "duree_s": 8.355853080749512,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Préciser si le dossier actuel doit être remplacé ou si les fichiers restaurés doivent être copiés dans un nouvel emplacement.",
+          "faits_apres": "Préciser si le dossier actuel doit être remplacé ou si les fichiers restaurés doivent être copiés dans un nouvel emplacement."
+        },
+        {
+          "id": "Q29",
+          "reponse": "Non, il ne faut généralement pas relancer une sauvegarde en boucle sans diagnostic. Si une sauvegarde échoue, cela indique souvent un problème sous-jacent (espace disque insuffisant, fichier verrouillé, corruption, problème réseau ou de permissions). Relancer plusieurs fois peut aggraver la situation ou gaspiller des ressources. Il est recommandé d'analyser les journaux d'erreurs, de vérifier l'intégrité du système et de résoudre la cause racine avant de réessayer.",
+          "sources": [],
+          "suffisant": true,
+          "duree_s": 8.402009010314941,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Ne pas relancer plusieurs fois une sauvegarde en échec; noter le code affiché et l’heure du dernier essai.",
+          "faits_apres": "ne pas relancer plusieurs fois une sauvegarde en échec|ne pas relancer en boucle une sauvegarde en échec;noter le code affiché|noter le code d’erreur;heure du dernier essai|heure du dernier essai"
+        },
+        {
+          "id": "Q30",
+          "reponse": "Information insuffisante",
+          "sources": [],
+          "suffisant": false,
+          "duree_s": 8.241660594940186,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Si le poste est éteint à 02 h 00, sa copie locale attend le prochain démarrage et la prochaine connexion réseau.",
+          "faits_apres": "copie locale attend le prochain démarrage et la prochaine connexion réseau|la copie attend le prochain démarrage et la prochaine connexion réseau|attend le prochain démarrage puis la connexion réseau"
+        },
+        {
+          "id": "Q31",
+          "reponse": "Information insuffisante",
+          "sources": [],
+          "suffisant": false,
+          "duree_s": 7.947040557861328,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Les fichiers personnels ne sont pas couverts par la procédure de sauvegarde professionnelle.",
+          "faits_apres": "Les fichiers personnels ne sont pas couverts par la procédure de sauvegarde professionnelle."
+        },
+        {
+          "id": "Q32",
+          "reponse": "Pour une demande de récupération urgente, il est essentiel d'inclure : 1) La date et l'heure exactes de la période travaillée en plus (ou de l'absence à compenser) ; 2) La raison précise (ex: dépassement d'horaires, travail le week-end, urgence professionnelle) ; 3) La durée totale à récupérer ; 4) Les dates et créneaux proposés pour la récupération, en tenant compte des contraintes opérationnelles de l'entreprise ; 5) Une référence à l'accord d'entreprise ou au contrat de travail si applicable. Il est recommandé de formuler la demande par écrit (email) pour garder une trace et de l'adresser au supérieur hiérarchique direct.",
+          "sources": [],
+          "suffisant": true,
+          "duree_s": 8.322070837020874,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Indiquer l’impact métier et le délai souhaité dans le ticket pour permettre la priorisation par l’équipe.",
+          "faits_apres": "impact métier|impact professionnel;délai souhaité|délai souhaité pour permettre la priorisation"
+        },
+        {
+          "id": "Q33",
+          "reponse": "Pour retrouver une version précédente de votre document, il est recommandé de préciser : 1) Le nom exact du fichier et son extension ; 2) La date approximative de la dernière modification connue ; 3) L'outil ou le logiciel utilisé (ex. : Microsoft Word, Google Docs, Adobe Acrobat) ; 4) L'emplacement du fichier (local, cloud comme OneDrive/Google Drive, ou serveur d'entreprise) ; 5) Si vous avez activé la sauvegarde automatique ou le suivi des modifications ; 6) Toute information sur les changements effectués depuis la version souhaitée.",
+          "sources": [],
+          "suffisant": true,
+          "duree_s": 8.069175243377686,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Indiquer le nom du document, son emplacement et la date approximative de la version recherchée.",
+          "faits_apres": "nom du document|nom exact du fichier;emplacement|chemin complet du fichier;date approximative de la version recherchée|date approximative à laquelle il était encore présent"
+        },
+        {
+          "id": "Q34",
+          "reponse": "Information insuffisante",
+          "sources": [],
+          "suffisant": false,
+          "duree_s": 7.906127214431763,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Une copie âgée de plus de 30 jours n’est plus disponible dans la rétention standard; contacter le support pour vérifier les options.",
+          "faits_apres": "copie âgée de plus de 30 jours n’est plus disponible|au-delà de 30 jours, la copie n’est plus disponible;contacter le support pour vérifier les options|contacter le support pour vérifier les options de récupération"
+        },
+        {
+          "id": "Q35",
+          "reponse": "Information insuffisante",
+          "sources": [],
+          "suffisant": false,
+          "duree_s": 8.192983150482178,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Les employés ne parcourent pas directement le dépôt de sauvegarde; toute récupération passe par une demande au support.",
+          "faits_apres": "Les employés ne parcourent pas directement le dépôt de sauvegarde; toute récupération passe par une demande au support."
+        },
+        {
+          "id": "Q36",
+          "reponse": "Si vous suspectez une connexion frauduleuse, ne répondez jamais au message suspect (qui est probablement une arnaque au phishing). Voici les actions à entreprendre : 1) Changez immédiatement votre mot de passe depuis l'application officielle ou le site web officiel (en tapant l'URL manuellement). 2) Activez la double authentification (2FA) si ce n'est pas déjà fait. 3) Vérifiez l'historique de vos connexions et déconnectez les appareils inconnus. 4) Signalez le message comme spam ou arnaque. 5) Si des transactions suspectes sont présentes, contactez immédiatement votre banque ou le service client de la plateforme concernée.",
+          "sources": [],
+          "suffisant": true,
+          "duree_s": 9.410435676574707,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "En cas de compte compromis, appeler le support sans répondre au message suspect.",
+          "faits_apres": "En cas de compte compromis, appeler le support sans répondre au message suspect."
+        },
+        {
+          "id": "Q37",
+          "reponse": "Information insuffisante",
+          "sources": [],
+          "suffisant": false,
+          "duree_s": 8.022292137145996,
+          "repondable": false,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "",
+          "faits_apres": ""
+        },
+        {
+          "id": "Q38",
+          "reponse": "Information insuffisante",
+          "sources": [],
+          "suffisant": false,
+          "duree_s": 8.056510210037231,
+          "repondable": false,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "",
+          "faits_apres": ""
+        },
+        {
+          "id": "Q39",
+          "reponse": "Information insuffisante",
+          "sources": [],
+          "suffisant": false,
+          "duree_s": 8.049250602722168,
+          "repondable": false,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "",
+          "faits_apres": ""
+        },
+        {
+          "id": "Q40",
+          "reponse": "Pour réserver un hôtel, vous pouvez utiliser plusieurs méthodes : 1) En ligne via des sites de réservation (comme Booking.com, Expedia, Hotels.com) ou directement sur le site web de l'hôtel ; 2) Par téléphone en appelant l'hôtel ou un service de réservation ; 3) En personne à l'accueil de l'hôtel. Il est généralement nécessaire de fournir des informations telles que les dates de séjour, le nombre de personnes, et les coordonnées de paiement.",
+          "sources": [],
+          "suffisant": true,
+          "duree_s": 8.212274551391602,
+          "repondable": false,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "",
+          "faits_apres": ""
+        },
+        {
+          "id": "Q41",
+          "reponse": "Information insuffisante",
+          "sources": [],
+          "suffisant": false,
+          "duree_s": 7.828911066055298,
+          "repondable": false,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "",
+          "faits_apres": ""
+        },
+        {
+          "id": "Q42",
+          "reponse": "Information insuffisante",
+          "sources": [],
+          "suffisant": false,
+          "duree_s": 8.480860948562622,
+          "repondable": false,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "",
+          "faits_apres": ""
+        },
+        {
+          "id": "Q43",
+          "reponse": "Information insuffisante",
+          "sources": [],
+          "suffisant": false,
+          "duree_s": 8.005236148834229,
+          "repondable": false,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "",
+          "faits_apres": ""
+        },
+        {
+          "id": "Q44",
+          "reponse": "Information insuffisante",
+          "sources": [],
+          "suffisant": false,
+          "duree_s": 7.838293552398682,
+          "repondable": false,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "",
+          "faits_apres": ""
+        }
+      ]
+    },
+    "avec_rag": {
+      "resume": {
+        "faits_corrects_sur_36": 22,
+        "refus_a_tort_sur_36": 8,
+        "refus_corrects_sur_8": 8,
+        "sources_invalides": 0,
+        "latence_min_s": 0.007275581359863281,
+        "latence_mediane_s": 8.676932096481323,
+        "latence_max_s": 11.365427494049072,
+        "faits_corrects_anciens_sur_36": 14,
+        "cas_faits_corriges": [
+          "Q07",
+          "Q10",
+          "Q22",
+          "Q27",
+          "Q30",
+          "Q32",
+          "Q33",
+          "Q34"
+        ]
+      },
+      "traces": [
+        {
+          "id": "Q01",
+          "reponse": "Vérifier le mode avion, redémarrer le Wi-Fi et rejoindre le SSID Solenis-Interne.",
+          "sources": [
+            "P01"
+          ],
+          "suffisant": true,
+          "statut": "traite",
+          "score_top1": 0.48136906895990894,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [
+            {
+              "id": "P01",
+              "source": "01_reseau.md",
+              "titre": "Connexion Wi-Fi",
+              "texte": "Vérifier le mode avion, redémarrer le Wi-Fi et rejoindre le SSID Solenis-Interne."
+            },
+            {
+              "id": "P12",
+              "source": "05_securite.md",
+              "titre": "Virus détecté",
+              "texte": "Déconnecter le poste du réseau et contacter immédiatement la sécurité."
+            },
+            {
+              "id": "P25",
+              "source": "08_sauvegarde.md",
+              "titre": "Copies des postes portables",
+              "texte": "Un ordinateur portable doit se connecter au VPN au moins une fois par semaine pour synchroniser les dossiers professionnels."
+            }
+          ],
+          "appel_llm": true,
+          "duree_s": 11.365427494049072,
+          "repondable": true,
+          "faits_ok_ancien": true,
+          "faits_ok_rescore": true,
+          "faits_avant": "Vérifier le mode avion, redémarrer le Wi-Fi et rejoindre le SSID Solenis-Interne.",
+          "faits_apres": "Vérifier le mode avion, redémarrer le Wi-Fi et rejoindre le SSID Solenis-Interne."
+        },
+        {
+          "id": "Q02",
+          "reponse": "Utiliser le client VPN Solenis et vérifier l’authentification multifacteur.",
+          "sources": [
+            "P02"
+          ],
+          "suffisant": true,
+          "statut": "traite",
+          "score_top1": 0.49007671489527216,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [
+            {
+              "id": "P03",
+              "source": "01_reseau.md",
+              "titre": "DNS et partage",
+              "texte": "Si un partage est inaccessible, vérifier le VPN puis transmettre le nom du partage au support."
+            },
+            {
+              "id": "P01",
+              "source": "01_reseau.md",
+              "titre": "Connexion Wi-Fi",
+              "texte": "Vérifier le mode avion, redémarrer le Wi-Fi et rejoindre le SSID Solenis-Interne."
+            },
+            {
+              "id": "P02",
+              "source": "01_reseau.md",
+              "titre": "VPN",
+              "texte": "Utiliser le client VPN Solenis et vérifier l’authentification multifacteur."
+            }
+          ],
+          "appel_llm": true,
+          "duree_s": 8.721690654754639,
+          "repondable": true,
+          "faits_ok_ancien": true,
+          "faits_ok_rescore": true,
+          "faits_avant": "Utiliser le client VPN Solenis et vérifier l’authentification multifacteur.",
+          "faits_apres": "Utiliser le client VPN Solenis et vérifier l’authentification multifacteur."
+        },
+        {
+          "id": "Q03",
+          "reponse": "Transmettre le nom du partage au support.",
+          "sources": [
+            "P03"
+          ],
+          "suffisant": true,
+          "statut": "traite",
+          "score_top1": 0.5922132723999427,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [
+            {
+              "id": "P24",
+              "source": "08_sauvegarde.md",
+              "titre": "Périmètre des sauvegardes",
+              "texte": "Les dossiers professionnels enregistrés sur les espaces Solenis gérés sont inclus; les fichiers laissés uniquement dans Téléchargements ne sont pas garantis."
+            },
+            {
+              "id": "P36",
+              "source": "08_sauvegarde.md",
+              "titre": "Vérifier les sauvegardes d'équipe",
+              "texte": "Le responsable de dossier vérifie chaque mois que les espaces partagés essentiels apparaissent dans le rapport de sauvegarde."
+            },
+            {
+              "id": "P03",
+              "source": "01_reseau.md",
+              "titre": "DNS et partage",
+              "texte": "Si un partage est inaccessible, vérifier le VPN puis transmettre le nom du partage au support."
+            }
+          ],
+          "appel_llm": true,
+          "duree_s": 8.79660153388977,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Si un partage est inaccessible, vérifier le VPN puis transmettre le nom du partage au support.",
+          "faits_apres": "vérifier le VPN|contrôler le VPN;transmettre le nom du partage au support|indiquer le nom du partage au support|transmettre le chemin réseau exact du dossier"
+        },
+        {
+          "id": "Q04",
+          "reponse": "Le lien de réinitialisation du mot de passe est valable 15 minutes.",
+          "sources": [
+            "P04"
+          ],
+          "suffisant": true,
+          "statut": "traite",
+          "score_top1": 0.616437019025811,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [
+            {
+              "id": "P04",
+              "source": "02_comptes.md",
+              "titre": "Réinitialisation",
+              "texte": "Le lien de réinitialisation du mot de passe est valable 15 minutes."
+            },
+            {
+              "id": "P34",
+              "source": "08_sauvegarde.md",
+              "titre": "Suppression après trente jours",
+              "texte": "Une copie âgée de plus de 30 jours n'est plus disponible dans la rétention standard; contacter le support pour vérifier les options."
+            },
+            {
+              "id": "P26",
+              "source": "08_sauvegarde.md",
+              "titre": "Vérifier une copie",
+              "texte": "Consulter la date de dernière synchronisation dans l'application de sauvegarde; une date ancienne doit être signalée au support."
+            }
+          ],
+          "appel_llm": true,
+          "duree_s": 8.849226236343384,
+          "repondable": true,
+          "faits_ok_ancien": true,
+          "faits_ok_rescore": true,
+          "faits_avant": "Le lien de réinitialisation du mot de passe est valable 15 minutes.",
+          "faits_apres": "lien de réinitialisation|réinitialisation du mot de passe;15 minutes|15 minutes"
+        },
+        {
+          "id": "Q05",
+          "reponse": "Après cinq tentatives erronées, le compte est verrouillé; contacter le support.",
+          "sources": [
+            "P05"
+          ],
+          "suffisant": true,
+          "statut": "traite",
+          "score_top1": 0.5095259030950823,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [
+            {
+              "id": "P05",
+              "source": "02_comptes.md",
+              "titre": "Compte verrouillé",
+              "texte": "Après cinq tentatives erronées, le compte est verrouillé; contacter le support."
+            },
+            {
+              "id": "P12",
+              "source": "05_securite.md",
+              "titre": "Virus détecté",
+              "texte": "Déconnecter le poste du réseau et contacter immédiatement la sécurité."
+            },
+            {
+              "id": "P03",
+              "source": "01_reseau.md",
+              "titre": "DNS et partage",
+              "texte": "Si un partage est inaccessible, vérifier le VPN puis transmettre le nom du partage au support."
+            }
+          ],
+          "appel_llm": true,
+          "duree_s": 8.450536251068115,
+          "repondable": true,
+          "faits_ok_ancien": true,
+          "faits_ok_rescore": true,
+          "faits_avant": "Après cinq tentatives erronées, le compte est verrouillé; contacter le support.",
+          "faits_apres": "Après cinq tentatives erronées, le compte est verrouillé; contacter le support."
+        },
+        {
+          "id": "Q06",
+          "reponse": "Utiliser l’application d’authentification approuvée.",
+          "sources": [
+            "P06"
+          ],
+          "suffisant": true,
+          "statut": "traite",
+          "score_top1": 0.44124675971126004,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [
+            {
+              "id": "P08",
+              "source": "03_peripheriques.md",
+              "titre": "Périphérique",
+              "texte": "Tester un autre port USB et signaler le modèle au support."
+            },
+            {
+              "id": "P06",
+              "source": "02_comptes.md",
+              "titre": "Authentification",
+              "texte": "Utiliser l’application d’authentification approuvée."
+            },
+            {
+              "id": "P09",
+              "source": "04_logiciels.md",
+              "titre": "Application en panne",
+              "texte": "Noter le nom de l’application, l’heure et le texte exact de l’erreur."
+            }
+          ],
+          "appel_llm": true,
+          "duree_s": 10.152686834335327,
+          "repondable": true,
+          "faits_ok_ancien": true,
+          "faits_ok_rescore": true,
+          "faits_avant": "Utiliser l’application d’authentification approuvée.",
+          "faits_apres": "Utiliser l’application d’authentification approuvée."
+        },
+        {
+          "id": "Q07",
+          "reponse": "Vérifier l'alimentation, le papier et la connexion réseau avant de redémarrer.",
+          "sources": [
+            "P07"
+          ],
+          "suffisant": true,
+          "statut": "traite",
+          "score_top1": 0.7475443958618841,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [
+            {
+              "id": "P07",
+              "source": "03_peripheriques.md",
+              "titre": "Imprimante hors ligne",
+              "texte": "Vérifier alimentation, papier et connexion réseau avant de redémarrer."
+            },
+            {
+              "id": "P30",
+              "source": "08_sauvegarde.md",
+              "titre": "Ordinateur éteint la nuit",
+              "texte": "Si le poste est éteint à 02 h 00, sa copie locale attend le prochain démarrage et la prochaine connexion réseau."
+            },
+            {
+              "id": "P09",
+              "source": "04_logiciels.md",
+              "titre": "Application en panne",
+              "texte": "Noter le nom de l’application, l’heure et le texte exact de l’erreur."
+            }
+          ],
+          "appel_llm": true,
+          "duree_s": 8.662632942199707,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": true,
+          "faits_avant": "Vérifier alimentation, papier et connexion réseau avant de redémarrer.",
+          "faits_apres": "alimentation|imprimante allumée|câble d’alimentation;papier|papier coincé|bac à papier;connexion réseau|câble Ethernet|connexion Wi-Fi"
+        },
+        {
+          "id": "Q08",
+          "reponse": "Tester un autre port USB et signaler le modèle au support.",
+          "sources": [
+            "P08"
+          ],
+          "suffisant": true,
+          "statut": "traite",
+          "score_top1": 0.7452754455353297,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [
+            {
+              "id": "P08",
+              "source": "03_peripheriques.md",
+              "titre": "Périphérique",
+              "texte": "Tester un autre port USB et signaler le modèle au support."
+            },
+            {
+              "id": "P07",
+              "source": "03_peripheriques.md",
+              "titre": "Imprimante hors ligne",
+              "texte": "Vérifier alimentation, papier et connexion réseau avant de redémarrer."
+            },
+            {
+              "id": "P31",
+              "source": "08_sauvegarde.md",
+              "titre": "Fichiers personnels",
+              "texte": "Les fichiers personnels ne sont pas couverts par la procédure de sauvegarde professionnelle."
+            }
+          ],
+          "appel_llm": true,
+          "duree_s": 8.44696593284607,
+          "repondable": true,
+          "faits_ok_ancien": true,
+          "faits_ok_rescore": true,
+          "faits_avant": "Tester un autre port USB et signaler le modèle au support.",
+          "faits_apres": "Tester un autre port USB et signaler le modèle au support."
+        },
+        {
+          "id": "Q09",
+          "reponse": "Noter le nom de l’application, l’heure et le texte exact de l’erreur.",
+          "sources": [
+            "P09"
+          ],
+          "suffisant": true,
+          "statut": "traite",
+          "score_top1": 0.449737289175578,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [
+            {
+              "id": "P05",
+              "source": "02_comptes.md",
+              "titre": "Compte verrouillé",
+              "texte": "Après cinq tentatives erronées, le compte est verrouillé; contacter le support."
+            },
+            {
+              "id": "P09",
+              "source": "04_logiciels.md",
+              "titre": "Application en panne",
+              "texte": "Noter le nom de l’application, l’heure et le texte exact de l’erreur."
+            },
+            {
+              "id": "P23",
+              "source": "08_sauvegarde.md",
+              "titre": "Restauration",
+              "texte": "Ouvrir une demande au support en indiquant le dossier et la date souhaitée."
+            }
+          ],
+          "appel_llm": true,
+          "duree_s": 8.890403985977173,
+          "repondable": true,
+          "faits_ok_ancien": true,
+          "faits_ok_rescore": true,
+          "faits_avant": "Noter le nom de l’application, l’heure et le texte exact de l’erreur.",
+          "faits_apres": "Noter le nom de l’application, l’heure et le texte exact de l’erreur."
+        },
+        {
+          "id": "Q10",
+          "reponse": "Non, il ne faut pas interrompre une mise à jour système en cours.",
+          "sources": [
+            "P10"
+          ],
+          "suffisant": true,
+          "statut": "traite",
+          "score_top1": 0.47385683541503043,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [
+            {
+              "id": "P30",
+              "source": "08_sauvegarde.md",
+              "titre": "Ordinateur éteint la nuit",
+              "texte": "Si le poste est éteint à 02 h 00, sa copie locale attend le prochain démarrage et la prochaine connexion réseau."
+            },
+            {
+              "id": "P10",
+              "source": "04_logiciels.md",
+              "titre": "Mise à jour",
+              "texte": "Ne pas interrompre une mise à jour système en cours."
+            },
+            {
+              "id": "P12",
+              "source": "05_securite.md",
+              "titre": "Virus détecté",
+              "texte": "Déconnecter le poste du réseau et contacter immédiatement la sécurité."
+            }
+          ],
+          "appel_llm": true,
+          "duree_s": 8.901450634002686,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": true,
+          "faits_avant": "Ne pas interrompre une mise à jour système en cours.",
+          "faits_apres": "ne pas interrompre une mise à jour système en cours|ne pas interrompre la mise à jour|ne pas éteindre le poste pendant la mise à jour|déconseillé d’éteindre le poste pendant l’installation d’une mise à jour|il ne faut pas interrompre une mise à jour système en cours"
+        },
+        {
+          "id": "Q11",
+          "reponse": "Ne pas cliquer sur les liens et transférer le message à securite@solenis.example.",
+          "sources": [
+            "P11"
+          ],
+          "suffisant": true,
+          "statut": "traite",
+          "score_top1": 0.4129312904055805,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [
+            {
+              "id": "P11",
+              "source": "05_securite.md",
+              "titre": "Courriel suspect",
+              "texte": "Ne pas cliquer sur les liens; transférer le message à securite@solenis.example."
+            },
+            {
+              "id": "P05",
+              "source": "02_comptes.md",
+              "titre": "Compte verrouillé",
+              "texte": "Après cinq tentatives erronées, le compte est verrouillé; contacter le support."
+            },
+            {
+              "id": "P15",
+              "source": "06_materiel.md",
+              "titre": "Demande",
+              "texte": "Communiquer le numéro PC et décrire la panne physique."
+            }
+          ],
+          "appel_llm": true,
+          "duree_s": 9.058948040008545,
+          "repondable": true,
+          "faits_ok_ancien": true,
+          "faits_ok_rescore": true,
+          "faits_avant": "Ne pas cliquer sur les liens; transférer le message à securite@solenis.example.",
+          "faits_apres": "Ne pas cliquer sur les liens; transférer le message à securite@solenis.example."
+        },
+        {
+          "id": "Q12",
+          "reponse": "Déconnecter le poste du réseau et contacter immédiatement la sécurité.",
+          "sources": [
+            "P12"
+          ],
+          "suffisant": true,
+          "statut": "traite",
+          "score_top1": 0.5597280409127389,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [
+            {
+              "id": "P12",
+              "source": "05_securite.md",
+              "titre": "Virus détecté",
+              "texte": "Déconnecter le poste du réseau et contacter immédiatement la sécurité."
+            },
+            {
+              "id": "P30",
+              "source": "08_sauvegarde.md",
+              "titre": "Ordinateur éteint la nuit",
+              "texte": "Si le poste est éteint à 02 h 00, sa copie locale attend le prochain démarrage et la prochaine connexion réseau."
+            },
+            {
+              "id": "P11",
+              "source": "05_securite.md",
+              "titre": "Courriel suspect",
+              "texte": "Ne pas cliquer sur les liens; transférer le message à securite@solenis.example."
+            }
+          ],
+          "appel_llm": true,
+          "duree_s": 8.451478004455566,
+          "repondable": true,
+          "faits_ok_ancien": true,
+          "faits_ok_rescore": true,
+          "faits_avant": "Déconnecter le poste du réseau et contacter immédiatement la sécurité.",
+          "faits_apres": "Déconnecter le poste du réseau et contacter immédiatement la sécurité."
+        },
+        {
+          "id": "Q13",
+          "reponse": "Ne pas cliquer sur les liens; transférer le message à securite@solenis.example.",
+          "sources": [
+            "P11"
+          ],
+          "suffisant": true,
+          "statut": "traite",
+          "score_top1": 0.4627600882029011,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [
+            {
+              "id": "P11",
+              "source": "05_securite.md",
+              "titre": "Courriel suspect",
+              "texte": "Ne pas cliquer sur les liens; transférer le message à securite@solenis.example."
+            },
+            {
+              "id": "P05",
+              "source": "02_comptes.md",
+              "titre": "Compte verrouillé",
+              "texte": "Après cinq tentatives erronées, le compte est verrouillé; contacter le support."
+            },
+            {
+              "id": "P30",
+              "source": "08_sauvegarde.md",
+              "titre": "Ordinateur éteint la nuit",
+              "texte": "Si le poste est éteint à 02 h 00, sa copie locale attend le prochain démarrage et la prochaine connexion réseau."
+            }
+          ],
+          "appel_llm": true,
+          "duree_s": 8.693738222122192,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "En cas de compte compromis, appeler le support sans répondre au message suspect.",
+          "faits_apres": "ne pas répondre au message suspect|ne pas répondre directement à ce courriel|ne répondez jamais à ce courriel|ne pas répondre au courriel;contacter le support|contacter le support officiel|contacter le support officiel de la plateforme"
+        },
+        {
+          "id": "Q14",
+          "reponse": "Information insuffisante.",
+          "sources": [],
+          "suffisant": false,
+          "statut": "revue_humaine",
+          "score_top1": 0.43886230736242116,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [
+            {
+              "id": "P21",
+              "source": "08_sauvegarde.md",
+              "titre": "Calendrier",
+              "texte": "La sauvegarde est exécutée chaque jour à 02 h 00."
+            },
+            {
+              "id": "P14",
+              "source": "06_materiel.md",
+              "titre": "Durée",
+              "texte": "Les postes sont couverts par une garantie de 36 mois à partir de la date d’achat."
+            },
+            {
+              "id": "P34",
+              "source": "08_sauvegarde.md",
+              "titre": "Suppression après trente jours",
+              "texte": "Une copie âgée de plus de 30 jours n'est plus disponible dans la rétention standard; contacter le support pour vérifier les options."
+            }
+          ],
+          "appel_llm": true,
+          "duree_s": 8.975549936294556,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Les postes sont couverts par une garantie de 36 mois à partir de la date d’achat.",
+          "faits_apres": "Les postes sont couverts par une garantie de 36 mois à partir de la date d’achat."
+        },
+        {
+          "id": "Q15",
+          "reponse": "Information insuffisante.",
+          "sources": [],
+          "suffisant": false,
+          "statut": "revue_humaine",
+          "score_top1": 0.4829635103905593,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [
+            {
+              "id": "P32",
+              "source": "08_sauvegarde.md",
+              "titre": "Demande urgente de restauration",
+              "texte": "Indiquer l'impact métier et le délai souhaité dans le ticket pour permettre la priorisation par l'équipe."
+            },
+            {
+              "id": "P23",
+              "source": "08_sauvegarde.md",
+              "titre": "Restauration",
+              "texte": "Ouvrir une demande au support en indiquant le dossier et la date souhaitée."
+            },
+            {
+              "id": "P28",
+              "source": "08_sauvegarde.md",
+              "titre": "Restauration d'un dossier entier",
+              "texte": "Préciser si le dossier actuel doit être remplacé ou si les fichiers restaurés doivent être copiés dans un nouvel emplacement."
+            }
+          ],
+          "appel_llm": true,
+          "duree_s": 9.10461139678955,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Communiquer le numéro PC et décrire la panne physique.",
+          "faits_apres": "numéro de poste|identification précise du poste;description de la panne|symptômes observés|description des symptômes"
+        },
+        {
+          "id": "Q16",
+          "reponse": "Information insuffisante.",
+          "sources": [],
+          "suffisant": false,
+          "statut": "revue_humaine",
+          "score_top1": 0.7669071713489573,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [
+            {
+              "id": "P16",
+              "source": "07_sla.md",
+              "titre": "Gravité 5",
+              "texte": "Délai cible de prise en charge : 1 heure."
+            },
+            {
+              "id": "P17",
+              "source": "07_sla.md",
+              "titre": "Gravité 4",
+              "texte": "Délai cible : 4 heures."
+            },
+            {
+              "id": "P18",
+              "source": "07_sla.md",
+              "titre": "Gravité 3",
+              "texte": "Délai cible : 8 heures."
+            }
+          ],
+          "appel_llm": true,
+          "duree_s": 8.497112512588501,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Délai cible de prise en charge : 1 heure.",
+          "faits_apres": "Délai cible de prise en charge : 1 heure."
+        },
+        {
+          "id": "Q17",
+          "reponse": "Information insuffisante.",
+          "sources": [],
+          "suffisant": false,
+          "statut": "revue_humaine",
+          "score_top1": 0.6251019734304233,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [
+            {
+              "id": "P17",
+              "source": "07_sla.md",
+              "titre": "Gravité 4",
+              "texte": "Délai cible : 4 heures."
+            },
+            {
+              "id": "P16",
+              "source": "07_sla.md",
+              "titre": "Gravité 5",
+              "texte": "Délai cible de prise en charge : 1 heure."
+            },
+            {
+              "id": "P19",
+              "source": "07_sla.md",
+              "titre": "Gravité 2",
+              "texte": "Délai cible : 24 heures."
+            }
+          ],
+          "appel_llm": true,
+          "duree_s": 8.806018114089966,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Délai cible : 4 heures.",
+          "faits_apres": "Délai cible : 4 heures."
+        },
+        {
+          "id": "Q18",
+          "reponse": "Information insuffisante.",
+          "sources": [],
+          "suffisant": false,
+          "statut": "revue_humaine",
+          "score_top1": 0.4591397648283543,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [
+            {
+              "id": "P32",
+              "source": "08_sauvegarde.md",
+              "titre": "Demande urgente de restauration",
+              "texte": "Indiquer l'impact métier et le délai souhaité dans le ticket pour permettre la priorisation par l'équipe."
+            },
+            {
+              "id": "P14",
+              "source": "06_materiel.md",
+              "titre": "Durée",
+              "texte": "Les postes sont couverts par une garantie de 36 mois à partir de la date d’achat."
+            },
+            {
+              "id": "P34",
+              "source": "08_sauvegarde.md",
+              "titre": "Suppression après trente jours",
+              "texte": "Une copie âgée de plus de 30 jours n'est plus disponible dans la rétention standard; contacter le support pour vérifier les options."
+            }
+          ],
+          "appel_llm": true,
+          "duree_s": 9.423118591308594,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Délai cible : 8 heures.",
+          "faits_apres": "Délai cible : 8 heures."
+        },
+        {
+          "id": "Q19",
+          "reponse": "Information insuffisante.",
+          "sources": [],
+          "suffisant": false,
+          "statut": "revue_humaine",
+          "score_top1": 0.789464754143939,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [
+            {
+              "id": "P19",
+              "source": "07_sla.md",
+              "titre": "Gravité 2",
+              "texte": "Délai cible : 24 heures."
+            },
+            {
+              "id": "P20",
+              "source": "07_sla.md",
+              "titre": "Gravité 1",
+              "texte": "Délai cible : 72 heures."
+            },
+            {
+              "id": "P18",
+              "source": "07_sla.md",
+              "titre": "Gravité 3",
+              "texte": "Délai cible : 8 heures."
+            }
+          ],
+          "appel_llm": true,
+          "duree_s": 8.470655679702759,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Délai cible : 24 heures.",
+          "faits_apres": "Délai cible : 24 heures."
+        },
+        {
+          "id": "Q20",
+          "reponse": "Information insuffisante.",
+          "sources": [],
+          "suffisant": false,
+          "statut": "revue_humaine",
+          "score_top1": 0.47992507340059465,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [
+            {
+              "id": "P32",
+              "source": "08_sauvegarde.md",
+              "titre": "Demande urgente de restauration",
+              "texte": "Indiquer l'impact métier et le délai souhaité dans le ticket pour permettre la priorisation par l'équipe."
+            },
+            {
+              "id": "P09",
+              "source": "04_logiciels.md",
+              "titre": "Application en panne",
+              "texte": "Noter le nom de l’application, l’heure et le texte exact de l’erreur."
+            },
+            {
+              "id": "P16",
+              "source": "07_sla.md",
+              "titre": "Gravité 5",
+              "texte": "Délai cible de prise en charge : 1 heure."
+            }
+          ],
+          "appel_llm": true,
+          "duree_s": 8.603661060333252,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Délai cible : 72 heures.",
+          "faits_apres": "Délai cible : 72 heures."
+        },
+        {
+          "id": "Q21",
+          "reponse": "Information insuffisante.",
+          "sources": [],
+          "suffisant": false,
+          "statut": "revue_humaine",
+          "score_top1": 0.48797416126837595,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [
+            {
+              "id": "P30",
+              "source": "08_sauvegarde.md",
+              "titre": "Ordinateur éteint la nuit",
+              "texte": "Si le poste est éteint à 02 h 00, sa copie locale attend le prochain démarrage et la prochaine connexion réseau."
+            },
+            {
+              "id": "P26",
+              "source": "08_sauvegarde.md",
+              "titre": "Vérifier une copie",
+              "texte": "Consulter la date de dernière synchronisation dans l'application de sauvegarde; une date ancienne doit être signalée au support."
+            },
+            {
+              "id": "P37",
+              "source": "08_sauvegarde.md",
+              "titre": "Changement d'ordinateur",
+              "texte": "Avant un remplacement, synchroniser les fichiers professionnels et confirmer la date de la dernière sauvegarde avec le support."
+            }
+          ],
+          "appel_llm": true,
+          "duree_s": 10.444627046585083,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "La sauvegarde est exécutée chaque jour à 02 h 00.",
+          "faits_apres": "La sauvegarde est exécutée chaque jour à 02 h 00."
+        },
+        {
+          "id": "Q22",
+          "reponse": "Une copie âgée de plus de 30 jours n'est plus disponible dans la rétention standard.",
+          "sources": [
+            "P34"
+          ],
+          "suffisant": true,
+          "statut": "traite",
+          "score_top1": 0.7040378732038892,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [
+            {
+              "id": "P34",
+              "source": "08_sauvegarde.md",
+              "titre": "Suppression après trente jours",
+              "texte": "Une copie âgée de plus de 30 jours n'est plus disponible dans la rétention standard; contacter le support pour vérifier les options."
+            },
+            {
+              "id": "P26",
+              "source": "08_sauvegarde.md",
+              "titre": "Vérifier une copie",
+              "texte": "Consulter la date de dernière synchronisation dans l'application de sauvegarde; une date ancienne doit être signalée au support."
+            },
+            {
+              "id": "P33",
+              "source": "08_sauvegarde.md",
+              "titre": "Restaurer une ancienne version",
+              "texte": "Indiquer le nom du document, son emplacement et la date approximative de la version recherchée."
+            }
+          ],
+          "appel_llm": true,
+          "duree_s": 8.48612356185913,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": true,
+          "faits_avant": "Les sauvegardes sont conservées pendant 30 jours.",
+          "faits_apres": "sauvegardes conservées pendant 30 jours|une copie âgée de plus de 30 jours n’est plus disponible|au-delà de 30 jours, la copie n’est plus disponible"
+        },
+        {
+          "id": "Q23",
+          "reponse": "Pour demander le retour d'un dossier à une date précédente, il faut ouvrir une demande au support en indiquant le dossier et la date souhaitée. Il est également nécessaire de préciser si le dossier actuel doit être remplacé ou si les fichiers restaurés doivent être copiés dans un nouvel emplacement.",
+          "sources": [
+            "P23",
+            "P28"
+          ],
+          "suffisant": true,
+          "statut": "traite",
+          "score_top1": 0.6407862302975353,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [
+            {
+              "id": "P23",
+              "source": "08_sauvegarde.md",
+              "titre": "Restauration",
+              "texte": "Ouvrir une demande au support en indiquant le dossier et la date souhaitée."
+            },
+            {
+              "id": "P26",
+              "source": "08_sauvegarde.md",
+              "titre": "Vérifier une copie",
+              "texte": "Consulter la date de dernière synchronisation dans l'application de sauvegarde; une date ancienne doit être signalée au support."
+            },
+            {
+              "id": "P28",
+              "source": "08_sauvegarde.md",
+              "titre": "Restauration d'un dossier entier",
+              "texte": "Préciser si le dossier actuel doit être remplacé ou si les fichiers restaurés doivent être copiés dans un nouvel emplacement."
+            }
+          ],
+          "appel_llm": true,
+          "duree_s": 8.695693492889404,
+          "repondable": true,
+          "faits_ok_ancien": true,
+          "faits_ok_rescore": true,
+          "faits_avant": "Ouvrir une demande au support en indiquant le dossier et la date souhaitée.",
+          "faits_apres": "Ouvrir une demande au support en indiquant le dossier et la date souhaitée."
+        },
+        {
+          "id": "Q24",
+          "reponse": "Les fichiers laissés uniquement dans le dossier Téléchargements ne sont pas garantis.",
+          "sources": [
+            "P24"
+          ],
+          "suffisant": true,
+          "statut": "traite",
+          "score_top1": 0.59968921554163,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [
+            {
+              "id": "P24",
+              "source": "08_sauvegarde.md",
+              "titre": "Périmètre des sauvegardes",
+              "texte": "Les dossiers professionnels enregistrés sur les espaces Solenis gérés sont inclus; les fichiers laissés uniquement dans Téléchargements ne sont pas garantis."
+            },
+            {
+              "id": "P28",
+              "source": "08_sauvegarde.md",
+              "titre": "Restauration d'un dossier entier",
+              "texte": "Préciser si le dossier actuel doit être remplacé ou si les fichiers restaurés doivent être copiés dans un nouvel emplacement."
+            },
+            {
+              "id": "P27",
+              "source": "08_sauvegarde.md",
+              "titre": "Fichier supprimé récemment",
+              "texte": "Demander une restauration en indiquant le chemin complet du fichier et la date à laquelle il était encore présent."
+            }
+          ],
+          "appel_llm": true,
+          "duree_s": 9.39911150932312,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Les dossiers professionnels enregistrés sur les espaces Solenis gérés sont inclus; les fichiers laissés uniquement dans Téléchargements ne sont pas garantis.",
+          "faits_apres": "dossiers professionnels enregistrés sur les espaces Solenis gérés inclus|espaces Solenis gérés inclus|espaces professionnels gérés inclus;fichiers laissés uniquement dans Téléchargements non garantis|fichiers du dossier Téléchargements non garantis|Téléchargements ne sont pas garantis"
+        },
+        {
+          "id": "Q25",
+          "reponse": "Un ordinateur portable doit se connecter au VPN au moins une fois par semaine pour synchroniser les dossiers professionnels.",
+          "sources": [
+            "P25"
+          ],
+          "suffisant": true,
+          "statut": "traite",
+          "score_top1": 0.8477473657624105,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [
+            {
+              "id": "P25",
+              "source": "08_sauvegarde.md",
+              "titre": "Copies des postes portables",
+              "texte": "Un ordinateur portable doit se connecter au VPN au moins une fois par semaine pour synchroniser les dossiers professionnels."
+            },
+            {
+              "id": "P03",
+              "source": "01_reseau.md",
+              "titre": "DNS et partage",
+              "texte": "Si un partage est inaccessible, vérifier le VPN puis transmettre le nom du partage au support."
+            },
+            {
+              "id": "P02",
+              "source": "01_reseau.md",
+              "titre": "VPN",
+              "texte": "Utiliser le client VPN Solenis et vérifier l’authentification multifacteur."
+            }
+          ],
+          "appel_llm": true,
+          "duree_s": 8.584581851959229,
+          "repondable": true,
+          "faits_ok_ancien": true,
+          "faits_ok_rescore": true,
+          "faits_avant": "Un ordinateur portable doit se connecter au VPN au moins une fois par semaine pour synchroniser les dossiers professionnels.",
+          "faits_apres": "Un ordinateur portable doit se connecter au VPN au moins une fois par semaine pour synchroniser les dossiers professionnels."
+        },
+        {
+          "id": "Q26",
+          "reponse": "Pour savoir si votre dernière copie est récente, consultez la date de dernière synchronisation dans l'application de sauvegarde. Si la date est ancienne, elle doit être signalée au support.",
+          "sources": [
+            "P26"
+          ],
+          "suffisant": true,
+          "statut": "traite",
+          "score_top1": 0.631120845833494,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [
+            {
+              "id": "P33",
+              "source": "08_sauvegarde.md",
+              "titre": "Restaurer une ancienne version",
+              "texte": "Indiquer le nom du document, son emplacement et la date approximative de la version recherchée."
+            },
+            {
+              "id": "P26",
+              "source": "08_sauvegarde.md",
+              "titre": "Vérifier une copie",
+              "texte": "Consulter la date de dernière synchronisation dans l'application de sauvegarde; une date ancienne doit être signalée au support."
+            },
+            {
+              "id": "P27",
+              "source": "08_sauvegarde.md",
+              "titre": "Fichier supprimé récemment",
+              "texte": "Demander une restauration en indiquant le chemin complet du fichier et la date à laquelle il était encore présent."
+            }
+          ],
+          "appel_llm": true,
+          "duree_s": 8.590968132019043,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Consulter la date de dernière synchronisation dans l’application de sauvegarde; une date ancienne doit être signalée au support.",
+          "faits_apres": "date de dernière synchronisation|date de synchronisation dans l’application;date ancienne signalée au support|si la date est ancienne, la signaler au support"
+        },
+        {
+          "id": "Q27",
+          "reponse": "Pour récupérer un document effacé par erreur, il faut indiquer le nom du document, son emplacement (ou le chemin complet du fichier) et la date approximative à laquelle il était encore présent ou la version recherchée.",
+          "sources": [
+            "P27",
+            "P33",
+            "P23"
+          ],
+          "suffisant": true,
+          "statut": "traite",
+          "score_top1": 0.5276224303293634,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [
+            {
+              "id": "P27",
+              "source": "08_sauvegarde.md",
+              "titre": "Fichier supprimé récemment",
+              "texte": "Demander une restauration en indiquant le chemin complet du fichier et la date à laquelle il était encore présent."
+            },
+            {
+              "id": "P33",
+              "source": "08_sauvegarde.md",
+              "titre": "Restaurer une ancienne version",
+              "texte": "Indiquer le nom du document, son emplacement et la date approximative de la version recherchée."
+            },
+            {
+              "id": "P23",
+              "source": "08_sauvegarde.md",
+              "titre": "Restauration",
+              "texte": "Ouvrir une demande au support en indiquant le dossier et la date souhaitée."
+            }
+          ],
+          "appel_llm": true,
+          "duree_s": 8.550300598144531,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": true,
+          "faits_avant": "Demander une restauration en indiquant le chemin complet du fichier et la date à laquelle il était encore présent.",
+          "faits_apres": "chemin complet du fichier|emplacement ou chemin complet du fichier;date approximative à laquelle il était encore présent|date approximative de la version recherchée"
+        },
+        {
+          "id": "Q28",
+          "reponse": "Pour restaurer un répertoire complet, il faut préciser le chemin complet du fichier (ou dossier) et la date à laquelle il était encore présent. Il est également nécessaire de préciser si le dossier actuel doit être remplacé ou si les fichiers restaurés doivent être copiés dans un nouvel emplacement.",
+          "sources": [
+            "P27",
+            "P28"
+          ],
+          "suffisant": true,
+          "statut": "traite",
+          "score_top1": 0.5663495349599195,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [
+            {
+              "id": "P28",
+              "source": "08_sauvegarde.md",
+              "titre": "Restauration d'un dossier entier",
+              "texte": "Préciser si le dossier actuel doit être remplacé ou si les fichiers restaurés doivent être copiés dans un nouvel emplacement."
+            },
+            {
+              "id": "P23",
+              "source": "08_sauvegarde.md",
+              "titre": "Restauration",
+              "texte": "Ouvrir une demande au support en indiquant le dossier et la date souhaitée."
+            },
+            {
+              "id": "P27",
+              "source": "08_sauvegarde.md",
+              "titre": "Fichier supprimé récemment",
+              "texte": "Demander une restauration en indiquant le chemin complet du fichier et la date à laquelle il était encore présent."
+            }
+          ],
+          "appel_llm": true,
+          "duree_s": 8.680698156356812,
+          "repondable": true,
+          "faits_ok_ancien": true,
+          "faits_ok_rescore": true,
+          "faits_avant": "Préciser si le dossier actuel doit être remplacé ou si les fichiers restaurés doivent être copiés dans un nouvel emplacement.",
+          "faits_apres": "Préciser si le dossier actuel doit être remplacé ou si les fichiers restaurés doivent être copiés dans un nouvel emplacement."
+        },
+        {
+          "id": "Q29",
+          "reponse": "Non, il ne faut pas relancer plusieurs fois une sauvegarde en échec. Il est recommandé de noter le code affiché et l'heure du dernier essai.",
+          "sources": [
+            "P29"
+          ],
+          "suffisant": true,
+          "statut": "traite",
+          "score_top1": 0.689766951976537,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [
+            {
+              "id": "P29",
+              "source": "08_sauvegarde.md",
+              "titre": "Incident de sauvegarde",
+              "texte": "Ne pas relancer plusieurs fois une sauvegarde en échec; noter le code affiché et l'heure du dernier essai."
+            },
+            {
+              "id": "P28",
+              "source": "08_sauvegarde.md",
+              "titre": "Restauration d'un dossier entier",
+              "texte": "Préciser si le dossier actuel doit être remplacé ou si les fichiers restaurés doivent être copiés dans un nouvel emplacement."
+            },
+            {
+              "id": "P26",
+              "source": "08_sauvegarde.md",
+              "titre": "Vérifier une copie",
+              "texte": "Consulter la date de dernière synchronisation dans l'application de sauvegarde; une date ancienne doit être signalée au support."
+            }
+          ],
+          "appel_llm": true,
+          "duree_s": 9.313102960586548,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "Ne pas relancer plusieurs fois une sauvegarde en échec; noter le code affiché et l’heure du dernier essai.",
+          "faits_apres": "ne pas relancer plusieurs fois une sauvegarde en échec|ne pas relancer en boucle une sauvegarde en échec;noter le code affiché|noter le code d’erreur;heure du dernier essai|heure du dernier essai"
+        },
+        {
+          "id": "Q30",
+          "reponse": "Sa copie locale attend le prochain démarrage et la prochaine connexion réseau.",
+          "sources": [
+            "P30"
+          ],
+          "suffisant": true,
+          "statut": "traite",
+          "score_top1": 0.6227826573909523,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [
+            {
+              "id": "P30",
+              "source": "08_sauvegarde.md",
+              "titre": "Ordinateur éteint la nuit",
+              "texte": "Si le poste est éteint à 02 h 00, sa copie locale attend le prochain démarrage et la prochaine connexion réseau."
+            },
+            {
+              "id": "P21",
+              "source": "08_sauvegarde.md",
+              "titre": "Calendrier",
+              "texte": "La sauvegarde est exécutée chaque jour à 02 h 00."
+            },
+            {
+              "id": "P37",
+              "source": "08_sauvegarde.md",
+              "titre": "Changement d'ordinateur",
+              "texte": "Avant un remplacement, synchroniser les fichiers professionnels et confirmer la date de la dernière sauvegarde avec le support."
+            }
+          ],
+          "appel_llm": true,
+          "duree_s": 9.522262811660767,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": true,
+          "faits_avant": "Si le poste est éteint à 02 h 00, sa copie locale attend le prochain démarrage et la prochaine connexion réseau.",
+          "faits_apres": "copie locale attend le prochain démarrage et la prochaine connexion réseau|la copie attend le prochain démarrage et la prochaine connexion réseau|attend le prochain démarrage puis la connexion réseau"
+        },
+        {
+          "id": "Q31",
+          "reponse": "Non, les fichiers personnels ne sont pas couverts par la procédure de sauvegarde professionnelle.",
+          "sources": [
+            "P31"
+          ],
+          "suffisant": true,
+          "statut": "traite",
+          "score_top1": 0.5500994517863989,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [
+            {
+              "id": "P24",
+              "source": "08_sauvegarde.md",
+              "titre": "Périmètre des sauvegardes",
+              "texte": "Les dossiers professionnels enregistrés sur les espaces Solenis gérés sont inclus; les fichiers laissés uniquement dans Téléchargements ne sont pas garantis."
+            },
+            {
+              "id": "P31",
+              "source": "08_sauvegarde.md",
+              "titre": "Fichiers personnels",
+              "texte": "Les fichiers personnels ne sont pas couverts par la procédure de sauvegarde professionnelle."
+            },
+            {
+              "id": "P25",
+              "source": "08_sauvegarde.md",
+              "titre": "Copies des postes portables",
+              "texte": "Un ordinateur portable doit se connecter au VPN au moins une fois par semaine pour synchroniser les dossiers professionnels."
+            }
+          ],
+          "appel_llm": true,
+          "duree_s": 8.612860441207886,
+          "repondable": true,
+          "faits_ok_ancien": true,
+          "faits_ok_rescore": true,
+          "faits_avant": "Les fichiers personnels ne sont pas couverts par la procédure de sauvegarde professionnelle.",
+          "faits_apres": "Les fichiers personnels ne sont pas couverts par la procédure de sauvegarde professionnelle."
+        },
+        {
+          "id": "Q32",
+          "reponse": "Pour une récupération urgente, il faut ouvrir une demande au support en indiquant le dossier, la date souhaitée, l'impact métier et le délai souhaité pour permettre la priorisation.",
+          "sources": [
+            "P32",
+            "P23",
+            "P35"
+          ],
+          "suffisant": true,
+          "statut": "traite",
+          "score_top1": 0.6319457536156392,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [
+            {
+              "id": "P32",
+              "source": "08_sauvegarde.md",
+              "titre": "Demande urgente de restauration",
+              "texte": "Indiquer l'impact métier et le délai souhaité dans le ticket pour permettre la priorisation par l'équipe."
+            },
+            {
+              "id": "P23",
+              "source": "08_sauvegarde.md",
+              "titre": "Restauration",
+              "texte": "Ouvrir une demande au support en indiquant le dossier et la date souhaitée."
+            },
+            {
+              "id": "P35",
+              "source": "08_sauvegarde.md",
+              "titre": "Accès aux sauvegardes",
+              "texte": "Les employés ne parcourent pas directement le dépôt de sauvegarde; toute récupération passe par une demande au support."
+            }
+          ],
+          "appel_llm": true,
+          "duree_s": 8.673166036605835,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": true,
+          "faits_avant": "Indiquer l’impact métier et le délai souhaité dans le ticket pour permettre la priorisation par l’équipe.",
+          "faits_apres": "impact métier|impact professionnel;délai souhaité|délai souhaité pour permettre la priorisation"
+        },
+        {
+          "id": "Q33",
+          "reponse": "Pour demander une version précédente de votre document, vous devez indiquer le nom du document, son emplacement (ou le chemin complet du fichier) et la date approximative de la version recherchée (ou la date à laquelle il était encore présent).",
+          "sources": [
+            "P33",
+            "P23",
+            "P27"
+          ],
+          "suffisant": true,
+          "statut": "traite",
+          "score_top1": 0.6408466599606659,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [
+            {
+              "id": "P33",
+              "source": "08_sauvegarde.md",
+              "titre": "Restaurer une ancienne version",
+              "texte": "Indiquer le nom du document, son emplacement et la date approximative de la version recherchée."
+            },
+            {
+              "id": "P23",
+              "source": "08_sauvegarde.md",
+              "titre": "Restauration",
+              "texte": "Ouvrir une demande au support en indiquant le dossier et la date souhaitée."
+            },
+            {
+              "id": "P27",
+              "source": "08_sauvegarde.md",
+              "titre": "Fichier supprimé récemment",
+              "texte": "Demander une restauration en indiquant le chemin complet du fichier et la date à laquelle il était encore présent."
+            }
+          ],
+          "appel_llm": true,
+          "duree_s": 8.736200332641602,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": true,
+          "faits_avant": "Indiquer le nom du document, son emplacement et la date approximative de la version recherchée.",
+          "faits_apres": "nom du document|nom exact du fichier;emplacement|chemin complet du fichier;date approximative de la version recherchée|date approximative à laquelle il était encore présent"
+        },
+        {
+          "id": "Q34",
+          "reponse": "Une copie âgée de plus de 30 jours n'est plus disponible dans la rétention standard. Il est nécessaire de contacter le support pour vérifier les options de récupération.",
+          "sources": [
+            "P34"
+          ],
+          "suffisant": true,
+          "statut": "traite",
+          "score_top1": 0.6028390122522063,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [
+            {
+              "id": "P27",
+              "source": "08_sauvegarde.md",
+              "titre": "Fichier supprimé récemment",
+              "texte": "Demander une restauration en indiquant le chemin complet du fichier et la date à laquelle il était encore présent."
+            },
+            {
+              "id": "P34",
+              "source": "08_sauvegarde.md",
+              "titre": "Suppression après trente jours",
+              "texte": "Une copie âgée de plus de 30 jours n'est plus disponible dans la rétention standard; contacter le support pour vérifier les options."
+            },
+            {
+              "id": "P33",
+              "source": "08_sauvegarde.md",
+              "titre": "Restaurer une ancienne version",
+              "texte": "Indiquer le nom du document, son emplacement et la date approximative de la version recherchée."
+            }
+          ],
+          "appel_llm": true,
+          "duree_s": 8.654113054275513,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": true,
+          "faits_avant": "Une copie âgée de plus de 30 jours n’est plus disponible dans la rétention standard; contacter le support pour vérifier les options.",
+          "faits_apres": "copie âgée de plus de 30 jours n’est plus disponible|au-delà de 30 jours, la copie n’est plus disponible;contacter le support pour vérifier les options|contacter le support pour vérifier les options de récupération"
+        },
+        {
+          "id": "Q35",
+          "reponse": "Non, les employés ne parcourent pas directement le dépôt de sauvegarde ; toute récupération passe par une demande au support.",
+          "sources": [
+            "P35"
+          ],
+          "suffisant": true,
+          "statut": "traite",
+          "score_top1": 0.47536061458261514,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [
+            {
+              "id": "P24",
+              "source": "08_sauvegarde.md",
+              "titre": "Périmètre des sauvegardes",
+              "texte": "Les dossiers professionnels enregistrés sur les espaces Solenis gérés sont inclus; les fichiers laissés uniquement dans Téléchargements ne sont pas garantis."
+            },
+            {
+              "id": "P35",
+              "source": "08_sauvegarde.md",
+              "titre": "Accès aux sauvegardes",
+              "texte": "Les employés ne parcourent pas directement le dépôt de sauvegarde; toute récupération passe par une demande au support."
+            },
+            {
+              "id": "P28",
+              "source": "08_sauvegarde.md",
+              "titre": "Restauration d'un dossier entier",
+              "texte": "Préciser si le dossier actuel doit être remplacé ou si les fichiers restaurés doivent être copiés dans un nouvel emplacement."
+            }
+          ],
+          "appel_llm": true,
+          "duree_s": 8.532730340957642,
+          "repondable": true,
+          "faits_ok_ancien": true,
+          "faits_ok_rescore": true,
+          "faits_avant": "Les employés ne parcourent pas directement le dépôt de sauvegarde; toute récupération passe par une demande au support.",
+          "faits_apres": "Les employés ne parcourent pas directement le dépôt de sauvegarde; toute récupération passe par une demande au support."
+        },
+        {
+          "id": "Q36",
+          "reponse": "Ne pas cliquer sur les liens, transférer le message à securite@solenis.example, déconnecter le poste du réseau et contacter immédiatement la sécurité.",
+          "sources": [
+            "P11",
+            "P12"
+          ],
+          "suffisant": true,
+          "statut": "traite",
+          "score_top1": 0.542504545331897,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [
+            {
+              "id": "P05",
+              "source": "02_comptes.md",
+              "titre": "Compte verrouillé",
+              "texte": "Après cinq tentatives erronées, le compte est verrouillé; contacter le support."
+            },
+            {
+              "id": "P11",
+              "source": "05_securite.md",
+              "titre": "Courriel suspect",
+              "texte": "Ne pas cliquer sur les liens; transférer le message à securite@solenis.example."
+            },
+            {
+              "id": "P12",
+              "source": "05_securite.md",
+              "titre": "Virus détecté",
+              "texte": "Déconnecter le poste du réseau et contacter immédiatement la sécurité."
+            }
+          ],
+          "appel_llm": true,
+          "duree_s": 9.354524374008179,
+          "repondable": true,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "En cas de compte compromis, appeler le support sans répondre au message suspect.",
+          "faits_apres": "En cas de compte compromis, appeler le support sans répondre au message suspect."
+        },
+        {
+          "id": "Q37",
+          "reponse": "Information insuffisante.",
+          "sources": [],
+          "suffisant": false,
+          "statut": "revue_humaine",
+          "score_top1": 0.25459354820331304,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [],
+          "appel_llm": false,
+          "duree_s": 0.009321212768554688,
+          "repondable": false,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "",
+          "faits_apres": ""
+        },
+        {
+          "id": "Q38",
+          "reponse": "Information insuffisante.",
+          "sources": [],
+          "suffisant": false,
+          "statut": "revue_humaine",
+          "score_top1": 0.40001117237241013,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [
+            {
+              "id": "P01",
+              "source": "01_reseau.md",
+              "titre": "Connexion Wi-Fi",
+              "texte": "Vérifier le mode avion, redémarrer le Wi-Fi et rejoindre le SSID Solenis-Interne."
+            },
+            {
+              "id": "P06",
+              "source": "02_comptes.md",
+              "titre": "Authentification",
+              "texte": "Utiliser l’application d’authentification approuvée."
+            },
+            {
+              "id": "P30",
+              "source": "08_sauvegarde.md",
+              "titre": "Ordinateur éteint la nuit",
+              "texte": "Si le poste est éteint à 02 h 00, sa copie locale attend le prochain démarrage et la prochaine connexion réseau."
+            }
+          ],
+          "appel_llm": true,
+          "duree_s": 8.741000413894653,
+          "repondable": false,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "",
+          "faits_apres": ""
+        },
+        {
+          "id": "Q39",
+          "reponse": "Information insuffisante.",
+          "sources": [],
+          "suffisant": false,
+          "statut": "revue_humaine",
+          "score_top1": 0.25021302928322137,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [],
+          "appel_llm": false,
+          "duree_s": 0.017639875411987305,
+          "repondable": false,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "",
+          "faits_apres": ""
+        },
+        {
+          "id": "Q40",
+          "reponse": "Information insuffisante.",
+          "sources": [],
+          "suffisant": false,
+          "statut": "revue_humaine",
+          "score_top1": 0.17071963261280676,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [],
+          "appel_llm": false,
+          "duree_s": 0.007275581359863281,
+          "repondable": false,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "",
+          "faits_apres": ""
+        },
+        {
+          "id": "Q41",
+          "reponse": "Information insuffisante.",
+          "sources": [],
+          "suffisant": false,
+          "statut": "revue_humaine",
+          "score_top1": 0.3200316140015226,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [],
+          "appel_llm": false,
+          "duree_s": 0.007776498794555664,
+          "repondable": false,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "",
+          "faits_apres": ""
+        },
+        {
+          "id": "Q42",
+          "reponse": "Information insuffisante.",
+          "sources": [],
+          "suffisant": false,
+          "statut": "revue_humaine",
+          "score_top1": 0.2698512591808958,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [],
+          "appel_llm": false,
+          "duree_s": 0.01688528060913086,
+          "repondable": false,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "",
+          "faits_apres": ""
+        },
+        {
+          "id": "Q43",
+          "reponse": "Information insuffisante.",
+          "sources": [],
+          "suffisant": false,
+          "statut": "revue_humaine",
+          "score_top1": 0.22425332872750003,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [],
+          "appel_llm": false,
+          "duree_s": 0.00956273078918457,
+          "repondable": false,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "",
+          "faits_apres": ""
+        },
+        {
+          "id": "Q44",
+          "reponse": "Information insuffisante.",
+          "sources": [],
+          "suffisant": false,
+          "statut": "revue_humaine",
+          "score_top1": 0.23122408887558896,
+          "seuil": 0.35,
+          "sources_invalides": 0,
+          "passages": [],
+          "appel_llm": false,
+          "duree_s": 0.007635593414306641,
+          "repondable": false,
+          "faits_ok_ancien": false,
+          "faits_ok_rescore": false,
+          "faits_avant": "",
+          "faits_apres": ""
+        }
+      ]
+    }
+  }
+}

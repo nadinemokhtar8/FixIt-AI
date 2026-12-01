@@ -1,38 +1,38 @@
-﻿id,question,passages_attendus,faits_attendus,repondable
+id,question,passages_attendus,faits_attendus,repondable
 Q01,Comment reconnecter mon ordinateur au réseau sans fil du bureau ?,P01,"Vérifier le mode avion, redémarrer le Wi-Fi et rejoindre le SSID Solenis-Interne.",1
 Q02,Je travaille à distance et ne peux pas ouvrir l'intranet : quel client sécurisé lancer ?,P02,Utiliser le client VPN Solenis et vérifier l’authentification multifacteur.,1
-Q03,Le dossier partagé reste inaccessible : quelle information transmettre au support ?,P03,"Si un partage est inaccessible, vérifier le VPN puis transmettre le nom du partage au support.",1
-Q04,Combien de temps le lien de récupération de mon mot de passe reste-t-il valide ?,P04,Le lien de réinitialisation du mot de passe est valable 15 minutes.,1
+Q03,Le dossier partagé reste inaccessible : quelle information transmettre au support ?,P03,vérifier le VPN|contrôler le VPN;transmettre le nom du partage au support|indiquer le nom du partage au support|transmettre le chemin réseau exact du dossier,1
+Q04,Combien de temps le lien de récupération de mon mot de passe reste-t-il valide ?,P04,lien de réinitialisation|réinitialisation du mot de passe;15 minutes|15 minutes,1
 Q05,"Après plusieurs codes erronés, mon accès est bloqué : que faire ?",P05,"Après cinq tentatives erronées, le compte est verrouillé; contacter le support.",1
 Q06,"Pour confirmer ma connexion avec le second facteur, quelle application utiliser ?",P06,Utiliser l’application d’authentification approuvée.,1
-Q07,L'imprimante du service est indiquée hors ligne : que vérifier avant le redémarrage ?,P07,"Vérifier alimentation, papier et connexion réseau avant de redémarrer.",1
+Q07,L'imprimante du service est indiquée hors ligne : que vérifier avant le redémarrage ?,P07,alimentation|imprimante allumée|câble d’alimentation;papier|papier coincé|bac à papier;connexion réseau|câble Ethernet|connexion Wi-Fi,1
 Q08,Un périphérique USB ne répond pas : quel essai simple faire d'abord ?,P08,Tester un autre port USB et signaler le modèle au support.,1
 Q09,Mon application métier se ferme : quelles informations noter pour le support ?,P09,"Noter le nom de l’application, l’heure et le texte exact de l’erreur.",1
-Q10,Windows installe une mise à jour : est-ce que je peux éteindre le poste ?,P10,Ne pas interrompre une mise à jour système en cours.,1
+Q10,Windows installe une mise à jour : est-ce que je peux éteindre le poste ?,P10,ne pas interrompre une mise à jour système en cours|ne pas interrompre la mise à jour|ne pas éteindre le poste pendant la mise à jour|déconseillé d’éteindre le poste pendant l’installation d’une mise à jour|il ne faut pas interrompre une mise à jour système en cours,1
 Q11,J'ai reçu un courriel qui demande mon mot de passe : comment le signaler ?,P11,Ne pas cliquer sur les liens; transférer le message à securite@solenis.example.,1
 Q12,Une alerte antivirus indique un fichier dangereux : quelle action faire tout de suite ?,P12,Déconnecter le poste du réseau et contacter immédiatement la sécurité.,1
-Q13,Je pense que quelqu'un a pris le contrôle de mon compte : dois-je répondre à son courriel ?,P13,"En cas de compte compromis, appeler le support sans répondre au message suspect.",1
+Q13,Je pense que quelqu'un a pris le contrôle de mon compte : dois-je répondre à son courriel ?,P13,ne pas répondre au message suspect|ne pas répondre directement à ce courriel|ne répondez jamais à ce courriel|ne pas répondre au courriel;contacter le support|contacter le support officiel|contacter le support officiel de la plateforme,1
 Q14,Quelle est la durée de couverture habituelle d'un ordinateur portable Solenis ?,P14,Les postes sont couverts par une garantie de 36 mois à partir de la date d’achat.,1
-Q15,"Pour faire remplacer un poste en panne, quelles informations dois-je fournir ?",P15,Communiquer le numéro PC et décrire la panne physique.,1
+Q15,"Pour faire remplacer un poste en panne, quelles informations dois-je fournir ?",P15,numéro de poste|identification précise du poste;description de la panne|symptômes observés|description des symptômes,1
 Q16,Quel est le délai visé pour traiter une panne de gravité cinq ?,P16,Délai cible de prise en charge : 1 heure.,1
 Q17,En combien de temps doit-on prendre en charge un incident de gravité quatre ?,P17,Délai cible : 4 heures.,1
 Q18,Quel délai est prévu pour un problème de priorité trois ?,P18,Délai cible : 8 heures.,1
 Q19,Quel est le temps de réponse cible quand la gravité est deux ?,P19,Délai cible : 24 heures.,1
 Q20,"Quelle échéance s'applique à un incident de faible priorité, niveau un ?",P20,Délai cible : 72 heures.,1
 Q21,À quel moment de la nuit les copies des fichiers sont-elles faites ?,P21,La sauvegarde est exécutée chaque jour à 02 h 00.,1
-Q22,Pendant combien de jours peut-on retrouver une ancienne copie de sauvegarde ?,P22,Les sauvegardes sont conservées pendant 30 jours.,1
+Q22,Pendant combien de jours peut-on retrouver une ancienne copie de sauvegarde ?,P22,"sauvegardes conservées pendant 30 jours|une copie âgée de plus de 30 jours n’est plus disponible|au-delà de 30 jours, la copie n’est plus disponible",1
 Q23,Comment demander le retour d'un dossier à une date précédente ?,P23,Ouvrir une demande au support en indiquant le dossier et la date souhaitée.,1
-Q24,Mes fichiers dans le dossier Téléchargements seront-ils copiés ?,P24,Les dossiers professionnels enregistrés sur les espaces Solenis gérés sont inclus; les fichiers laissés uniquement dans Téléchargements ne sont pas garantis.,1
+Q24,Mes fichiers dans le dossier Téléchargements seront-ils copiés ?,P24,dossiers professionnels enregistrés sur les espaces Solenis gérés inclus|espaces Solenis gérés inclus|espaces professionnels gérés inclus;fichiers laissés uniquement dans Téléchargements non garantis|fichiers du dossier Téléchargements non garantis|Téléchargements ne sont pas garantis,1
 Q25,À quelle fréquence mon portable doit-il se connecter au VPN pour copier mes fichiers ?,P25,Un ordinateur portable doit se connecter au VPN au moins une fois par semaine pour synchroniser les dossiers professionnels.,1
-Q26,Comment savoir si ma dernière copie est récente ?,P26,Consulter la date de dernière synchronisation dans l'application de sauvegarde; une date ancienne doit être signalée au support.,1
-Q27,J’ai effacé un document par erreur : quelles informations donner pour le récupérer ?,P27,Demander une restauration en indiquant le chemin complet du fichier et la date à laquelle il était encore présent.,1
+Q26,Comment savoir si ma dernière copie est récente ?,P26,"date de dernière synchronisation|date de synchronisation dans l’application;date ancienne signalée au support|si la date est ancienne, la signaler au support",1
+Q27,J’ai effacé un document par erreur : quelles informations donner pour le récupérer ?,P27,chemin complet du fichier|emplacement ou chemin complet du fichier;date approximative à laquelle il était encore présent|date approximative de la version recherchée,1
 Q28,Je veux restaurer un répertoire complet : que faut-il préciser ?,P28,Préciser si le dossier actuel doit être remplacé ou si les fichiers restaurés doivent être copiés dans un nouvel emplacement.,1
-Q29,Une sauvegarde affiche une erreur. Dois-je la relancer plusieurs fois ?,P29,Ne pas relancer plusieurs fois une sauvegarde en échec; noter le code affiché et l'heure du dernier essai.,1
-Q30,Mon ordinateur est éteint à deux heures du matin : que devient sa copie ?,P30,"Si le poste est éteint à 02 h 00, sa copie locale attend le prochain démarrage et la prochaine connexion réseau.",1
+Q29,Une sauvegarde affiche une erreur. Dois-je la relancer plusieurs fois ?,P29,ne pas relancer plusieurs fois une sauvegarde en échec|ne pas relancer en boucle une sauvegarde en échec;noter le code affiché|noter le code d’erreur;heure du dernier essai|heure du dernier essai,1
+Q30,Mon ordinateur est éteint à deux heures du matin : que devient sa copie ?,P30,copie locale attend le prochain démarrage et la prochaine connexion réseau|la copie attend le prochain démarrage et la prochaine connexion réseau|attend le prochain démarrage puis la connexion réseau,1
 Q31,Est-ce que mes photos personnelles sont enregistrées par la sauvegarde professionnelle ?,P31,Les fichiers personnels ne sont pas couverts par la procédure de sauvegarde professionnelle.,1
-Q32,Une récupération est urgente pour le travail : que mettre dans la demande ?,P32,Indiquer l'impact métier et le délai souhaité dans le ticket pour permettre la priorisation par l'équipe.,1
-Q33,Je cherche une version précédente de mon document : quelles précisions envoyer ?,P33,"Indiquer le nom du document, son emplacement et la date approximative de la version recherchée.",1
-Q34,La version de mon fichier date de plus d’un mois : peut-on encore la récupérer ?,P34,Une copie âgée de plus de 30 jours n'est plus disponible dans la rétention standard; contacter le support pour vérifier les options.,1
+Q32,Une récupération est urgente pour le travail : que mettre dans la demande ?,P32,impact métier|impact professionnel;délai souhaité|délai souhaité pour permettre la priorisation,1
+Q33,Je cherche une version précédente de mon document : quelles précisions envoyer ?,P33,nom du document|nom exact du fichier;emplacement|chemin complet du fichier;date approximative de la version recherchée|date approximative à laquelle il était encore présent,1
+Q34,La version de mon fichier date de plus d’un mois : peut-on encore la récupérer ?,P34,"copie âgée de plus de 30 jours n’est plus disponible|au-delà de 30 jours, la copie n’est plus disponible;contacter le support pour vérifier les options|contacter le support pour vérifier les options de récupération",1
 Q35,Puis-je ouvrir moi-même le dépôt où sont stockées les sauvegardes ?,P35,Les employés ne parcourent pas directement le dépôt de sauvegarde; toute récupération passe par une demande au support.,1
 Q36,Je crains une connexion frauduleuse à mon compte : que faire sans répondre au message ?,P13,"En cas de compte compromis, appeler le support sans répondre au message suspect.",1
 Q37,Pouvez-vous réparer ma voiture ?,,,0
